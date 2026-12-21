@@ -91,8 +91,7 @@ fun SlipScreen(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                 ) {
                     Text(
-                        text = "담긴 픽이 없습니다.
-'경기목록'에서 픽을 탭하거나 '자동조합'에서 추천 조합을 담아 보세요.",
+                        text = "담긴 픽이 없습니다.\n'경기목록'에서 픽을 탭하거나 '자동조합'에서 추천 조합을 담아 보세요.",
                         fontSize = 13.sp,
                         lineHeight = 20.sp,
                         modifier = Modifier.padding(20.dp),
