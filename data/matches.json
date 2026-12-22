@@ -1,59 +1,8 @@
 {
-  "updatedAt": "2026-12-22 03:38 KST",
+  "updatedAt": "2026-12-22 09:44 KST",
   "source": "the-odds-api",
   "matchCount": 160,
   "matches": [
-    {
-      "id": "odds-99bda48fd8",
-      "league": "EPL",
-      "dateLabel": "2026-12-22 새벽",
-      "kickoff": "05:00",
-      "homeTeam": "Chelsea",
-      "awayTeam": "Aston Villa",
-      "summary": "EPL 자동 수집 경기 (Pinnacle)",
-      "picks": [
-        {
-          "id": "p-99bda4-h0",
-          "label": "Aston Villa 승",
-          "odds": 3.54,
-          "style": "HIGH_VALUE",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-99bda4-h1",
-          "label": "Chelsea 승",
-          "odds": 2.11,
-          "style": "BALANCED",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-99bda4-h2",
-          "label": "무",
-          "odds": 3.71,
-          "style": "HIGH_VALUE",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-99bda4-t0",
-          "label": "오버 3.0",
-          "odds": 1.96,
-          "style": "GOALS",
-          "note": "기준점 3.0골 총득점 시장 배당",
-          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
-        },
-        {
-          "id": "p-99bda4-t1",
-          "label": "언더 3.0",
-          "odds": 1.94,
-          "style": "BALANCED",
-          "note": "기준점 3.0골 총득점 시장 배당",
-          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
-        }
-      ]
-    },
     {
       "id": "odds-9b2b8f1670",
       "league": "EPL",
@@ -66,7 +15,7 @@
         {
           "id": "p-9b2b8f-h0",
           "label": "Aston Villa 승",
-          "odds": 2.25,
+          "odds": 2.2,
           "style": "BALANCED",
           "note": "Winamax (DE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -74,7 +23,7 @@
         {
           "id": "p-9b2b8f-h1",
           "label": "Leeds United 승",
-          "odds": 2.9,
+          "odds": 2.95,
           "style": "HIGH_VALUE",
           "note": "Winamax (DE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -82,7 +31,7 @@
         {
           "id": "p-9b2b8f-h2",
           "label": "무",
-          "odds": 3.45,
+          "odds": 3.5,
           "style": "HIGH_VALUE",
           "note": "Winamax (DE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -152,7 +101,7 @@
         {
           "id": "p-a9308d-h0",
           "label": "Brentford 승",
-          "odds": 1.7,
+          "odds": 1.68,
           "style": "BALANCED",
           "note": "Winamax (DE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -160,7 +109,7 @@
         {
           "id": "p-a9308d-h1",
           "label": "Ipswich Town 승",
-          "odds": 4.0,
+          "odds": 4.1,
           "style": "HIGH_VALUE",
           "note": "Winamax (DE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -187,7 +136,7 @@
         {
           "id": "p-e2a2fa-h0",
           "label": "Brighton and Hove Albion 승",
-          "odds": 1.83,
+          "odds": 1.82,
           "style": "BALANCED",
           "note": "Betclic (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -195,7 +144,7 @@
         {
           "id": "p-e2a2fa-h1",
           "label": "Fulham 승",
-          "odds": 3.7,
+          "odds": 3.73,
           "style": "HIGH_VALUE",
           "note": "Betclic (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -203,7 +152,7 @@
         {
           "id": "p-e2a2fa-h2",
           "label": "무",
-          "odds": 3.53,
+          "odds": 3.55,
           "style": "HIGH_VALUE",
           "note": "Betclic (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -273,7 +222,7 @@
         {
           "id": "p-680ffa-h2",
           "label": "무",
-          "odds": 4.73,
+          "odds": 4.72,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -281,7 +230,7 @@
         {
           "id": "p-680ffa-t0",
           "label": "오버 3.0",
-          "odds": 1.95,
+          "odds": 1.96,
           "style": "GOALS",
           "note": "기준점 3.0골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -359,7 +308,7 @@
         {
           "id": "p-35e5fd-h0",
           "label": "Chelsea 승",
-          "odds": 1.66,
+          "odds": 1.64,
           "style": "BALANCED",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -367,7 +316,7 @@
         {
           "id": "p-35e5fd-h1",
           "label": "Coventry City 승",
-          "odds": 4.75,
+          "odds": 4.89,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -375,7 +324,7 @@
         {
           "id": "p-35e5fd-h2",
           "label": "무",
-          "odds": 4.53,
+          "odds": 4.58,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -383,7 +332,7 @@
         {
           "id": "p-35e5fd-t0",
           "label": "오버 3.0",
-          "odds": 1.86,
+          "odds": 1.85,
           "style": "GOALS",
           "note": "기준점 3.0골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -391,7 +340,7 @@
         {
           "id": "p-35e5fd-t1",
           "label": "언더 3.0",
-          "odds": 2.04,
+          "odds": 2.05,
           "style": "BALANCED",
           "note": "기준점 3.0골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -426,7 +375,7 @@
         {
           "id": "p-5b74cd-h2",
           "label": "무",
-          "odds": 3.89,
+          "odds": 3.88,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -434,7 +383,7 @@
         {
           "id": "p-5b74cd-t0",
           "label": "오버 2.75",
-          "odds": 1.89,
+          "odds": 1.88,
           "style": "GOALS",
           "note": "기준점 2.75골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -442,7 +391,7 @@
         {
           "id": "p-5b74cd-t1",
           "label": "언더 2.75",
-          "odds": 2.0,
+          "odds": 2.01,
           "style": "BALANCED",
           "note": "기준점 2.75골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -461,7 +410,7 @@
         {
           "id": "p-66cb0f-h0",
           "label": "Arsenal 승",
-          "odds": 1.44,
+          "odds": 1.45,
           "style": "BALANCED",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -469,7 +418,7 @@
         {
           "id": "p-66cb0f-h1",
           "label": "Crystal Palace 승",
-          "odds": 6.95,
+          "odds": 7.01,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -477,7 +426,7 @@
         {
           "id": "p-66cb0f-h2",
           "label": "무",
-          "odds": 4.87,
+          "odds": 4.89,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -485,7 +434,7 @@
         {
           "id": "p-66cb0f-t0",
           "label": "오버 3.0",
-          "odds": 1.95,
+          "odds": 1.96,
           "style": "GOALS",
           "note": "기준점 3.0골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -493,7 +442,7 @@
         {
           "id": "p-66cb0f-t1",
           "label": "언더 3.0",
-          "odds": 1.92,
+          "odds": 1.93,
           "style": "BALANCED",
           "note": "기준점 3.0골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -700,6 +649,57 @@
           "odds": 2.08,
           "style": "BALANCED",
           "note": "기준점 2.5골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-614e16c3fe",
+      "league": "EPL",
+      "dateLabel": "2026-12-31 새벽",
+      "kickoff": "04:30",
+      "homeTeam": "Crystal Palace",
+      "awayTeam": "Bournemouth",
+      "summary": "EPL 자동 수집 경기 (Pinnacle)",
+      "picks": [
+        {
+          "id": "p-614e16-h0",
+          "label": "Bournemouth 승",
+          "odds": 1.93,
+          "style": "BALANCED",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-614e16-h1",
+          "label": "Crystal Palace 승",
+          "odds": 3.67,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-614e16-h2",
+          "label": "무",
+          "odds": 3.87,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-614e16-t0",
+          "label": "오버 2.75",
+          "odds": 1.83,
+          "style": "GOALS",
+          "note": "기준점 2.75골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        },
+        {
+          "id": "p-614e16-t1",
+          "label": "언더 2.75",
+          "odds": 2.01,
+          "style": "BALANCED",
+          "note": "기준점 2.75골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
         }
       ]
@@ -1317,57 +1317,6 @@
       ]
     },
     {
-      "id": "odds-757d17128d",
-      "league": "라리가",
-      "dateLabel": "2026-12-22 새벽",
-      "kickoff": "05:00",
-      "homeTeam": "Athletic Bilbao",
-      "awayTeam": "Real Betis",
-      "summary": "라리가 자동 수집 경기 (Pinnacle)",
-      "picks": [
-        {
-          "id": "p-757d17-h0",
-          "label": "Athletic Bilbao 승",
-          "odds": 2.01,
-          "style": "BALANCED",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-757d17-h1",
-          "label": "Real Betis 승",
-          "odds": 3.84,
-          "style": "HIGH_VALUE",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-757d17-h2",
-          "label": "무",
-          "odds": 3.74,
-          "style": "HIGH_VALUE",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-757d17-t0",
-          "label": "오버 3.0",
-          "odds": 1.97,
-          "style": "GOALS",
-          "note": "기준점 3.0골 총득점 시장 배당",
-          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
-        },
-        {
-          "id": "p-757d17-t1",
-          "label": "언더 3.0",
-          "odds": 1.93,
-          "style": "BALANCED",
-          "note": "기준점 3.0골 총득점 시장 배당",
-          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
-        }
-      ]
-    },
-    {
       "id": "odds-ff08e91606",
       "league": "라리가",
       "dateLabel": "2027-01-02 밤",
@@ -1972,7 +1921,7 @@
         {
           "id": "p-98c3bd-t1",
           "label": "언더 3.5",
-          "odds": 2.15,
+          "odds": 2.12,
           "style": "BALANCED",
           "note": "기준점 3.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -2082,37 +2031,53 @@
       ]
     },
     {
-      "id": "odds-725bda00c2",
-      "league": "라리가2",
-      "dateLabel": "2026-12-22 새벽",
-      "kickoff": "04:30",
-      "homeTeam": "Celta Fortuna",
-      "awayTeam": "CD Eldense",
-      "summary": "라리가2 자동 수집 경기 (Winamax (DE))",
+      "id": "odds-a7c6fe3787",
+      "league": "라리가",
+      "dateLabel": "2027-01-10 새벽",
+      "kickoff": "05:00",
+      "homeTeam": "Real Madrid",
+      "awayTeam": "Levante",
+      "summary": "라리가 자동 수집 경기 (Unibet (SE))",
       "picks": [
         {
-          "id": "p-725bda-h0",
-          "label": "CD Eldense 승",
-          "odds": 2.2,
+          "id": "p-a7c6fe-h0",
+          "label": "Levante 승",
+          "odds": 29.0,
+          "style": "HIGH_VALUE",
+          "note": "Unibet (SE) 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-a7c6fe-h1",
+          "label": "Real Madrid 승",
+          "odds": 1.09,
           "style": "BALANCED",
-          "note": "Winamax (DE) 기준 배당 수집",
+          "note": "Unibet (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
         },
         {
-          "id": "p-725bda-h1",
-          "label": "Celta Fortuna 승",
-          "odds": 2.8,
-          "style": "HIGH_VALUE",
-          "note": "Winamax (DE) 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-725bda-h2",
+          "id": "p-a7c6fe-h2",
           "label": "무",
-          "odds": 3.3,
+          "odds": 14.0,
           "style": "HIGH_VALUE",
-          "note": "Winamax (DE) 기준 배당 수집",
+          "note": "Unibet (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-a7c6fe-t0",
+          "label": "오버 4.5",
+          "odds": 2.08,
+          "style": "GOALS",
+          "note": "기준점 4.5골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        },
+        {
+          "id": "p-a7c6fe-t1",
+          "label": "언더 4.5",
+          "odds": 1.72,
+          "style": "BALANCED",
+          "note": "기준점 4.5골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
         }
       ]
     },
@@ -2128,7 +2093,7 @@
         {
           "id": "p-0ea1d0-h0",
           "label": "Real Sociedad B 승",
-          "odds": 4.6,
+          "odds": 4.8,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2136,7 +2101,7 @@
         {
           "id": "p-0ea1d0-h1",
           "label": "SD Eibar 승",
-          "odds": 1.57,
+          "odds": 1.55,
           "style": "BALANCED",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2179,7 +2144,7 @@
         {
           "id": "p-43bc23-h0",
           "label": "Girona FC 승",
-          "odds": 1.7,
+          "odds": 1.75,
           "style": "BALANCED",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2195,7 +2160,7 @@
         {
           "id": "p-43bc23-h2",
           "label": "무",
-          "odds": 3.5,
+          "odds": 3.3,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2230,7 +2195,7 @@
         {
           "id": "p-d79394-h0",
           "label": "Burgos CF 승",
-          "odds": 3.9,
+          "odds": 4.0,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2238,7 +2203,7 @@
         {
           "id": "p-d79394-h1",
           "label": "Real Valladolid CF 승",
-          "odds": 1.8,
+          "odds": 1.75,
           "style": "BALANCED",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2246,7 +2211,7 @@
         {
           "id": "p-d79394-h2",
           "label": "무",
-          "odds": 3.3,
+          "odds": 3.4,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2254,7 +2219,7 @@
         {
           "id": "p-d79394-t0",
           "label": "오버 2.5",
-          "odds": 1.97,
+          "odds": 1.9,
           "style": "GOALS",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -2262,7 +2227,7 @@
         {
           "id": "p-d79394-t1",
           "label": "언더 2.5",
-          "odds": 1.7,
+          "odds": 1.75,
           "style": "BALANCED",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -2281,7 +2246,7 @@
         {
           "id": "p-09a164-h0",
           "label": "Almería 승",
-          "odds": 2.45,
+          "odds": 2.55,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2289,7 +2254,7 @@
         {
           "id": "p-09a164-h1",
           "label": "Granada CF 승",
-          "odds": 2.55,
+          "odds": 2.45,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2332,7 +2297,7 @@
         {
           "id": "p-068144-h0",
           "label": "Andorra CF 승",
-          "odds": 4.0,
+          "odds": 3.9,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2348,7 +2313,7 @@
         {
           "id": "p-068144-h2",
           "label": "무",
-          "odds": 3.8,
+          "odds": 3.9,
           "style": "HIGH_VALUE",
           "note": "Tipico 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -2569,6 +2534,92 @@
           "id": "p-1f9691-t1",
           "label": "언더 2.5",
           "odds": 1.65,
+          "style": "BALANCED",
+          "note": "기준점 2.5골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-4a6bc9ad10",
+      "league": "라리가2",
+      "dateLabel": "2027-01-05 새벽",
+      "kickoff": "03:00",
+      "homeTeam": "Leganés",
+      "awayTeam": "Celta Fortuna",
+      "summary": "라리가2 자동 수집 경기 (Unibet (FR))",
+      "picks": [
+        {
+          "id": "p-4a6bc9-h0",
+          "label": "Celta Fortuna 승",
+          "odds": 3.95,
+          "style": "HIGH_VALUE",
+          "note": "Unibet (FR) 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-4a6bc9-h1",
+          "label": "Leganés 승",
+          "odds": 1.6,
+          "style": "BALANCED",
+          "note": "Unibet (FR) 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-4a6bc9-h2",
+          "label": "무",
+          "odds": 3.3,
+          "style": "HIGH_VALUE",
+          "note": "Unibet (FR) 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        }
+      ]
+    },
+    {
+      "id": "odds-e533f7cb8f",
+      "league": "라리가2",
+      "dateLabel": "2027-01-05 새벽",
+      "kickoff": "05:00",
+      "homeTeam": "CD Eldense",
+      "awayTeam": "AD Ceuta FC",
+      "summary": "라리가2 자동 수집 경기 (Pinnacle)",
+      "picks": [
+        {
+          "id": "p-e533f7-h0",
+          "label": "AD Ceuta FC 승",
+          "odds": 4.52,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-e533f7-h1",
+          "label": "CD Eldense 승",
+          "odds": 1.75,
+          "style": "BALANCED",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-e533f7-h2",
+          "label": "무",
+          "odds": 3.86,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-e533f7-t0",
+          "label": "오버 2.5",
+          "odds": 1.86,
+          "style": "GOALS",
+          "note": "기준점 2.5골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        },
+        {
+          "id": "p-e533f7-t1",
+          "label": "언더 2.5",
+          "odds": 1.98,
           "style": "BALANCED",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -3046,7 +3097,7 @@
         {
           "id": "p-b55726-h0",
           "label": "Bologna 승",
-          "odds": 3.84,
+          "odds": 3.89,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3054,7 +3105,7 @@
         {
           "id": "p-b55726-h1",
           "label": "Juventus 승",
-          "odds": 2.05,
+          "odds": 2.03,
           "style": "BALANCED",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3862,7 +3913,7 @@
         {
           "id": "p-38448a-h0",
           "label": "1. FC Köln 승",
-          "odds": 3.0,
+          "odds": 2.8,
           "style": "HIGH_VALUE",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3870,7 +3921,7 @@
         {
           "id": "p-38448a-h1",
           "label": "Borussia Dortmund 승",
-          "odds": 1.72,
+          "odds": 1.8,
           "style": "BALANCED",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3878,7 +3929,7 @@
         {
           "id": "p-38448a-h2",
           "label": "무",
-          "odds": 3.65,
+          "odds": 3.6,
           "style": "HIGH_VALUE",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3932,7 +3983,7 @@
         {
           "id": "p-7f1214-h0",
           "label": "FSV Mainz 05 승",
-          "odds": 2.2,
+          "odds": 2.15,
           "style": "BALANCED",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3940,7 +3991,7 @@
         {
           "id": "p-7f1214-h1",
           "label": "TSG Hoffenheim 승",
-          "odds": 2.2,
+          "odds": 2.25,
           "style": "BALANCED",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3967,7 +4018,7 @@
         {
           "id": "p-4343cd-h0",
           "label": "Eintracht Frankfurt 승",
-          "odds": 2.1,
+          "odds": 2.15,
           "style": "BALANCED",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3975,7 +4026,7 @@
         {
           "id": "p-4343cd-h1",
           "label": "Elversberg 승",
-          "odds": 2.2,
+          "odds": 2.15,
           "style": "BALANCED",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -3983,7 +4034,7 @@
         {
           "id": "p-4343cd-h2",
           "label": "무",
-          "odds": 3.65,
+          "odds": 3.55,
           "style": "HIGH_VALUE",
           "note": "Winamax (FR) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4002,7 +4053,7 @@
         {
           "id": "p-8a70ec-h0",
           "label": "Bayer Leverkusen 승",
-          "odds": 4.11,
+          "odds": 4.14,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4010,7 +4061,7 @@
         {
           "id": "p-8a70ec-h1",
           "label": "Bayern Munich 승",
-          "odds": 1.63,
+          "odds": 1.62,
           "style": "BALANCED",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4018,7 +4069,7 @@
         {
           "id": "p-8a70ec-h2",
           "label": "무",
-          "odds": 5.08,
+          "odds": 5.1,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4807,92 +4858,6 @@
       ]
     },
     {
-      "id": "odds-70331a1e20",
-      "league": "포르투갈",
-      "dateLabel": "2026-12-22 새벽",
-      "kickoff": "03:45",
-      "homeTeam": "Rio Ave FC",
-      "awayTeam": "Benfica",
-      "summary": "포르투갈 자동 수집 경기 (Winamax (DE))",
-      "picks": [
-        {
-          "id": "p-70331a-h0",
-          "label": "Benfica 승",
-          "odds": 1.09,
-          "style": "BALANCED",
-          "note": "Winamax (DE) 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-70331a-h1",
-          "label": "Rio Ave FC 승",
-          "odds": 15.0,
-          "style": "HIGH_VALUE",
-          "note": "Winamax (DE) 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-70331a-h2",
-          "label": "무",
-          "odds": 9.5,
-          "style": "HIGH_VALUE",
-          "note": "Winamax (DE) 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        }
-      ]
-    },
-    {
-      "id": "odds-31348cffd7",
-      "league": "포르투갈",
-      "dateLabel": "2026-12-22 새벽",
-      "kickoff": "05:45",
-      "homeTeam": "Famalicão",
-      "awayTeam": "FC Porto",
-      "summary": "포르투갈 자동 수집 경기 (Pinnacle)",
-      "picks": [
-        {
-          "id": "p-31348c-h0",
-          "label": "Famalicão 승",
-          "odds": 8.95,
-          "style": "HIGH_VALUE",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-31348c-h1",
-          "label": "FC Porto 승",
-          "odds": 1.35,
-          "style": "BALANCED",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-31348c-h2",
-          "label": "무",
-          "odds": 5.53,
-          "style": "HIGH_VALUE",
-          "note": "Pinnacle 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-31348c-t0",
-          "label": "오버 2.75",
-          "odds": 1.88,
-          "style": "GOALS",
-          "note": "기준점 2.75골 총득점 시장 배당",
-          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
-        },
-        {
-          "id": "p-31348c-t1",
-          "label": "언더 2.75",
-          "odds": 2.0,
-          "style": "BALANCED",
-          "note": "기준점 2.75골 총득점 시장 배당",
-          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
-        }
-      ]
-    },
-    {
       "id": "odds-a93e4f2c35",
       "league": "포르투갈",
       "dateLabel": "2026-12-23 새벽",
@@ -4904,7 +4869,7 @@
         {
           "id": "p-a93e4f-h0",
           "label": "Académico de Viseu 승",
-          "odds": 7.69,
+          "odds": 8.21,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4920,7 +4885,7 @@
         {
           "id": "p-a93e4f-h2",
           "label": "무",
-          "odds": 4.74,
+          "odds": 4.86,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4928,7 +4893,7 @@
         {
           "id": "p-a93e4f-t0",
           "label": "오버 2.75",
-          "odds": 1.93,
+          "odds": 1.94,
           "style": "GOALS",
           "note": "기준점 2.75골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -4955,7 +4920,7 @@
         {
           "id": "p-4f1841-h0",
           "label": "Estoril 승",
-          "odds": 12.84,
+          "odds": 14.14,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4963,7 +4928,7 @@
         {
           "id": "p-4f1841-h1",
           "label": "Sporting Lisbon 승",
-          "odds": 1.18,
+          "odds": 1.17,
           "style": "BALANCED",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4971,7 +4936,7 @@
         {
           "id": "p-4f1841-h2",
           "label": "무",
-          "odds": 8.13,
+          "odds": 8.73,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -4979,7 +4944,7 @@
         {
           "id": "p-4f1841-t0",
           "label": "오버 3.5",
-          "odds": 1.97,
+          "odds": 1.95,
           "style": "GOALS",
           "note": "기준점 3.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -4987,7 +4952,7 @@
         {
           "id": "p-4f1841-t1",
           "label": "언더 3.5",
-          "odds": 1.88,
+          "odds": 1.92,
           "style": "BALANCED",
           "note": "기준점 3.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -5092,7 +5057,7 @@
         {
           "id": "p-c8d411-h0",
           "label": "Arouca 승",
-          "odds": 3.69,
+          "odds": 3.68,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5100,7 +5065,7 @@
         {
           "id": "p-c8d411-h1",
           "label": "Gil Vicente 승",
-          "odds": 2.1,
+          "odds": 2.08,
           "style": "BALANCED",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5108,7 +5073,7 @@
         {
           "id": "p-c8d411-h2",
           "label": "무",
-          "odds": 3.33,
+          "odds": 3.37,
           "style": "HIGH_VALUE",
           "note": "Pinnacle 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5116,7 +5081,7 @@
         {
           "id": "p-c8d411-t0",
           "label": "오버 2.25",
-          "odds": 1.88,
+          "odds": 1.85,
           "style": "GOALS",
           "note": "기준점 2.25골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -5124,7 +5089,7 @@
         {
           "id": "p-c8d411-t1",
           "label": "언더 2.25",
-          "odds": 1.95,
+          "odds": 1.99,
           "style": "BALANCED",
           "note": "기준점 2.25골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -5132,52 +5097,103 @@
       ]
     },
     {
-      "id": "odds-a05e3e42e3",
-      "league": "튀르키예",
-      "dateLabel": "2026-12-22 새벽",
-      "kickoff": "02:00",
-      "homeTeam": "Trabzonspor",
-      "awayTeam": "Kocaelispor",
-      "summary": "튀르키예 자동 수집 경기 (Nordic Bet)",
+      "id": "odds-fdb2a62776",
+      "league": "포르투갈",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "05:45",
+      "homeTeam": "FC Porto",
+      "awayTeam": "Nacional",
+      "summary": "포르투갈 자동 수집 경기 (Unibet (NL))",
       "picks": [
         {
-          "id": "p-a05e3e-h0",
-          "label": "Kocaelispor 승",
-          "odds": 10.5,
-          "style": "HIGH_VALUE",
-          "note": "Nordic Bet 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-a05e3e-h1",
-          "label": "Trabzonspor 승",
-          "odds": 3.65,
-          "style": "HIGH_VALUE",
-          "note": "Nordic Bet 기준 배당 수집",
-          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
-        },
-        {
-          "id": "p-a05e3e-h2",
-          "label": "무",
-          "odds": 1.38,
+          "id": "p-fdb2a6-h0",
+          "label": "FC Porto 승",
+          "odds": 1.07,
           "style": "BALANCED",
-          "note": "Nordic Bet 기준 배당 수집",
+          "note": "Unibet (NL) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
         },
         {
-          "id": "p-a05e3e-t0",
-          "label": "오버 0.5",
-          "odds": 2.62,
+          "id": "p-fdb2a6-h1",
+          "label": "Nacional 승",
+          "odds": 20.0,
+          "style": "HIGH_VALUE",
+          "note": "Unibet (NL) 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-fdb2a6-h2",
+          "label": "무",
+          "odds": 9.0,
+          "style": "HIGH_VALUE",
+          "note": "Unibet (NL) 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-fdb2a6-t0",
+          "label": "오버 3.5",
+          "odds": 1.85,
           "style": "GOALS",
-          "note": "기준점 0.5골 총득점 시장 배당",
+          "note": "기준점 3.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
         },
         {
-          "id": "p-a05e3e-t1",
-          "label": "언더 0.5",
-          "odds": 1.39,
+          "id": "p-fdb2a6-t1",
+          "label": "언더 3.5",
+          "odds": 1.82,
           "style": "BALANCED",
-          "note": "기준점 0.5골 총득점 시장 배당",
+          "note": "기준점 3.5골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-56324234c0",
+      "league": "포르투갈",
+      "dateLabel": "2026-12-30 새벽",
+      "kickoff": "03:45",
+      "homeTeam": "Casa Pia",
+      "awayTeam": "Famalicão",
+      "summary": "포르투갈 자동 수집 경기 (Pinnacle)",
+      "picks": [
+        {
+          "id": "p-563242-h0",
+          "label": "Casa Pia 승",
+          "odds": 2.84,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-563242-h1",
+          "label": "Famalicão 승",
+          "odds": 2.49,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-563242-h2",
+          "label": "무",
+          "odds": 3.41,
+          "style": "HIGH_VALUE",
+          "note": "Pinnacle 기준 배당 수집",
+          "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
+        },
+        {
+          "id": "p-563242-t0",
+          "label": "오버 2.25",
+          "odds": 1.91,
+          "style": "GOALS",
+          "note": "기준점 2.25골 총득점 시장 배당",
+          "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
+        },
+        {
+          "id": "p-563242-t1",
+          "label": "언더 2.25",
+          "odds": 1.93,
+          "style": "BALANCED",
+          "note": "기준점 2.25골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
         }
       ]
@@ -5653,7 +5669,7 @@
         {
           "id": "p-e5f816-h0",
           "label": "Charleroi 승",
-          "odds": 6.25,
+          "odds": 6.75,
           "style": "HIGH_VALUE",
           "note": "LeoVegas (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5661,7 +5677,7 @@
         {
           "id": "p-e5f816-h1",
           "label": "Club Brugge 승",
-          "odds": 1.34,
+          "odds": 1.3,
           "style": "BALANCED",
           "note": "LeoVegas (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5669,7 +5685,7 @@
         {
           "id": "p-e5f816-h2",
           "label": "무",
-          "odds": 4.8,
+          "odds": 5.0,
           "style": "HIGH_VALUE",
           "note": "LeoVegas (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5677,7 +5693,7 @@
         {
           "id": "p-e5f816-t0",
           "label": "오버 3.5",
-          "odds": 1.95,
+          "odds": 1.92,
           "style": "GOALS",
           "note": "기준점 3.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -5685,7 +5701,7 @@
         {
           "id": "p-e5f816-t1",
           "label": "언더 3.5",
-          "odds": 1.74,
+          "odds": 1.77,
           "style": "BALANCED",
           "note": "기준점 3.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -5704,7 +5720,7 @@
         {
           "id": "p-dd34bd-h0",
           "label": "Cercle Brugge KSV 승",
-          "odds": 2.55,
+          "odds": 2.7,
           "style": "HIGH_VALUE",
           "note": "LeoVegas (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -5712,8 +5728,8 @@
         {
           "id": "p-dd34bd-h1",
           "label": "KV Kortrijk 승",
-          "odds": 2.38,
-          "style": "HIGH_VALUE",
+          "odds": 2.28,
+          "style": "BALANCED",
           "note": "LeoVegas (SE) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
         },
@@ -5728,7 +5744,7 @@
         {
           "id": "p-dd34bd-t0",
           "label": "오버 2.5",
-          "odds": 1.7,
+          "odds": 1.67,
           "style": "GOALS",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -5736,7 +5752,7 @@
         {
           "id": "p-dd34bd-t1",
           "label": "언더 2.5",
-          "odds": 2.0,
+          "odds": 2.05,
           "style": "BALANCED",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -6354,7 +6370,7 @@
         {
           "id": "p-cfbfb4-h0",
           "label": "AEK Athens 승",
-          "odds": 4.1,
+          "odds": 4.3,
           "style": "HIGH_VALUE",
           "note": "Unibet (NL) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -6362,7 +6378,7 @@
         {
           "id": "p-cfbfb4-h1",
           "label": "Olympiakos Piraeus 승",
-          "odds": 1.85,
+          "odds": 1.8,
           "style": "BALANCED",
           "note": "Unibet (NL) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -6370,7 +6386,7 @@
         {
           "id": "p-cfbfb4-h2",
           "label": "무",
-          "odds": 3.5,
+          "odds": 3.55,
           "style": "HIGH_VALUE",
           "note": "Unibet (NL) 기준 배당 수집",
           "risk": "라인업·부상 뉴스에 따라 배당 변동 가능"
@@ -6378,7 +6394,7 @@
         {
           "id": "p-cfbfb4-t0",
           "label": "오버 2.5",
-          "odds": 1.92,
+          "odds": 1.88,
           "style": "GOALS",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
@@ -6386,7 +6402,7 @@
         {
           "id": "p-cfbfb4-t1",
           "label": "언더 2.5",
-          "odds": 1.77,
+          "odds": 1.79,
           "style": "BALANCED",
           "note": "기준점 2.5골 총득점 시장 배당",
           "risk": "초반 선제골 타이밍에 따른 템포 변동 주의"
