@@ -529,6 +529,9 @@ def main() -> int:
         }))
 
     ranked_matches.sort(key=lambda x: -x[0])
+        if not matches:
+        print("수집 0경기(일일 한도 등) - 기존 data/matches.json 유지")
+        return 0
     matches = [m for _, m in ranked_matches]
 
     print(f"[Ensemble v3.1] 총 {len(matches)}경기 | 배당매칭 {odds_matched} | 예측 {pred_count} | ★가치픽 {value_count} | 극정배제외 {skipped_low} | AF 호출 {req_count[0]}회")
