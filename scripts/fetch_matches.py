@@ -529,7 +529,7 @@ def main() -> int:
         }))
 
     ranked_matches.sort(key=lambda x: -x[0])
-        if not matches:
+    if not matches:
         print("수집 0경기(일일 한도 등) - 기존 data/matches.json 유지")
         return 0
     matches = [m for _, m in ranked_matches]
