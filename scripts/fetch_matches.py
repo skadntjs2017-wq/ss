@@ -21,7 +21,6 @@ MAX_TOTAL_MATCHES = 120    # 전 세계 일정 최대 표시 수
 MAX_AF_PREDICTIONS = 55    # 일정 2회 + 예측 55회 = 일 57/100회 안전선
 ODDS_MARKETS = "h2h"       # 8리그 × 1마켓 = 1회 8크레딧 (월 240/500 무료)
 
-# 핵심 리그 실제 배당 수집 대상 (월 500회 무료 한도 내)
 ODDS_API_LEAGUES = [
     ("soccer_epl", "EPL"),
     ("soccer_spain_la_liga", "라리가"),
@@ -33,7 +32,6 @@ ODDS_API_LEAGUES = [
     ("soccer_turkey_super_league", "튀르키예"),
 ]
 
-# 우선 정렬할 리그 ID (나머지 전 세계 리그도 모두 포함됨!)
 PRIORITY_LEAGUES = {
     39: (1, "EPL"), 140: (1, "라리가"), 135: (1, "세리에A"),
     78: (1, "분데스리가"), 61: (1, "리그1"), 2: (1, "UCL"), 3: (1, "UEL"),
@@ -57,7 +55,7 @@ NOISE_TOKENS = {
 def http_get_json(url: str, headers: dict[str, str] | None = None, timeout: int = 15):
     req = urllib.request.Request(
         url,
-        headers=headers or {"User-Agent": "SportsPickPro-Bot/2.5", "Accept": "application/json"},
+        headers=headers or {"User-Agent": "SportsPickPro-Bot/2.6", "Accept": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
@@ -75,10 +73,20 @@ def kst_labels(dt: datetime) -> tuple[str, str]:
     return f"{dt.strftime('%Y-%m-%d')} {period}", dt.strftime("%H:%M")
 
 
-def classify_style(odds: float, label: str) -> str:
-    if any(k in label for k in ("오버", "언더", "양팀득점", "BTTS")):
-        return "GOALS" if ("오버" in label or "양팀득점" in label) else "BALANCED"
-    return "HIGH_VALUE" if odds >= 2.35 else "BALANCED"
+def parse_pct(val: object) -> int:
+    try:
+        return int(str(val).replace("%", "").strip())
+    except Exception:
+        return 0
+
+
+def format_goal_hint(val: object) -> str:
+    s = str(val or "").strip()
+    if s.startswith("-"):
+        return f"{s[1:]}골 이하"
+    if s.startswith("+"):
+        return f"{s[1:]}골 이상"
+    return s
 
 
 def norm_team(name: str) -> set[str]:
@@ -109,18 +117,26 @@ def _af_get(path: str, api_key: str, req_count: list[int]) -> dict:
     return data
 
 
-def _parse_af_prediction(pred_data: dict) -> tuple[str, str]:
+def _parse_af_prediction(pred_data: dict) -> dict:
     resp = pred_data.get("response") or []
     if not resp:
-        return "", ""
+        return {}
     pred = resp[0].get("predictions") or {}
     pct = pred.get("percent") or {}
-    hp, dp, ap = pct.get("home") or "-", pct.get("draw") or "-", pct.get("away") or "-"
-    advice = (pred.get("advice") or "").strip()
     goals = pred.get("goals") or {}
-    gh, ga = goals.get("home"), goals.get("away")
-    goal_txt = f" | 예상골 {gh}:{ga}" if gh is not None and ga is not None else ""
-    return f"예측 승·무·패 {hp}/{dp}/{ap}{goal_txt}", advice
+    winner = (pred.get("winner") or {}).get("name") or ""
+    gh_raw, ga_raw = goals.get("home"), goals.get("away")
+    gh = format_goal_hint(gh_raw) if gh_raw is not None else ""
+    ga = format_goal_hint(ga_raw) if ga_raw is not None else ""
+    goal_txt = f" | 예상 홈 {gh}, 원정 {ga}" if (gh and ga) else ""
+    hp, dp, ap = parse_pct(pct.get("home")), parse_pct(pct.get("draw")), parse_pct(pct.get("away"))
+    advice = (pred.get("advice") or "").strip()
+    return {
+        "hp": hp, "dp": dp, "ap": ap,
+        "winner": winner,
+        "advice": advice,
+        "summary": f"예측 승·무·패 {hp}%/{dp}%/{ap}%{goal_txt}",
+    }
 
 
 def fetch_odds_pool(api_key: str) -> list[dict]:
@@ -149,27 +165,90 @@ def fetch_odds_pool(api_key: str) -> list[dict]:
             if not bms:
                 continue
             bm_title = bms[0].get("title", "OddsAPI")
-            picks = []
+            by_side: dict[str, float] = {}
             for mkt in bms[0].get("markets") or []:
                 if mkt.get("key") == "h2h":
-                    for idx, o in enumerate(mkt.get("outcomes") or []):
+                    for o in mkt.get("outcomes") or []:
                         price = float(o.get("price", 0))
                         if price <= 1.01:
                             continue
                         name = o.get("name", "")
-                        lbl = f"{home} 승" if name == home else (f"{away} 승" if name == away else "무")
-                        picks.append({
-                            "id": f"p-{ev.get('id', '')[:6]}-h{idx}",
-                            "label": lbl,
-                            "odds": round(price, 2),
-                            "style": classify_style(price, lbl),
-                            "note": f"{bm_title} 실제 배당",
-                            "risk": "라인업·배당 변동 주의",
-                        })
-            if picks:
-                pool.append({"league": league_name, "home": home, "away": away, "bm": bm_title, "picks": picks})
+                        if name == home:
+                            by_side["home"] = round(price, 2)
+                        elif name == away:
+                            by_side["away"] = round(price, 2)
+                        else:
+                            by_side["draw"] = round(price, 2)
+            if by_side:
+                pool.append({"league": league_name, "home": home, "away": away, "bm": bm_title, "odds": by_side})
     print(f"[OddsAPI] 24시간 내 실제 배당 확보: {len(pool)}경기")
     return pool
+
+
+def choose_single_pick(fid: str, home: str, away: str, odds_hit: dict | None, pred: dict) -> dict:
+    """경기당 반대 방향(양방) 없이 단일 추천 픽 1개만 반환."""
+    odds_map = odds_hit["odds"] if odds_hit else {}
+    bm = odds_hit["bm"] if odds_hit else "기본값"
+
+    # 1) 예측 확률이 있으면 최고 확률 방향(동률 시 홈/원정 우세 또는 winner 참고) 단일 선택
+    if pred:
+        hp, dp, ap = pred["hp"], pred["dp"], pred["ap"]
+        winner = pred.get("winner") or ""
+        advice = pred.get("advice") or ""
+
+        if winner and norm_team(winner) & norm_team(home):
+            side = "home"
+        elif winner and norm_team(winner) & norm_team(away):
+            side = "away"
+        else:
+            if hp >= ap and hp >= dp:
+                side = "home"
+            elif ap >= hp and ap >= dp:
+                side = "away"
+            else:
+                side = "draw"
+
+        # 동률(예: 45/45/10)이면서 'or draw'일 때는 홈/원정 승을 메인 단일 픽으로 유지 (양방 방지)
+        if side == "draw" and "or draw" in advice.lower():
+            side = "home" if hp >= ap else "away"
+
+        label_base = f"{home} 승" if side == "home" else (f"{away} 승" if side == "away" else "무")
+        odd = odds_map.get(side)
+        note_src = f"{bm} 실제 배당" if odd else "배당 미연동 기본값(수정 권장)"
+        final_odd = odd if odd else (1.95 if side != "draw" else 3.30)
+        style = "HIGH_VALUE" if final_odd >= 2.35 else "BALANCED"
+
+        return {
+            "id": f"p-af-{fid}-rec",
+            "label": f"★추천 {label_base}",
+            "odds": final_odd,
+            "style": style,
+            "note": f"{advice} | {note_src}" if advice else note_src,
+            "risk": "단일 방향 픽(양방 제외) · 라인업 변동 주의",
+        }
+
+    # 2) 예측이 없는 경기는 실제 배당 중 정배(가장 낮은 배당) 1개만 선택
+    if odds_map:
+        best_side, best_odd = min(odds_map.items(), key=lambda x: x[1])
+        label_base = f"{home} 승" if best_side == "home" else (f"{away} 승" if best_side == "away" else "무")
+        return {
+            "id": f"p-af-{fid}-fav",
+            "label": f"★배당우세 {label_base}",
+            "odds": best_odd,
+            "style": "BALANCED",
+            "note": f"{bm} 실제 배당(정배 단일 픽)",
+            "risk": "예측 미수집 경기 · 라인업 확인 권장",
+        }
+
+    # 3) 둘 다 없는 전 세계 일정 경기는 홈 승 기본 1개만 표시
+    return {
+        "id": f"p-af-{fid}-def",
+        "label": f"{home} 승",
+        "odds": 1.95,
+        "style": "BALANCED",
+        "note": "전 세계 일정 기본값(직접 수정 가능)",
+        "risk": "실배당 확인 권장",
+    }
 
 
 def main() -> int:
@@ -181,11 +260,8 @@ def main() -> int:
 
     now_kst = datetime.now(KST)
     req_count = [0]
-
-    # 1) 핵심 리그 실제 배당 (The Odds API, 8크레딧)
     odds_pool = fetch_odds_pool(odds_key) if odds_key else []
 
-    # 2) 전 세계 하루치 일정 (API-Football, 2회 호출)
     candidates: list[tuple[int, datetime, dict]] = []
     seen = set()
     for offset in range(2):
@@ -204,10 +280,7 @@ def main() -> int:
             seen.add(fid)
             lg = item.get("league") or {}
             lid = lg.get("id")
-            if lid in PRIORITY_LEAGUES:
-                prio = PRIORITY_LEAGUES[lid][0]
-            else:
-                prio = 3
+            prio = PRIORITY_LEAGUES[lid][0] if lid in PRIORITY_LEAGUES else 3
             candidates.append((prio, dt, item))
 
     candidates.sort(key=lambda x: (x[0], x[1]))
@@ -235,34 +308,27 @@ def main() -> int:
         away = (teams.get("away") or {}).get("name", "Away")
         date_label, kickoff = kst_labels(dt)
 
-        # 배당 매칭
         odds_hit = next((o for o in odds_pool if teams_match(home, away, o["home"], o["away"])), None)
         if odds_hit:
-            picks = odds_hit["picks"]
             odds_matched += 1
-        else:
-            picks = [
-                {"id": f"p-af-{fid}-1", "label": f"{home} 승", "odds": 1.95, "style": "BALANCED", "note": "전 세계 일정 기본값(편집 가능)", "risk": "실배당 확인 권장"},
-                {"id": f"p-af-{fid}-2", "label": "오버 2.5", "odds": 1.85, "style": "GOALS", "note": "전 세계 일정 기본값(편집 가능)", "risk": "실배당 확인 권장"},
-            ]
 
-        # 예측 붙이기 (최대 MAX_AF_PREDICTIONS경기)
-        pred_summary, advice = "", ""
+        pred: dict = {}
         if pred_count < MAX_AF_PREDICTIONS:
             try:
                 pred_data = _af_get(f"/predictions?fixture={fid}", af_key, req_count)
-                pred_summary, advice = _parse_af_prediction(pred_data)
-                if pred_summary:
+                pred = _parse_af_prediction(pred_data)
+                if pred:
                     pred_count += 1
-                    if advice and picks:
-                        picks[0]["note"] = f"{advice} | {picks[0]['note']}"
             except Exception as e:
                 print(f"[API-Football] pred {fid} skip: {e}", file=sys.stderr)
 
-        if pred_summary:
-            summary = f"{league_name} · {pred_summary}" + (f" ({advice})" if advice else "")
+        single_pick = choose_single_pick(fid, home, away, odds_hit, pred)
+
+        if pred:
+            adv = f" ({pred['advice']})" if pred.get("advice") else ""
+            summary = f"{league_name} · {pred['summary']}{adv}"
         elif odds_hit:
-            summary = f"{league_name} · {odds_hit['bm']} 실제 배당"
+            summary = f"{league_name} · {odds_hit['bm']} 실제 배당 (단일 정배)"
         else:
             summary = f"{league_name} · 전 세계 일정 (배당 편집 가능)"
 
@@ -274,13 +340,13 @@ def main() -> int:
             "homeTeam": home,
             "awayTeam": away,
             "summary": summary,
-            "picks": picks[:6],
+            "picks": [single_pick],
         })
 
-    print(f"[FreeMax] 총 {len(matches)}경기 | 배당 매칭 {odds_matched}경기 | 예측 {pred_count}경기 | AF 호출 {req_count[0]}회")
+    print(f"[SinglePick] 총 {len(matches)}경기 | 배당 매칭 {odds_matched}경기 | 예측 {pred_count}경기 | AF 호출 {req_count[0]}회")
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
-        "source": "free-max-worldwide",
+        "source": "single-pick-no-hedge",
         "matchCount": len(matches),
         "matches": matches,
     }
