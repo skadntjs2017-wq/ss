@@ -19,6 +19,8 @@ KST = timezone(timedelta(hours=9))
 # - API-Football: 일정(2회) + 예측(최대 60회) = 하루 62회 (일 100회 한도 내 여유 확보)
 # - The Odds API: 12리그 × 2마켓 = 1회 실행당 24크레딧 (h2h만 쓰면 12크레딧으로 절반 절약)
 MAX_AF_PREDICTIONS = 60
+WINDOW_HOURS = 24
+
 ODDS_MARKETS = "h2h,totals"  # 크레딧 절반으로 아끼려면 "h2h"
 
 ODDS_API_LEAGUES = [
@@ -116,6 +118,14 @@ def fetch_from_odds_api(api_key: str) -> list[dict]:
             home = ev.get("home_team", "Home")
             away = ev.get("away_team", "Away")
             date_label, kickoff = to_kst_labels(ev.get("commence_time", ""))
+            commence = ev.get("commence_time", "")
+            try:
+                dt_kst = datetime.fromisoformat(commence.replace("Z", "+00:00")).astimezone(KST)
+                now_kst = datetime.now(KST)
+                if dt_kst < now_kst - timedelta(minutes=15) or dt_kst > now_kst + timedelta(hours=WINDOW_HOURS):
+                    continue
+            except Exception:
+                pass
             picks = []
             bookmakers = ev.get("bookmakers") or []
             bm_title = bookmakers[0].get("title", "OddsAPI") if bookmakers else "OddsAPI"
@@ -233,7 +243,7 @@ def fetch_af_fixtures(api_key: str, req_count: list[int], days: int = 3) -> list
 
 def enrich_with_af_predictions(matches: list[dict], api_key: str) -> int:
     req_count = [0]
-    fixtures = fetch_af_fixtures(api_key, req_count, days=3)
+    fixtures = fetch_af_fixtures(api_key, req_count, days=2)
     matched_count = 0
     for m in matches:
         if matched_count >= MAX_AF_PREDICTIONS:
