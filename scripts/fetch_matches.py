@@ -52,7 +52,7 @@ SCORECARD_PATH = DATA_DIR / "scorecard.json"
 KST = timezone(timedelta(hours=9))
 WINDOW_HOURS = 24
 MAX_TOTAL_MATCHES = 120
-MIN_PICK_ODDS = 1.15
+MIN_PICK_ODDS = 1.50
 MAX_PREDICTIONS_CALLS = 55
 
 # 분석 임계치
