@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """
-SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.6)
+SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.7)
 
-핵심 변경 (v5.6 vs v5.5):
+핵심 변경 (v5.7 vs v5.6):
+  - 라이브맨 실제 배당 iframe 엔드포인트(https://liveman.co.kr/odds/krodsoan/odso-6.php)를
+    1순위로 직접 조회 (odd_live.php / liveman.net 백업).
+  - odso-6.php 내부 <script>/AJAX/.php/.json/.xml 힌트 자동 탐색 + 파싱 0건 시
+    [LiveMan-RowSample] 1줄 샘플 진단 로그 출력.
+
+이전 변경 (v5.6 vs v5.5):
   - LiveMan HTTP 200 응답에서 날짜/행 0건 파싱 문제 진단 및 보강:
     1) gzip/deflate 자동 해제 + HTML meta charset 기반 EUC-KR/CP949/UTF-8 안전 디코딩
     2) 날짜 헤더 길이 제한 제거 및 <iframe src> / AJAX / fetch / $.get 엔드포인트 자동 탐색
@@ -60,7 +66,7 @@ SCORECARD_PATH = ROOT / "data" / "scorecard.json"
 KST = timezone(timedelta(hours=9))
 UTC = timezone.utc
 
-# 핵심 수집 파라미터 (v5.6)
+# 핵심 수집 파라미터 (v5.7)
 WINDOW_HOURS = 24
 MAX_TOTAL_MATCHES = 150
 MIN_PICK_ODDS = 1.50
@@ -93,6 +99,8 @@ ESPN_HEADERS: dict[str, str] = {
     "Referer": "https://www.espn.com/soccer/scoreboard",
 }
 
+LIVEMAN_IFRAME_URL = "https://liveman.co.kr/odds/krodsoan/odso-6.php"
+LIVEMAN_IFRAME_MIRROR_URL = "https://liveman.net/odds/krodsoan/odso-6.php"
 LIVEMAN_ODD_URL = "https://liveman.co.kr/livesports/odd_live.php"
 LIVEMAN_MIRROR_URL = "https://liveman.net/livesports/odd_live.php"
 LIVEMAN_HEADERS: dict[str, str] = {
@@ -978,13 +986,20 @@ def _extract_liveman_hints(html_text: str, base_url: str) -> list[str]:
         if full not in seen:
             seen.add(full)
             hints.append(full)
-    # 추가로 script 내 odd/live/score/data/api 관련 .php/.json 문자열 탐색
-    for m in re.finditer(r"""['"](/[A-Za-z0-9_./?&=%-]*?(?:odd|live|match|game|score|data|api)[A-Za-z0-9_./?&=%-]*?(?:\.php|\.json)[A-Za-z0-9_./?&=%-]*)['"]""", html_text, re.I):
-        full = urllib.parse.urljoin(base_url, m.group(1).strip())
+    # 상대/절대 경로의 odd/live/match/game/score/data/api 관련 .php/.json/.xml/.txt/.js 탐색
+    for m in re.finditer(
+        r"""['"]((?:/|\./|\.\./|https?://)?[A-Za-z0-9_./?&=%-]*?(?:odd|odso|live|match|game|score|data|api|feed|list)[A-Za-z0-9_./?&=%-]*?(?:\.php|\.json|\.xml|\.txt|\.js)[A-Za-z0-9_./?&=%-]*)['"]""",
+        html_text,
+        re.I,
+    ):
+        raw = m.group(1).strip()
+        if "lm_brand.js" in raw or "jquery" in raw.lower() or "bootstrap" in raw.lower() or "google" in raw.lower():
+            continue
+        full = urllib.parse.urljoin(base_url, raw)
         if full not in seen:
             seen.add(full)
             hints.append(full)
-    return hints[:8]
+    return hints[:10]
 
 
 def _liveman_visible_sample(html_text: str) -> str:
@@ -998,13 +1013,40 @@ def _liveman_visible_sample(html_text: str) -> str:
     return joined[:180]
 
 
+def _liveman_row_sample(html_text: str) -> str:
+    """odso-6.php 등에서 실제 경기 행 구조가 보이도록 1줄 핵심 샘플을 추출합니다."""
+    p = _LiveManTextLineParser()
+    try:
+        p.feed(html_text)
+        p.close()
+    except Exception:
+        p.lines = []
+    # 1순위: '분석' 또는 시간(HH:MM)+소수점 배당이 함께 있는 라인
+    for ln in p.lines:
+        if ("분석" in ln) or (re.search(r"\b\d{1,2}:\d{2}\b", ln) and re.search(r"\b\d\.\d{2}\b", ln)):
+            return ln[:220]
+    # 2순위: 원시 HTML에서 '분석' 또는 '2026' 주변 스니펫
+    for kw in ("분석", "2026년", "odd_", "odso", "tr "):
+        pos = html_text.find(kw)
+        if pos != -1:
+            start = max(0, pos - 60)
+            snippet = " ".join(html_text[start:pos + 160].split())
+            return snippet[:220]
+    return (" | ".join(p.lines[:5]))[:220]
+
+
 def fetch_from_liveman(now_utc: datetime) -> list[dict]:
-    """라이브맨 실시간 전세계 평균 1X2 배당 수집 (iframe/AJAX 자동 탐색 + 미러 + 디버그 로그)."""
-    urls_to_try = [LIVEMAN_ODD_URL, LIVEMAN_MIRROR_URL]
-    for target_url in urls_to_try:
+    """라이브맨 odso-6.php 실제 배당 iframe 직접 조회 (백업: odd_live.php / 미러 + 디버그 로그)."""
+    targets = [
+        (LIVEMAN_IFRAME_URL, LIVEMAN_ODD_URL),
+        (LIVEMAN_IFRAME_MIRROR_URL, LIVEMAN_MIRROR_URL),
+        (LIVEMAN_ODD_URL, "https://liveman.co.kr/"),
+    ]
+    for target_url, referer_url in targets:
+        req_headers = {**LIVEMAN_HEADERS, "Referer": referer_url}
         try:
             html_text, status_code, enc_used, final_url = http_get_text_detailed(
-                target_url, headers=LIVEMAN_HEADERS, timeout=15
+                target_url, headers=req_headers, timeout=15
             )
         except Exception as e:
             print(f"[LiveMan] {target_url} 호출 실패: {e}", file=sys.stderr)
@@ -1012,8 +1054,8 @@ def fetch_from_liveman(now_utc: datetime) -> list[dict]:
 
         if not html_text or len(html_text) < 30:
             print(
-                f"[LiveMan-Debug] status={status_code}, len={len(html_text or '')}, "
-                f"enc={enc_used}, head={repr((html_text or '')[:180])}"
+                f"[LiveMan-Debug] url={target_url}, status={status_code}, len={len(html_text or '')}, "
+                f"enc={enc_used}, head={repr((html_text or '')[:160])}"
             )
             continue
 
@@ -1025,32 +1067,32 @@ def fetch_from_liveman(now_utc: datetime) -> list[dict]:
 
         if parsed_rows > 0:
             print(
-                f"[LiveMan] 파싱 완료({final_url}): 날짜 헤더 {date_headers}개, 전체 행 {parsed_rows}건, "
+                f"[LiveMan] 파싱 성공({final_url}): 날짜 헤더 {date_headers}개, 전체 행 {parsed_rows}건, "
                 f"윈도우({WINDOW_HOURS}h, >={MIN_PICK_ODDS}) 채택 {len(matches)}경기"
             )
             return matches
 
-        # 0건 파싱 시 1줄 진단 로그 + iframe/AJAX 후보 자동 조회
-        hints = _extract_liveman_hints(html_text, final_url)
+        # 0건 파싱 시 행 샘플 + 내부 AJAX/script 힌트 1줄씩 진단
+        row_sample = _liveman_row_sample(html_text)
         print(
-            f"[LiveMan-Debug] status={status_code}, enc={enc_used}, len={len(html_text)}, "
-            f"head={repr(html_text[:180])}"
+            f"[LiveMan-RowSample] url={final_url} status={status_code} enc={enc_used} "
+            f"len={len(html_text)} dh={date_headers} sample={repr(row_sample)}"
         )
-        sample_txt = _liveman_visible_sample(html_text)
-        if sample_txt:
-            print(f"[LiveMan-Debug] text={repr(sample_txt)}")
+        hints = _extract_liveman_hints(html_text, final_url)
         if hints:
-            print(f"[LiveMan-Debug] hints={hints[:6]}")
+            print(f"[LiveMan-Debug] hints({final_url})={hints[:6]}")
             sub_headers = {
                 **LIVEMAN_HEADERS,
                 "Referer": final_url,
                 "X-Requested-With": "XMLHttpRequest",
             }
             for h_url in hints[:5]:
-                low_h = h_url.lower()
-                if not any(k in low_h for k in ("odd", "live", "match", "game", "score", "data", "api", "php", "json")):
-                    continue
                 if h_url.rstrip("/") == final_url.rstrip("/"):
+                    continue
+                low_h = h_url.lower()
+                if "newchatservv.php" in low_h or "google.php" in low_h or "livescore.php" in low_h:
+                    continue
+                if low_h.endswith(".js"):
                     continue
                 try:
                     sub_text, sub_status, sub_enc, sub_final = http_get_text_detailed(
@@ -1068,7 +1110,7 @@ def fetch_from_liveman(now_utc: datetime) -> list[dict]:
                     return sub_matches
                 print(
                     f"[LiveMan-Debug] hint={h_url} status={sub_status} enc={sub_enc} "
-                    f"len={len(sub_text)} head={repr(sub_text[:120])}"
+                    f"len={len(sub_text)} dh={sub_dh} head={repr(sub_text[:140])}"
                 )
 
         print(
@@ -1678,11 +1720,11 @@ def main() -> int:
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
 
-    print(f"=== SportsPickPro fetch_matches v5.6 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
+    print(f"=== SportsPickPro fetch_matches v5.7 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
     print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}, MAX_ODDS_CREDITS={MAX_ODDS_API_CREDITS_PER_RUN}")
 
     matches: list[dict] = []
-    source = "hybrid-v5.6"
+    source = "hybrid-v5.7"
 
     # 1) The Odds API: 핵심 8개 리그 h2h 단독 (실배당 + [샤프괴리])
     odds_events = fetch_odds_api_events(odds_key, now_utc)
@@ -1890,11 +1932,11 @@ def main() -> int:
         clean_matches.append(item)
 
     if core_matches and world_matches:
-        source = f"the-odds-api+{world_source_tag}-v5.6"
+        source = f"the-odds-api+{world_source_tag}-v5.7"
     elif core_matches:
-        source = "the-odds-api-v5.6"
+        source = "the-odds-api-v5.7"
     else:
-        source = f"{world_source_tag}-v5.6"
+        source = f"{world_source_tag}-v5.7"
 
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
