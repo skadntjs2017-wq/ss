@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.2)
+SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.3)
 
-핵심 변경 (v5.2 vs v5.1):
+핵심 변경 (v5.3 vs v5.2):
 1. API-Football 의존 제거 (선택 사항으로 전환):
    - GitHub Actions 공용 IP에서 계정 자동 정지(suspended) 시 3회 연속 실패 호출을
      낭비하지 않고 첫 오류 감지 즉시 스킵합니다.
@@ -13,7 +13,7 @@ SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5
    - 2순위: TheSportsDB 무료 v1 API (www.thesportsdb.com/api/v1/json/3/eventsday.php)
    - 3순위: ESPN all/scoreboard (강화된 Chrome 헤더 적용)
    - OddsAPI 핵심 경기를 우선 유지하고 팀명 매칭(teams_match)으로 중복을 제외한
-     전 세계 경기를 뒤에 병합 (MAX_TOTAL_MATCHES = 150, WINDOW_HOURS = 48).
+     전 세계 경기를 뒤에 병합 (MAX_TOTAL_MATCHES = 150, WINDOW_HOURS = 24).
 4. 정직한 배당 표기 & 카테고리 태깅:
    - [컵/로테이션주의], [유스], [여자], [리저브] 자동 태깅
    - 실배당 없는 일정은 "LiveScore 공개 일정(실배당 확인 필요)" /
@@ -43,8 +43,8 @@ SCORECARD_PATH = ROOT / "data" / "scorecard.json"
 KST = timezone(timedelta(hours=9))
 UTC = timezone.utc
 
-# 핵심 수집 파라미터 (v5.2)
-WINDOW_HOURS = 48
+# 핵심 수집 파라미터 (v5.3)
+WINDOW_HOURS = 24
 MAX_TOTAL_MATCHES = 150
 MIN_PICK_ODDS = 1.50
 MAX_PREDICTIONS_CALLS = 55
@@ -531,18 +531,26 @@ def _make_schedule_only_match(
 
     note_parts = list(cat_tags)
     note_parts.append(f"{source_label} 공개 일정(실배당 확인 필요)")
+    clean_home = " ".join(str(home or "Home").split())
+    clean_away = " ".join(str(away or "Away").split())
+    clean_league = " ".join(str(league_label or "Soccer").split())
+    # 긴 팀명/리그명에서 앱 자동조합 카드 텍스트가 잘리지 않도록 라벨 정리
+    pick_label = f"{clean_home} 승"
+    if len(pick_label) > 22:
+        pick_label = "홈 승"
+
     return {
         "id": mid,
-        "league": league_label,
+        "league": clean_league,
         "dateLabel": date_label,
         "kickoff": kickoff,
-        "homeTeam": home,
-        "awayTeam": away,
-        "summary": f"{league_label} {source_label} 공개 일정{(' ' + tag_str) if tag_str else ''}",
+        "homeTeam": clean_home,
+        "awayTeam": clean_away,
+        "summary": f"{clean_league} {source_label} 공개 일정{(' ' + tag_str) if tag_str else ''}",
         "picks": [
             {
                 "id": f"p-{mid}-1",
-                "label": f"{home} 승",
+                "label": pick_label,
                 "odds": 1.90,
                 "style": "BALANCED",
                 "note": " · ".join(note_parts),
@@ -1103,11 +1111,11 @@ def main() -> int:
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
 
-    print(f"=== SportsPickPro fetch_matches v5.2 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
+    print(f"=== SportsPickPro fetch_matches v5.3 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
     print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}")
 
     matches: list[dict] = []
-    source = "hybrid-v5.2"
+    source = "hybrid-v5.3"
 
     # 1) The Odds API: 핵심 8개 리그 h2h 단독 (실배당 + [샤프괴리])
     odds_events = fetch_odds_api_events(odds_key, now_utc)
@@ -1279,19 +1287,40 @@ def main() -> int:
         except Exception as e:
             print(f"[Scorecard] 업데이트 실패(계속 진행): {e}", file=sys.stderr)
 
-    # 7) _meta 제거 후 저장
+    # 7) _meta 제거 및 모든 경기 picks 필수 필드 무결성 보장
     clean_matches = []
     for m in matches:
         item = dict(m)
         item.pop("_meta", None)
+        picks = item.get("picks")
+        if not isinstance(picks, list) or not picks:
+            mid_fallback = str(item.get("id") or "unknown")
+            item["picks"] = [{
+                "id": f"p-{mid_fallback}-1",
+                "label": "홈 승",
+                "odds": 1.90,
+                "style": "BALANCED",
+                "note": "공개 일정(실배당 확인 필요)",
+                "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수",
+            }]
+        else:
+            p0 = dict(picks[0])
+            odds_val = safe_float(p0.get("odds"), 1.90)
+            p0["id"] = str(p0.get("id") or f"p-{item.get('id', 'x')}-1").strip()
+            p0["label"] = str(p0.get("label") or "홈 승").strip()
+            p0["odds"] = round(odds_val if odds_val > 1.01 else 1.90, 2)
+            p0["style"] = str(p0.get("style") or "BALANCED").strip()
+            p0["note"] = str(p0.get("note") or "공개 일정(실배당 확인 필요)").strip()
+            p0["risk"] = str(p0.get("risk") or "참고용 기본값 — 실제 배당 확인 필수").strip()
+            item["picks"] = [p0]
         clean_matches.append(item)
 
     if core_matches and world_matches:
-        source = f"the-odds-api+{world_source_tag}-v5.2"
+        source = f"the-odds-api+{world_source_tag}-v5.3"
     elif core_matches:
-        source = "the-odds-api-v5.2"
+        source = "the-odds-api-v5.3"
     else:
-        source = f"{world_source_tag}-v5.2"
+        source = f"{world_source_tag}-v5.3"
 
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
