@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.3)
+SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.4)
 
-핵심 변경 (v5.3 vs v5.2):
+핵심 변경 (v5.4 vs v5.3):
 1. API-Football 의존 제거 (선택 사항으로 전환):
    - GitHub Actions 공용 IP에서 계정 자동 정지(suspended) 시 3회 연속 실패 호출을
      낭비하지 않고 첫 오류 감지 즉시 스킵합니다.
@@ -43,11 +43,13 @@ SCORECARD_PATH = ROOT / "data" / "scorecard.json"
 KST = timezone(timedelta(hours=9))
 UTC = timezone.utc
 
-# 핵심 수집 파라미터 (v5.3)
+# 핵심 수집 파라미터 (v5.4)
 WINDOW_HOURS = 24
 MAX_TOTAL_MATCHES = 150
 MIN_PICK_ODDS = 1.50
 MAX_PREDICTIONS_CALLS = 55
+MAX_ODDS_API_CREDITS_PER_RUN = 16
+MIN_ODDS_API_REMAINING_CREDITS = 20
 
 # 브라우저 호환 기본 헤더 (클라우드/데이터센터 IP 403 완화용)
 CHROME_HEADERS: dict[str, str] = {
@@ -74,8 +76,9 @@ ESPN_HEADERS: dict[str, str] = {
     "Referer": "https://www.espn.com/soccer/scoreboard",
 }
 
-# The Odds API 무료 한도 보호용 핵심 8개 리그 (h2h 단독 = 8 credits/회)
-ODDS_API_LEAGUES: list[tuple[str, str]] = [
+# The Odds API 우선순위 축구 리그 풀 (무료 /v4/sports 조회 후 active=True 리그만 동적 호출)
+PRIORITY_ODDS_LEAGUES: list[tuple[str, str]] = [
+    # Priority 1: 핵심 빅리그 & UEFA 대항전
     ("soccer_epl", "EPL"),
     ("soccer_spain_la_liga", "라리가"),
     ("soccer_italy_serie_a", "세리에A"),
@@ -84,7 +87,38 @@ ODDS_API_LEAGUES: list[tuple[str, str]] = [
     ("soccer_portugal_primeira_liga", "포르투갈"),
     ("soccer_netherlands_eredivisie", "네덜란드"),
     ("soccer_turkey_super_league", "튀르키예"),
+    ("soccer_uefa_champs_league", "UCL"),
+    ("soccer_uefa_europa_league", "UEL"),
+    ("soccer_uefa_europa_conference_league", "UECL"),
+    # Priority 2: 주요 2부 · 상시 활성 · 컵대회
+    ("soccer_efl_champ", "EFL 챔피언십"),
+    ("soccer_england_league1", "잉글랜드 리그1"),
+    ("soccer_england_league2", "잉글랜드 리그2"),
+    ("soccer_belgium_first_div", "벨기에"),
+    ("soccer_spl", "스코틀랜드"),
+    ("soccer_greece_super_league", "그리스"),
+    ("soccer_australia_aleague", "호주 A리그"),
+    ("soccer_saudi_arabia_pro_league", "사우디"),
+    ("soccer_spain_segunda_division", "라리가2"),
+    ("soccer_germany_bundesliga2", "분데스리가2"),
+    ("soccer_italy_serie_b", "세리에B"),
+    ("soccer_france_ligue_two", "리그2"),
+    ("soccer_austria_bundesliga", "오스트리아"),
+    ("soccer_switzerland_superleague", "스위스"),
+    ("soccer_denmark_superliga", "덴마크"),
+    ("soccer_norway_eliteserien", "노르웨이"),
+    ("soccer_sweden_allsvenskan", "스웨덴"),
+    ("soccer_poland_ekstraklasa", "폴란드"),
+    ("soccer_korea_kleague1", "K리그1"),
+    ("soccer_japan_j_league", "J리그"),
+    ("soccer_brazil_campeonato", "브라질"),
+    ("soccer_argentina_primera_division", "아르헨티나"),
+    ("soccer_mexico_ligamx", "멕시코"),
+    ("soccer_usa_mls", "MLS"),
+    ("soccer_fa_cup", "FA컵"),
+    ("soccer_england_efl_cup", "카라바오컵"),
 ]
+ODDS_API_LEAGUES = PRIORITY_ODDS_LEAGUES
 
 CORE_AF_LEAGUE_IDS: dict[int, str] = {
     39: "EPL",
@@ -140,10 +174,21 @@ TEAM_STOPWORDS = {
 # HTTP / 날짜 / 유틸
 # ---------------------------------------------------------------------------
 
-def http_get_json(url: str, headers: dict[str, str] | None = None, timeout: int = 15) -> Any:
+def http_get_json_with_headers(
+    url: str,
+    headers: dict[str, str] | None = None,
+    timeout: int = 15,
+) -> tuple[Any, dict[str, str]]:
     req = urllib.request.Request(url, headers=headers or CHROME_HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        resp_headers = {k.lower(): v for k, v in resp.headers.items()}
+        payload = json.loads(resp.read().decode("utf-8"))
+        return payload, resp_headers
+
+
+def http_get_json(url: str, headers: dict[str, str] | None = None, timeout: int = 15) -> Any:
+    payload, _ = http_get_json_with_headers(url, headers=headers, timeout=timeout)
+    return payload
 
 
 def parse_iso_utc(iso_str: str) -> datetime | None:
@@ -353,15 +398,72 @@ def extract_h2h_odds_analysis(ev: dict) -> dict[str, Any]:
     }
 
 
+def discover_active_odds_soccer_leagues(api_key: str) -> list[tuple[str, str]]:
+    """
+    GET /v4/sports/ (0 credits!) 로 현재 active=True 인 축구 리그만 조회하고,
+    PRIORITY_ODDS_LEAGUES 순서를 우선 반영한 뒤 나머지 활성 리그를 뒤에 추가합니다.
+    """
+    url = f"https://api.the-odds-api.com/v4/sports/?{urllib.parse.urlencode({'apiKey': api_key})}"
+    try:
+        sports, _ = http_get_json_with_headers(url, timeout=15)
+    except Exception as e:
+        print(f"[OddsAPI] /v4/sports 조회 실패 -> 기본 우선순위 상위 {MAX_ODDS_API_CREDITS_PER_RUN}개 사용: {e}", file=sys.stderr)
+        return PRIORITY_ODDS_LEAGUES[:MAX_ODDS_API_CREDITS_PER_RUN]
+
+    if not isinstance(sports, list):
+        return PRIORITY_ODDS_LEAGUES[:MAX_ODDS_API_CREDITS_PER_RUN]
+
+    active_soccer: dict[str, str] = {}
+    for sp in sports:
+        if not isinstance(sp, dict):
+            continue
+        if sp.get("group") != "Soccer" or sp.get("active") is not True:
+            continue
+        key = str(sp.get("key") or "").strip()
+        if key:
+            active_soccer[key] = str(sp.get("title") or key).strip()
+
+    ordered: list[tuple[str, str]] = []
+    seen_keys: set[str] = set()
+    for p_key, p_label in PRIORITY_ODDS_LEAGUES:
+        if p_key in active_soccer and p_key not in seen_keys:
+            ordered.append((p_key, p_label))
+            seen_keys.add(p_key)
+
+    for a_key, a_title in active_soccer.items():
+        if a_key not in seen_keys:
+            ordered.append((a_key, a_title))
+            seen_keys.add(a_key)
+
+    print(
+        f"[OddsAPI] /v4/sports (0 credits): 활성 축구 리그 {len(active_soccer)}개 확인 "
+        f"(우선순위 매칭 {sum(1 for k, _ in PRIORITY_ODDS_LEAGUES if k in active_soccer)}개, "
+        f"일일 상한 {MAX_ODDS_API_CREDITS_PER_RUN} credits)"
+    )
+    return ordered
+
+
 def fetch_odds_api_events(api_key: str, now_utc: datetime) -> list[dict]:
     if not api_key:
         print("[OddsAPI] THE_ODDS_API_KEY 미설정 -> 스킵")
         return []
 
+    active_leagues = discover_active_odds_soccer_leagues(api_key)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
     collected: list[dict] = []
+    credits_used = 0
+    last_remaining: int | None = None
 
-    for sport_key, league_label in ODDS_API_LEAGUES:
+    for sport_key, league_label in active_leagues:
+        if credits_used >= MAX_ODDS_API_CREDITS_PER_RUN:
+            break
+        if last_remaining is not None and last_remaining <= MIN_ODDS_API_REMAINING_CREDITS:
+            print(
+                f"[OddsAPI] 남은 월 크레딧 안전 임계치({MIN_ODDS_API_REMAINING_CREDITS}) 도달 "
+                f"(남은 크레딧: {last_remaining}) -> 추가 호출 중단"
+            )
+            break
+
         qs = urllib.parse.urlencode({
             "apiKey": api_key,
             "regions": "eu",
@@ -370,10 +472,18 @@ def fetch_odds_api_events(api_key: str, now_utc: datetime) -> list[dict]:
         })
         url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/?{qs}"
         try:
-            events = http_get_json(url, timeout=15)
+            events, resp_headers = http_get_json_with_headers(url, timeout=15)
         except Exception as e:
             print(f"[OddsAPI] {league_label} 실패(스킵): {e}", file=sys.stderr)
             continue
+
+        credits_used += 1
+        rem_raw = resp_headers.get("x-requests-remaining")
+        if rem_raw is not None:
+            try:
+                last_remaining = int(float(rem_raw))
+            except Exception:
+                pass
 
         if not isinstance(events, list):
             print(f"[OddsAPI] {league_label} 비정상 응답(스킵)", file=sys.stderr)
@@ -397,9 +507,12 @@ def fetch_odds_api_events(api_key: str, now_utc: datetime) -> list[dict]:
                 "analysis": analysis,
             })
             kept += 1
-        print(f"[OddsAPI] {league_label}: {kept}경기 (윈도우 {WINDOW_HOURS}h)")
+        rem_info = f" | 남은 크레딧: {last_remaining}" if last_remaining is not None else ""
+        print(f"[OddsAPI] {league_label} ({credits_used}/{MAX_ODDS_API_CREDITS_PER_RUN}): {kept}경기 (윈도우 {WINDOW_HOURS}h){rem_info}")
 
-    print(f"[OddsAPI] 총 {len(collected)}경기 수집 완료")
+    if last_remaining is not None:
+        print(f"[OddsAPI] 남은 월 크레딧: {last_remaining}")
+    print(f"[OddsAPI] 총 {len(collected)}경기 수집 완료 (사용 {credits_used}/{MAX_ODDS_API_CREDITS_PER_RUN} credits)")
     return collected
 
 
@@ -1111,11 +1224,11 @@ def main() -> int:
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
 
-    print(f"=== SportsPickPro fetch_matches v5.3 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
-    print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}")
+    print(f"=== SportsPickPro fetch_matches v5.4 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
+    print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}, MAX_ODDS_CREDITS={MAX_ODDS_API_CREDITS_PER_RUN}")
 
     matches: list[dict] = []
-    source = "hybrid-v5.3"
+    source = "hybrid-v5.4"
 
     # 1) The Odds API: 핵심 8개 리그 h2h 단독 (실배당 + [샤프괴리])
     odds_events = fetch_odds_api_events(odds_key, now_utc)
@@ -1316,11 +1429,11 @@ def main() -> int:
         clean_matches.append(item)
 
     if core_matches and world_matches:
-        source = f"the-odds-api+{world_source_tag}-v5.3"
+        source = f"the-odds-api+{world_source_tag}-v5.4"
     elif core_matches:
-        source = "the-odds-api-v5.3"
+        source = "the-odds-api-v5.4"
     else:
-        source = f"{world_source_tag}-v5.3"
+        source = f"{world_source_tag}-v5.4"
 
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
