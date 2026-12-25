@@ -1018,7 +1018,7 @@ def main() -> int:
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
 
-    print(f"=== SportsPickPro fetch_matches v5 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
+    print(f"=== SportsPickPro fetch_matches v5.1 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
     print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}, MAX_PREDICTIONS={MAX_PREDICTIONS_CALLS}")
 
     # 안전 가드: matches를 반드시 먼저 초기화
@@ -1148,14 +1148,31 @@ def main() -> int:
         f"전세계 일정만: {len(world_schedule_only)}, 상한 {MAX_TOTAL_MATCHES})"
     )
 
-    # 6) 무키(No-Key) ESPN 공개 Scoreboard 폴백 (OddsAPI + API-Football 모두 0건일 때)
-    if not matches:
-        print("[Fallback] OddsAPI + API-Football 결과가 0건입니다 -> ESPN all/scoreboard 무키 폴백 실행")
-        espn_matches = fetch_from_espn_all(now_utc, days_ahead=2)
-        if espn_matches:
-            matches = espn_matches
-            source = "espn-public-all-v5"
-            print(f"[Fallback] ESPN 공개 피드로 {len(matches)}경기 확보")
+    # 6) 무키(No-Key) ESPN 공개 Scoreboard 병합/폴백:
+    #    API-Football이 0건(계정 정지, 키 미설정, 한도 초과, 오류 등)이면
+    #    OddsAPI 핵심 경기가 있더라도 ESPN 전 세계 일정을 함께 수집·병합합니다.
+    espn_added: list[dict] = []
+    if not upcoming_af_items:
+        print("[Fallback] API-Football 예정 경기가 0건입니다 -> ESPN all/scoreboard 무키 수집/병합 실행")
+        espn_raw = fetch_from_espn_all(now_utc, days_ahead=2)
+        if espn_raw:
+            deduped_espn: list[dict] = []
+            skipped_dup = 0
+            for em in espn_raw:
+                is_dup = any(
+                    teams_match(cm["homeTeam"], cm["awayTeam"], em["homeTeam"], em["awayTeam"])
+                    for cm in core_matches
+                )
+                if is_dup:
+                    skipped_dup += 1
+                    continue
+                deduped_espn.append(em)
+            espn_added = deduped_espn
+            matches = (core_matches + espn_added)[:MAX_TOTAL_MATCHES]
+            print(
+                f"[Fallback] ESPN 병합 완료: 추가 {len(espn_added)}경기 "
+                f"(OddsAPI 중복 제외 {skipped_dup}경기) -> 최종 {len(matches)}경기"
+            )
 
     # 7) 빈 피드 덮어쓰기 방지 가드 (OddsAPI + API-Football + ESPN 모두 0건일 때만 보존)
     if not matches:
@@ -1185,13 +1202,16 @@ def main() -> int:
         item.pop("_meta", None)
         clean_matches.append(item)
 
-    if source != "espn-public-all-v5":
-        if core_matches and (world_with_pred or world_schedule_only):
-            source = "odds-api+api-football-worldwide-v5"
-        elif core_matches:
-            source = "the-odds-api-v5"
-        else:
-            source = "api-football-worldwide-v5"
+    if core_matches and espn_added:
+        source = "the-odds-api+espn-all-v5"
+    elif espn_added:
+        source = "espn-public-all-v5"
+    elif core_matches and (world_with_pred or world_schedule_only):
+        source = "odds-api+api-football-worldwide-v5"
+    elif core_matches:
+        source = "the-odds-api-v5"
+    else:
+        source = "api-football-worldwide-v5"
 
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
