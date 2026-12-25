@@ -1,23 +1,32 @@
 {
-  "updatedAt": "2026-12-25 15:30 KST",
+  "updatedAt": "2026-12-25 16:03 KST",
   "summary": {
     "all": {
-      "total": 0,
       "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "pending": 7,
       "hitRate": 0.0,
-      "roi": 0.0
+      "roi": 0.0,
+      "profit": 0.0
     },
     "value": {
-      "total": 0,
       "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "pending": 1,
       "hitRate": 0.0,
-      "roi": 0.0
+      "roi": 0.0,
+      "profit": 0.0
     },
     "consensus4": {
-      "total": 0,
       "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "pending": 0,
       "hitRate": 0.0,
-      "roi": 0.0
+      "roi": 0.0,
+      "profit": 0.0
     }
   },
   "records": [],
@@ -68,5 +77,105 @@
       "hitRate": 0.0,
       "roiPct": 0.0
     }
-  }
+  },
+  "entries": [
+    {
+      "matchId": "odds-9b2b8f1670af",
+      "afFixtureId": null,
+      "date": "2026-12-26 밤",
+      "league": "EPL",
+      "homeTeam": "Aston Villa",
+      "awayTeam": "Leeds United",
+      "pickLabel": "Leeds United 승",
+      "pickSide": "away",
+      "odds": 3.55,
+      "isValue": true,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-0b8ecdf8f5e3",
+      "afFixtureId": null,
+      "date": "2026-12-27 새벽",
+      "league": "EPL",
+      "homeTeam": "Tottenham Hotspur",
+      "awayTeam": "Bournemouth",
+      "pickLabel": "Bournemouth 승",
+      "pickSide": "away",
+      "odds": 3.3,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-a9308d139486",
+      "afFixtureId": null,
+      "date": "2026-12-27 새벽",
+      "league": "EPL",
+      "homeTeam": "Ipswich Town",
+      "awayTeam": "Brentford",
+      "pickLabel": "Brentford 승",
+      "pickSide": "away",
+      "odds": 1.74,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-e2a2fa09d2bd",
+      "afFixtureId": null,
+      "date": "2026-12-27 새벽",
+      "league": "EPL",
+      "homeTeam": "Fulham",
+      "awayTeam": "Brighton and Hove Albion",
+      "pickLabel": "Brighton and Hove Albion 승",
+      "pickSide": "away",
+      "odds": 1.97,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-7064340b123b",
+      "afFixtureId": null,
+      "date": "2026-12-27 새벽",
+      "league": "EPL",
+      "homeTeam": "Everton",
+      "awayTeam": "Sunderland",
+      "pickLabel": "Everton 승",
+      "pickSide": "home",
+      "odds": 1.93,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-680ffa7384c1",
+      "afFixtureId": null,
+      "date": "2026-12-27 새벽",
+      "league": "EPL",
+      "homeTeam": "Hull City",
+      "awayTeam": "Liverpool",
+      "pickLabel": "Liverpool 승",
+      "pickSide": "away",
+      "odds": 1.58,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-ea74062cacb8",
+      "afFixtureId": null,
+      "date": "2026-12-27 새벽",
+      "league": "EPL",
+      "homeTeam": "Newcastle United",
+      "awayTeam": "Manchester City",
+      "pickLabel": "Manchester City 승",
+      "pickSide": "away",
+      "odds": 1.92,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    }
+  ]
 }

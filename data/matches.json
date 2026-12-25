@@ -1,33 +1,138 @@
 {
-  "updatedAt": "2026-12-23 18:45 KST",
-  "source": "v4:odds-api+api-football",
-  "windowHours": 24,
-  "matchCount": 1,
+  "updatedAt": "2026-12-25 16:03 KST",
+  "source": "the-odds-api-v5",
+  "matchCount": 7,
   "matches": [
     {
-      "id": "af-1593376",
-      "fixtureId": 1593376,
-      "league": "그리스",
-      "dateLabel": "2026-12-24 새벽",
-      "kickoff": "03:00",
-      "homeTeam": "Olympiakos Piraeus",
-      "awayTeam": "AEK Athens FC",
-      "summary": "그리스 · 추천: Olympiakos Piraeus 승 (2.09)",
-      "pickSide": "HOME",
-      "sharp_edge_pct": 0.0,
-      "xg_gap": 4.3,
-      "tags": [],
-      "altMarketHint": "예상 합산 6.0골 → 오버 2.5 참고 / 무 확률 45% → DNB(무승부 제외) 참고",
-      "isValue": false,
-      "isConsensus4": false,
+      "id": "odds-9b2b8f1670af",
+      "league": "EPL",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Aston Villa",
+      "awayTeam": "Leeds United",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
       "picks": [
         {
-          "id": "p-af-1593376",
-          "label": "Olympiakos Piraeus 승",
-          "odds": 2.09,
+          "id": "p-9b2b8f16-a",
+          "label": "Leeds United 승",
+          "odds": 3.55,
+          "style": "HIGH_VALUE",
+          "note": "[샤프괴리 +3.3%] · Betfair 실배당(pinnacle 공정확률 29.1%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-0b8ecdf8f5e3",
+      "league": "EPL",
+      "dateLabel": "2026-12-27 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Tottenham Hotspur",
+      "awayTeam": "Bournemouth",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
+      "picks": [
+        {
+          "id": "p-0b8ecdf8-a",
+          "label": "Bournemouth 승",
+          "odds": 3.3,
+          "style": "HIGH_VALUE",
+          "note": "샤프(pinnacle)대비 +1.5% · Betfair 실배당(pinnacle 공정확률 30.8%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-a9308d139486",
+      "league": "EPL",
+      "dateLabel": "2026-12-27 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Ipswich Town",
+      "awayTeam": "Brentford",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
+      "picks": [
+        {
+          "id": "p-a9308d13-a",
+          "label": "Brentford 승",
+          "odds": 1.74,
           "style": "BALANCED",
-          "note": "대체힌트: 예상 합산 6.0골 → 오버 2.5 참고 / 무 확률 45% → DNB(무승부 제외) 참고",
-          "risk": "라인업 확정·경기 전 배당 변동 확인 권장"
+          "note": "샤프(pinnacle)대비 -0.4% · 1xBet 실배당(pinnacle 공정확률 57.2%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-e2a2fa09d2bd",
+      "league": "EPL",
+      "dateLabel": "2026-12-27 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Fulham",
+      "awayTeam": "Brighton and Hove Albion",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
+      "picks": [
+        {
+          "id": "p-e2a2fa09-a",
+          "label": "Brighton and Hove Albion 승",
+          "odds": 1.97,
+          "style": "BALANCED",
+          "note": "샤프(pinnacle)대비 +0.4% · 1xBet 실배당(pinnacle 공정확률 50.9%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-7064340b123b",
+      "league": "EPL",
+      "dateLabel": "2026-12-27 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Everton",
+      "awayTeam": "Sunderland",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
+      "picks": [
+        {
+          "id": "p-7064340b-h",
+          "label": "Everton 승",
+          "odds": 1.93,
+          "style": "BALANCED",
+          "note": "샤프(pinnacle)대비 -1.8% · 1xBet 실배당(pinnacle 공정확률 50.9%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-680ffa7384c1",
+      "league": "EPL",
+      "dateLabel": "2026-12-27 새벽",
+      "kickoff": "02:30",
+      "homeTeam": "Hull City",
+      "awayTeam": "Liverpool",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
+      "picks": [
+        {
+          "id": "p-680ffa73-a",
+          "label": "Liverpool 승",
+          "odds": 1.58,
+          "style": "BALANCED",
+          "note": "샤프(pinnacle)대비 -0.8% · Betfair 실배당(pinnacle 공정확률 62.8%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "odds-ea74062cacb8",
+      "league": "EPL",
+      "dateLabel": "2026-12-27 새벽",
+      "kickoff": "05:00",
+      "homeTeam": "Newcastle United",
+      "awayTeam": "Manchester City",
+      "summary": "EPL 실배당·샤프괴리 분석 (북메이커 25곳)",
+      "picks": [
+        {
+          "id": "p-ea74062c-a",
+          "label": "Manchester City 승",
+          "odds": 1.92,
+          "style": "BALANCED",
+          "note": "샤프(pinnacle)대비 -1.6% · 1xBet 실배당(pinnacle 공정확률 51.3%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
         }
       ]
     }
