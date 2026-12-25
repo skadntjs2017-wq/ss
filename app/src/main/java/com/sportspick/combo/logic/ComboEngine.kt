@@ -19,12 +19,18 @@ object ComboEngine {
         minOdds: Double,
         folderCount: Int?, // null = auto (2..4)
         styleFilter: StyleFilter,
-        maxResults: Int = 18
+        maxResults: Int = 10
     ): List<GeneratedCombo> {
         val targetStyle = styleFilter.style
         // Cap working match pool to keep combinatorial search instant on 15-30+ matches
         val eligibleMatches = matches
-            .filter { it.picks.isNotEmpty() }
+            .mapNotNull { m ->
+                if (m.homeTeam.isBlank() || m.awayTeam.isBlank()) return@mapNotNull null
+                val validPicks = m.picks.filter { p ->
+                    p.label.isNotBlank() && p.odds.isFinite() && p.odds > 1.0
+                }
+                if (validPicks.isEmpty()) null else m.copy(picks = validPicks)
+            }
             .sortedByDescending { m ->
                 if (targetStyle == null) 0 else m.picks.count { it.style == targetStyle }
             }
