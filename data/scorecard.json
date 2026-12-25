@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 18:45 KST",
+  "updatedAt": "2026-12-25 15:30 KST",
   "summary": {
     "all": {
       "total": 0,
@@ -33,19 +33,20 @@
       "odds": 2.09,
       "isValue": false,
       "isConsensus4": false,
-      "status": "PENDING"
+      "status": "MISS",
+      "actualResult": "DRAW"
     }
   ],
   "buckets": {
     "all": {
       "total": 1,
       "hits": 0,
-      "misses": 0,
-      "pending": 1,
-      "staked": 0.0,
+      "misses": 1,
+      "pending": 0,
+      "staked": 1.0,
       "returned": 0,
       "hitRate": 0.0,
-      "roiPct": 0.0
+      "roiPct": -100.0
     },
     "value": {
       "total": 0,
