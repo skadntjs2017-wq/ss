@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25 17:54 KST",
-  "source": "the-odds-api+livescore-v5.5",
+  "updatedAt": "2026-12-25 18:02 KST",
+  "source": "the-odds-api+livescore-v5.6",
   "matchCount": 37,
   "matches": [
     {
@@ -17,7 +17,7 @@
           "label": "Western Sydney Wanderers 승",
           "odds": 1.71,
           "style": "BALANCED",
-          "note": "샤프(pinnacle)대비 -1.0% · Unibet (SE) 실배당(pinnacle 공정확률 57.9%)",
+          "note": "샤프(pinnacle)대비 -0.8% · Unibet (SE) 실배당(pinnacle 공정확률 58.0%)",
           "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
         }
       ]
