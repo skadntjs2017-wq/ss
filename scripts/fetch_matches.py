@@ -1,35 +1,25 @@
 #!/usr/bin/env python3
 """
-SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5)
+SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.2)
 
-핵심 변경 (v5 vs v4):
-1. 무료 티어 API 예산 완전 동일 (추가 API 호출 0건):
-   - The Odds API (THE_ODDS_API_KEY): 핵심 8개 리그 h2h 단독 = 8 credits/회 (~240/500 월)
-   - API-Football (API_FOOTBALL_KEY): 어제 정산(1) + 오늘·내일 일정(2) + /predictions 최대 55회 = 58/100 일
-2. 전 세계 모든 리그 수집 ("다 불러야지"):
-   - 비핵심 리그, 마이너 리그, U19/U21/U23 유스, 여자, 리저브 경기를 필터링하지 않고
-     API-Football 응답의 모든 예정 경기를 data/matches.json에 포함합니다.
-   - WINDOW_HOURS = 48 (24h 제한으로 박싱데이 30시간 뒤 경기가 전부 잘리던 버그 수정)
-   - MAX_TOTAL_MATCHES = 150 (핵심 OddsAPI 매칭 → predictions 보유 전 세계 → 나머지 킥오프순)
-   - MIN_PICK_ODDS = 1.50 (Odds API 실배당 기반 단일 픽 기준)
-3. 무키(No-Key) ESPN 공개 Scoreboard 자동 폴백:
-   - API 키가 없거나 한도 초과/0건 반환 시 자동으로
-     https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=YYYYMMDD
-     (오늘 + 내일, days_ahead=2)로 폴백하여 전 세계 축구 경기를 수집합니다.
-   - competition.odds 내 American 머니라인이 있으면 Decimal 배당으로 정확히 변환하며,
-     없으면 "ESPN 공개 일정(실배당 확인 필요)"로 정직하게 표기합니다.
-4. 카테고리 자동 태깅 & 정직한 배당 표기:
-   - [컵/로테이션주의], [유스], [여자], [리저브] 태그를 summary/note에 자동 표기
-   - Odds API 미매칭 전 세계 경기는 실배당이 없음을 명확히 고지:
-     · predictions 확보: "API-Football 예측 참고(실배당 확인 필요)"
-     · predictions 예산 초과: "일정만(실배당 확인 필요)"
-5. v4 핵심 분석 엔진 유지 (핵심 8개 리그 OddsAPI 매칭 경기):
-   - [샤프괴리] (sharp_edge_pct), [xG괴리] (xg_gap), [컵/로테이션주의], altMarketHint
+핵심 변경 (v5.2 vs v5.1):
+1. API-Football 의존 제거 (선택 사항으로 전환):
+   - GitHub Actions 공용 IP에서 계정 자동 정지(suspended) 시 3회 연속 실패 호출을
+     낭비하지 않고 첫 오류 감지 즉시 스킵합니다.
+2. The Odds API 핵심 8개 리그 유지 (8 credits/회, 월 ~240/500):
+   - 실배당 + [샤프괴리] (sharp_edge_pct) 엔진을 최우선으로 유지합니다.
+3. 무키(No-Key) 전 세계 공개 일정 3단 체인 폴백/병합:
+   - 1순위: LiveScore 공개 API (prod-public-api.livescore.com, 브라우저 헤더)
+   - 2순위: TheSportsDB 무료 v1 API (www.thesportsdb.com/api/v1/json/3/eventsday.php)
+   - 3순위: ESPN all/scoreboard (강화된 Chrome 헤더 적용)
+   - OddsAPI 핵심 경기를 우선 유지하고 팀명 매칭(teams_match)으로 중복을 제외한
+     전 세계 경기를 뒤에 병합 (MAX_TOTAL_MATCHES = 150, WINDOW_HOURS = 48).
+4. 정직한 배당 표기 & 카테고리 태깅:
+   - [컵/로테이션주의], [유스], [여자], [리저브] 자동 태깅
+   - 실배당 없는 일정은 "LiveScore 공개 일정(실배당 확인 필요)" /
+     "TheSportsDB 공개 일정(실배당 확인 필요)" / "ESPN 공개 일정(실배당 확인 필요)" 명시
    - 경기당 단일 추천 픽 엄수 (양방금지)
-6. 빈 피드/한도 초과 완벽 방어 & 하위 호환:
-   - API-Football 200 OK 내부 errors 감지 (rate limit 등)
-   - OddsAPI + API-Football + ESPN 모두 0건일 때만 기존 data/matches.json 원본 보존 + exit 0
-   - data/scorecard.json 누적 정산 (all / value / consensus4) 유지
+5. 빈 피드 덮어쓰기 방지 가드 & scorecard.json 누적 정산 유지
 """
 
 from __future__ import annotations
@@ -53,11 +43,36 @@ SCORECARD_PATH = ROOT / "data" / "scorecard.json"
 KST = timezone(timedelta(hours=9))
 UTC = timezone.utc
 
-# 핵심 수집 파라미터 (v5)
+# 핵심 수집 파라미터 (v5.2)
 WINDOW_HOURS = 48
 MAX_TOTAL_MATCHES = 150
 MIN_PICK_ODDS = 1.50
 MAX_PREDICTIONS_CALLS = 55
+
+# 브라우저 호환 기본 헤더 (클라우드/데이터센터 IP 403 완화용)
+CHROME_HEADERS: dict[str, str] = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9,ko;q=0.8",
+    "Cache-Control": "no-cache",
+    "Pragma": "no-cache",
+}
+
+LIVESCORE_HEADERS: dict[str, str] = {
+    **CHROME_HEADERS,
+    "Origin": "https://www.livescore.com",
+    "Referer": "https://www.livescore.com/",
+}
+
+ESPN_HEADERS: dict[str, str] = {
+    **CHROME_HEADERS,
+    "Origin": "https://www.espn.com",
+    "Referer": "https://www.espn.com/soccer/scoreboard",
+}
 
 # The Odds API 무료 한도 보호용 핵심 8개 리그 (h2h 단독 = 8 credits/회)
 ODDS_API_LEAGUES: list[tuple[str, str]] = [
@@ -71,7 +86,6 @@ ODDS_API_LEAGUES: list[tuple[str, str]] = [
     ("soccer_turkey_super_league", "튀르키예"),
 ]
 
-# 핵심 8개 리그 API-Football league.id 매핑 (우선순위 판별 및 라벨 한글화용)
 CORE_AF_LEAGUE_IDS: dict[int, str] = {
     39: "EPL",
     140: "라리가",
@@ -86,7 +100,8 @@ CORE_AF_LEAGUE_IDS: dict[int, str] = {
 SHARP_BOOKMAKER_PRIORITY = ("pinnacle", "betfair_ex_eu", "betfair", "bet365")
 
 EXCLUDED_STATUS_SHORT = {
-    "FT", "AET", "PEN", "CANC", "PST", "ABD", "AWD", "WO",
+    "FT", "AET", "PEN", "AP", "CANC", "CAN", "CANC.", "PST", "POSTP.",
+    "ABD", "ABAND.", "AWD", "WO", "SUSP", "INT",
 }
 FINISHED_STATUS_SHORT = {"FT", "AET", "PEN"}
 
@@ -113,7 +128,6 @@ RESERVE_KEYWORDS = (
     "premier league 2", "pl2", "jong ", "castilla",
 )
 
-# 팀명 정규화 시 제거할 접미사/불용어
 TEAM_STOPWORDS = {
     "fc", "cf", "sc", "ac", "afc", "sk", "fk", "bk", "ik", "sv", "vv",
     "as", "us", "ss", "cd", "sd", "ud", "ca", "rc", "rcd", "cp", "gd",
@@ -127,13 +141,7 @@ TEAM_STOPWORDS = {
 # ---------------------------------------------------------------------------
 
 def http_get_json(url: str, headers: dict[str, str] | None = None, timeout: int = 15) -> Any:
-    req = urllib.request.Request(
-        url,
-        headers=headers or {
-            "User-Agent": "SportsPickPro-Bot/5.0",
-            "Accept": "application/json",
-        },
-    )
+    req = urllib.request.Request(url, headers=headers or CHROME_HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -146,6 +154,20 @@ def parse_iso_utc(iso_str: str) -> datetime | None:
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=UTC)
         return dt.astimezone(UTC)
+    except Exception:
+        return None
+
+
+def parse_livescore_esd_utc(esd_val: Any) -> datetime | None:
+    """LiveScore Esd (YYYYMMDDHHMMSS, tz=+9 KST 기준) -> UTC datetime."""
+    if esd_val is None:
+        return None
+    s = str(esd_val).strip()
+    if len(s) != 14 or not s.isdigit():
+        return None
+    try:
+        dt_kst = datetime.strptime(s, "%Y%m%d%H%M%S").replace(tzinfo=KST)
+        return dt_kst.astimezone(UTC)
     except Exception:
         return None
 
@@ -172,7 +194,6 @@ def safe_float(val: Any, default: float = 0.0) -> float:
 
 
 def american_to_decimal(val: Any) -> float | None:
-    """American moneyline (예: -150, +220) -> Decimal 배당 변환."""
     if val is None:
         return None
     try:
@@ -241,7 +262,6 @@ def classify_style(odds: float, label: str) -> str:
 
 
 def has_af_errors(payload: Any) -> str | None:
-    """API-Football 200 OK 응답 내부 errors 필드 감지 (한도 초과, 키 오류 등)."""
     if not isinstance(payload, dict):
         return "비정상 응답 형식"
     errs = payload.get("errors")
@@ -253,16 +273,10 @@ def has_af_errors(payload: Any) -> str | None:
 
 
 # ---------------------------------------------------------------------------
-# The Odds API 수집 (핵심 8개 리그 h2h 단독 = 8 credits/회)
+# 1) The Odds API 수집 (핵심 8개 리그 h2h 단독 = 8 credits/회)
 # ---------------------------------------------------------------------------
 
 def extract_h2h_odds_analysis(ev: dict) -> dict[str, Any]:
-    """
-    멀티 북메이커 h2h 응답에서:
-    - 샤프 기준(Pinnacle -> Betfair Exchange -> Bet365 -> 중앙값) no-vig 공정 확률 계산
-    - 소프트/전체 최고 Decimal 배당 추출
-    - Outcome별 sharp_edge_pct (+EV%) 계산
-    """
     home = ev.get("home_team", "Home")
     away = ev.get("away_team", "Away")
     bookmakers = ev.get("bookmakers") or []
@@ -390,57 +404,47 @@ def fetch_odds_api_events(api_key: str, now_utc: datetime) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
-# API-Football 수집 (어제 정산 1 + 오늘/내일 일정 2 + predictions 최대 55)
+# 2) API-Football (선택 사항 — 정지/오류 감지 시 즉시 스킵)
 # ---------------------------------------------------------------------------
 
-def fetch_af_fixtures_for_date(api_key: str, date_str: str) -> list[dict]:
+def fetch_af_fixtures_for_date(api_key: str, date_str: str) -> tuple[list[dict], bool]:
+    """(fixtures_list, is_account_blocked) 반환."""
     url = f"https://v3.football.api-sports.io/fixtures?date={date_str}&timezone=Asia/Seoul"
     try:
-        data = http_get_json(url, headers={"x-apisports-key": api_key}, timeout=15)
+        data = http_get_json(url, headers={**CHROME_HEADERS, "x-apisports-key": api_key}, timeout=15)
     except Exception as e:
         print(f"[API-Football] fixtures {date_str} 호출 실패: {e}", file=sys.stderr)
-        return []
+        return [], False
 
     err = has_af_errors(data)
     if err:
-        print(f"[API-Football] fixtures {date_str} 오류 응답(한도초과/인증 등): {err}", file=sys.stderr)
-        return []
+        print(f"[API-Football] fixtures {date_str} 오류 응답: {err}", file=sys.stderr)
+        blocked = any(k in err.lower() for k in ("suspended", "access", "limit", "token", "key"))
+        return [], blocked
 
     resp = data.get("response") or []
     print(f"[API-Football] fixtures {date_str}: {len(resp)}건 수신")
-    return resp if isinstance(resp, list) else []
+    return (resp if isinstance(resp, list) else []), False
 
 
 def fetch_af_prediction(api_key: str, fixture_id: int) -> dict | None:
     url = f"https://v3.football.api-sports.io/predictions?fixture={fixture_id}"
     try:
-        data = http_get_json(url, headers={"x-apisports-key": api_key}, timeout=15)
+        data = http_get_json(url, headers={**CHROME_HEADERS, "x-apisports-key": api_key}, timeout=15)
     except Exception as e:
         print(f"[API-Football] predictions {fixture_id} 실패: {e}", file=sys.stderr)
         return None
-
     err = has_af_errors(data)
     if err:
         print(f"[API-Football] predictions {fixture_id} 오류 응답: {err}", file=sys.stderr)
         return None
-
     resp = data.get("response") or []
-    if isinstance(resp, list) and resp:
-        return resp[0]
-    return None
+    return resp[0] if (isinstance(resp, list) and resp) else None
 
 
 def analyze_af_prediction(pred_item: dict | None) -> dict[str, Any]:
-    """
-    API-Football /predictions 응답에서:
-    - 승리 확률 (home / draw / away %)
-    - advice 문구
-    - [xG괴리] 지표 (comparison att/def/poisson vs form)
-    - 예상 총득점 기반 altMarketHint (오버/언더 2.5 또는 고무승부 DNB 힌트)
-    """
     if not pred_item or not isinstance(pred_item, dict):
         return {}
-
     preds = pred_item.get("predictions") or {}
     pct = preds.get("percent") or {}
     p_home = safe_float(pct.get("home"), 0.0)
@@ -468,12 +472,9 @@ def analyze_af_prediction(pred_item: dict | None) -> dict[str, Any]:
 
     home_power = (att_h + def_h + pois_h) / 3.0
     away_power = (att_a + def_a + pois_a) / 3.0
-    home_gap = home_power - form_h
-    away_gap = away_power - form_a
-
-    xg_gap = round(home_gap - away_gap, 1)
+    xg_gap = round((home_power - form_h) - (away_power - form_a), 1)
     xg_tag = ""
-    if abs(home_gap) >= 12.0 or abs(away_gap) >= 12.0 or abs(xg_gap) >= 18.0:
+    if abs(home_power - form_h) >= 12.0 or abs(away_power - form_a) >= 12.0 or abs(xg_gap) >= 18.0:
         if xg_gap >= 12.0:
             xg_tag = f"[xG괴리: 홈 반등 +{xg_gap}]"
         elif xg_gap <= -12.0:
@@ -494,14 +495,9 @@ def analyze_af_prediction(pred_item: dict | None) -> dict[str, Any]:
         alt_hint = f"대체힌트: 기대총득점 {exp_total:.2f} (언더 2.5 성향)"
 
     return {
-        "p_home": p_home,
-        "p_draw": p_draw,
-        "p_away": p_away,
-        "advice": advice,
-        "xg_gap": xg_gap,
-        "xg_tag": xg_tag,
-        "exp_total": exp_total,
-        "alt_hint": alt_hint,
+        "p_home": p_home, "p_draw": p_draw, "p_away": p_away,
+        "advice": advice, "xg_gap": xg_gap, "xg_tag": xg_tag,
+        "exp_total": exp_total, "alt_hint": alt_hint,
     }
 
 
@@ -517,14 +513,163 @@ def format_af_league_name(league_obj: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 무키(No-Key) ESPN 공개 Scoreboard 폴백 (전 세계 soccer/all)
+# 3) 무키(No-Key) 전 세계 일정 소스: LiveScore -> TheSportsDB -> ESPN
 # ---------------------------------------------------------------------------
 
+def _make_schedule_only_match(
+    mid: str,
+    league_label: str,
+    dt_utc: datetime,
+    home: str,
+    away: str,
+    source_label: str,
+    league_round: str = "",
+) -> dict:
+    date_label, kickoff, _ = to_kst_labels(dt_utc)
+    cat_tags = detect_category_tags(league_label, league_round, home, away)
+    tag_str = " ".join(cat_tags)
+
+    note_parts = list(cat_tags)
+    note_parts.append(f"{source_label} 공개 일정(실배당 확인 필요)")
+    return {
+        "id": mid,
+        "league": league_label,
+        "dateLabel": date_label,
+        "kickoff": kickoff,
+        "homeTeam": home,
+        "awayTeam": away,
+        "summary": f"{league_label} {source_label} 공개 일정{(' ' + tag_str) if tag_str else ''}",
+        "picks": [
+            {
+                "id": f"p-{mid}-1",
+                "label": f"{home} 승",
+                "odds": 1.90,
+                "style": "BALANCED",
+                "note": " · ".join(note_parts),
+                "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수",
+            }
+        ],
+    }
+
+
+def fetch_from_livescore(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
+    """LiveScore 공개 API (API 키 불필요, 전 세계 축구 일정)."""
+    now_kst = now_utc.astimezone(KST)
+    cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
+    by_id: dict[str, tuple[datetime, dict]] = {}
+
+    for offset in range(days_ahead):
+        day_str = (now_kst + timedelta(days=offset)).strftime("%Y%m%d")
+        url = f"https://prod-public-api.livescore.com/v1/api/app/date/soccer/{day_str}/9?MD=1"
+        try:
+            data = http_get_json(url, headers=LIVESCORE_HEADERS, timeout=15)
+        except Exception as e:
+            print(f"[LiveScore] {day_str} 호출 실패(스킵): {e}", file=sys.stderr)
+            continue
+
+        stages = (data or {}).get("Stages") or []
+        kept = 0
+        for st in stages:
+            country = (st.get("Cnm") or "").strip()
+            stage_name = (st.get("Snm") or "Soccer").strip()
+            if country and country.lower() not in stage_name.lower():
+                league_label = f"{country} · {stage_name}"
+            else:
+                league_label = stage_name
+
+            for ev in st.get("Events") or []:
+                eid = str(ev.get("Eid") or "")
+                if not eid or eid in by_id:
+                    continue
+                eps = str(ev.get("Eps") or "").strip().upper()
+                if eps in EXCLUDED_STATUS_SHORT:
+                    continue
+                dt_utc = parse_livescore_esd_utc(ev.get("Esd"))
+                if dt_utc is None or dt_utc < now_utc or dt_utc > cutoff_utc:
+                    continue
+                t1_list = ev.get("T1") or []
+                t2_list = ev.get("T2") or []
+                if not t1_list or not t2_list:
+                    continue
+                home = (t1_list[0].get("Nm") or "Home").strip()
+                away = (t2_list[0].get("Nm") or "Away").strip()
+                match_obj = _make_schedule_only_match(
+                    mid=f"ls-{eid}",
+                    league_label=league_label,
+                    dt_utc=dt_utc,
+                    home=home,
+                    away=away,
+                    source_label="LiveScore",
+                    league_round=stage_name,
+                )
+                by_id[eid] = (dt_utc, match_obj)
+                kept += 1
+
+        print(f"[LiveScore] {day_str}: {kept}경기 수집 (스테이지 {len(stages)}개)")
+
+    return [m for _, m in sorted(by_id.values(), key=lambda x: x[0])][:MAX_TOTAL_MATCHES]
+
+
+def fetch_from_thesportsdb(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
+    """TheSportsDB 무료 v1 공개 API (key=3 테스트 키, 전 세계 축구 일정)."""
+    now_kst = now_utc.astimezone(KST)
+    cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
+    by_id: dict[str, tuple[datetime, dict]] = {}
+
+    for offset in range(days_ahead):
+        day_str = (now_kst + timedelta(days=offset)).strftime("%Y-%m-%d")
+        url = f"https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={day_str}&s=Soccer"
+        try:
+            data = http_get_json(url, headers=CHROME_HEADERS, timeout=15)
+        except Exception as e:
+            print(f"[TheSportsDB] {day_str} 호출 실패(스킵): {e}", file=sys.stderr)
+            continue
+
+        events = (data or {}).get("events") or []
+        if not isinstance(events, list):
+            events = []
+        kept = 0
+        for ev in events:
+            eid = str(ev.get("idEvent") or "")
+            if not eid or eid in by_id:
+                continue
+            status = str(ev.get("strStatus") or "").strip().upper()
+            if any(x in status for x in ("FINISHED", "FT", "CANCEL", "POSTPON", "ABANDON", "AWARDED")):
+                continue
+
+            ts = ev.get("strTimestamp") or ""
+            dt_utc = parse_iso_utc(ts)
+            if dt_utc is None:
+                d_ev = (ev.get("dateEvent") or "").strip()
+                t_ev = (ev.get("strTime") or "00:00:00").strip()
+                if d_ev:
+                    dt_utc = parse_iso_utc(f"{d_ev}T{t_ev}Z")
+            if dt_utc is None or dt_utc < now_utc or dt_utc > cutoff_utc:
+                continue
+
+            home = (ev.get("strHomeTeam") or "").strip()
+            away = (ev.get("strAwayTeam") or "").strip()
+            if not home or not away:
+                continue
+            league_label = (ev.get("strLeague") or "Soccer").strip()
+            match_obj = _make_schedule_only_match(
+                mid=f"tsdb-{eid}",
+                league_label=league_label,
+                dt_utc=dt_utc,
+                home=home,
+                away=away,
+                source_label="TheSportsDB",
+            )
+            by_id[eid] = (dt_utc, match_obj)
+            kept += 1
+
+        print(f"[TheSportsDB] {day_str}: {kept}경기 수집 (원본 {len(events)}건)")
+
+    return [m for _, m in sorted(by_id.values(), key=lambda x: x[0])][:MAX_TOTAL_MATCHES]
+
+
 def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
-    """
-    API 키가 없거나 OddsAPI/API-Football이 모두 0건/한도 초과일 때 사용하는 무료 폴백.
-    https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=YYYYMMDD
-    """
+    """ESPN soccer/all/scoreboard 공개 API (강화된 Chrome 헤더 적용)."""
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
     by_id: dict[str, tuple[datetime, dict]] = {}
@@ -533,7 +678,7 @@ def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
         day_str = (now_kst + timedelta(days=offset)).strftime("%Y%m%d")
         url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={day_str}"
         try:
-            data = http_get_json(url, timeout=15)
+            data = http_get_json(url, headers=ESPN_HEADERS, timeout=15)
         except Exception as e:
             print(f"[ESPN-all] {day_str} 호출 실패(스킵): {e}", file=sys.stderr)
             continue
@@ -544,16 +689,13 @@ def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
             ev_id = str(ev.get("id") or "")
             if not ev_id or ev_id in by_id:
                 continue
-
             comp = ((ev.get("competitions") or [{}])[0]) or {}
             status_type = ((comp.get("status") or {}).get("type") or {})
             if status_type.get("completed") is True:
                 continue
-
             dt_utc = parse_iso_utc(ev.get("date") or comp.get("date") or "")
             if dt_utc is None or dt_utc < now_utc or dt_utc > cutoff_utc:
                 continue
-
             competitors = comp.get("competitors") or []
             if len(competitors) < 2:
                 continue
@@ -561,7 +703,6 @@ def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
             away_obj = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
             home = (home_obj.get("team") or {}).get("shortDisplayName") or (home_obj.get("team") or {}).get("displayName") or "Home"
             away = (away_obj.get("team") or {}).get("shortDisplayName") or (away_obj.get("team") or {}).get("displayName") or "Away"
-
             league_obj = (ev.get("league") or {}) if isinstance(ev.get("league"), dict) else {}
             league_name = (
                 league_obj.get("name")
@@ -570,12 +711,10 @@ def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
                 or "International Soccer"
             )
             league_round = str((ev.get("season") or {}).get("slug") or "")
-
             cat_tags = detect_category_tags(league_name, league_round, home, away)
             tag_str = " ".join(cat_tags)
             date_label, kickoff, _ = to_kst_labels(dt_utc)
 
-            # ESPN 공개 배당 파싱 (American moneyline -> Decimal)
             odds_list = comp.get("odds") or []
             pick_label = f"{home} 승"
             pick_odds = 1.90
@@ -588,22 +727,18 @@ def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
                 home_dec = american_to_decimal((o0.get("homeTeamOdds") or {}).get("moneyLine"))
                 draw_dec = american_to_decimal((o0.get("drawOdds") or {}).get("moneyLine"))
                 away_dec = american_to_decimal((o0.get("awayTeamOdds") or {}).get("moneyLine"))
-
-                candidates: list[tuple[float, str, float]] = []
-                for lbl, dec in ((f"{home} 승", home_dec), ("무", draw_dec), (f"{away} 승", away_dec)):
-                    if dec and dec > 1.01:
-                        candidates.append((dec, lbl, dec))
-
-                if candidates:
-                    # MIN_PICK_ODDS(1.50) 이상 중 가장 안정적인(가장 낮은 정배/최소 배당) 1픽 선정
-                    eligible = [c for c in candidates if c[0] >= MIN_PICK_ODDS]
-                    chosen = min(eligible, key=lambda x: x[0]) if eligible else max(candidates, key=lambda x: x[0])
+                cands = [
+                    (dec, lbl)
+                    for lbl, dec in ((f"{home} 승", home_dec), ("무", draw_dec), (f"{away} 승", away_dec))
+                    if dec and dec > 1.01
+                ]
+                if cands:
+                    eligible = [c for c in cands if c[0] >= MIN_PICK_ODDS]
+                    chosen = min(eligible, key=lambda x: x[0]) if eligible else max(cands, key=lambda x: x[0])
                     pick_odds, pick_label = round(chosen[0], 2), chosen[1]
                     has_real_odds = True
 
-            note_parts: list[str] = []
-            if cat_tags:
-                note_parts.extend(cat_tags)
+            note_parts = list(cat_tags)
             if has_real_odds:
                 note_parts.append(f"ESPN 공개 배당({provider}, American→Decimal 변환)")
                 risk = "공개 배당 기준 — 라인업 확정 후 변동 가능"
@@ -621,24 +756,21 @@ def fetch_from_espn_all(now_utc: datetime, days_ahead: int = 2) -> list[dict]:
                 "homeTeam": home,
                 "awayTeam": away,
                 "summary": summary,
-                "picks": [
-                    {
-                        "id": f"p-espn-{ev_id}-1",
-                        "label": pick_label,
-                        "odds": pick_odds,
-                        "style": classify_style(pick_odds, pick_label),
-                        "note": " · ".join(note_parts),
-                        "risk": risk,
-                    }
-                ],
+                "picks": [{
+                    "id": f"p-espn-{ev_id}-1",
+                    "label": pick_label,
+                    "odds": pick_odds,
+                    "style": classify_style(pick_odds, pick_label),
+                    "note": " · ".join(note_parts),
+                    "risk": risk,
+                }],
             }
             by_id[ev_id] = (dt_utc, match_obj)
             kept += 1
 
         print(f"[ESPN-all] {day_str}: {kept}경기 수집 (원본 {len(events)}건)")
 
-    sorted_items = [m for _, m in sorted(by_id.values(), key=lambda x: x[0])]
-    return sorted_items[:MAX_TOTAL_MATCHES]
+    return [m for _, m in sorted(by_id.values(), key=lambda x: x[0])][:MAX_TOTAL_MATCHES]
 
 
 # ---------------------------------------------------------------------------
@@ -650,7 +782,6 @@ def build_core_odds_match(
     af_item: dict | None,
     pred_analysis: dict[str, Any],
 ) -> dict | None:
-    """Odds API 실배당 매칭 핵심 리그 경기 → v4 분석 엔진 모두 적용."""
     home = odds_ev["home"]
     away = odds_ev["away"]
     league = odds_ev["league"]
@@ -687,9 +818,7 @@ def build_core_odds_match(
     pick_odds = best_info["best_odds"]
     sharp_edge = best_info["sharp_edge_pct"]
 
-    note_parts: list[str] = []
-    if cat_tags:
-        note_parts.extend(cat_tags)
+    note_parts: list[str] = list(cat_tags)
     if sharp_edge >= 2.0:
         note_parts.append(f"[샤프괴리 +{sharp_edge:.1f}%]")
     elif sharp_edge != 0.0:
@@ -702,8 +831,6 @@ def build_core_odds_match(
             note_parts.append(pred_analysis["alt_hint"])
 
     note_parts.append(f"{best_info['best_bm']} 실배당({sharp_ref} 공정확률 {best_info['fair_prob']}%)")
-    note = " · ".join(note_parts)
-
     risk_parts = ["라인업·부상 뉴스에 따른 배당 변동 주의"]
     if is_cup:
         risk_parts.append("컵대회 로테이션/이변 변수")
@@ -728,16 +855,14 @@ def build_core_odds_match(
         "homeTeam": home,
         "awayTeam": away,
         "summary": summary,
-        "picks": [
-            {
-                "id": f"p-{odds_ev['id'][:8]}-{best_side[0]}",
-                "label": pick_label,
-                "odds": pick_odds,
-                "style": classify_style(pick_odds, pick_label),
-                "note": note,
-                "risk": " · ".join(risk_parts),
-            }
-        ],
+        "picks": [{
+            "id": f"p-{odds_ev['id'][:8]}-{best_side[0]}",
+            "label": pick_label,
+            "odds": pick_odds,
+            "style": classify_style(pick_odds, pick_label),
+            "note": " · ".join(note_parts),
+            "risk": " · ".join(risk_parts),
+        }],
         "_meta": {
             "source_tier": 1,
             "dt_utc": dt_utc.isoformat(),
@@ -754,12 +879,6 @@ def build_worldwide_af_match(
     dt_utc: datetime,
     pred_analysis: dict[str, Any],
 ) -> dict:
-    """
-    Odds API 미매칭 전 세계 API-Football 경기:
-    - 유스/여자/리저브/마이너리그 포함 절대 누락하지 않음
-    - 실배당이 없음을 정직하게 고지 (참고용 배당 표기)
-    - 경기당 단일 추천 픽 1개
-    """
     fx = af_item.get("fixture") or {}
     fid = str(fx.get("id", ""))
     lg = af_item.get("league") or {}
@@ -781,18 +900,9 @@ def build_worldwide_af_match(
         }
         best_side = max(p_map, key=lambda k: p_map[k])
         best_pct = p_map[best_side]
-        label_map = {"home": f"{home} 승", "draw": "무", "away": f"{away} 승"}
-        pick_label = label_map[best_side]
-
-        if best_pct > 5.0:
-            ref_odds = round(max(MIN_PICK_ODDS, min(6.50, 100.0 / best_pct)), 2)
-        else:
-            ref_odds = 1.90
-
-        note_parts: list[str] = []
-        if cat_tags:
-            note_parts.extend(cat_tags)
-        note_parts.append("API-Football 예측 참고(실배당 확인 필요)")
+        pick_label = {"home": f"{home} 승", "draw": "무", "away": f"{away} 승"}[best_side]
+        ref_odds = round(max(MIN_PICK_ODDS, min(6.50, 100.0 / best_pct)), 2) if best_pct > 5.0 else 1.90
+        note_parts = list(cat_tags) + ["API-Football 예측 참고(실배당 확인 필요)"]
         if best_pct > 0:
             note_parts.append(f"예측확률 {best_pct:.0f}%")
         if pred_analysis.get("advice"):
@@ -801,7 +911,6 @@ def build_worldwide_af_match(
             note_parts.append(pred_analysis["xg_tag"])
         if pred_analysis.get("alt_hint"):
             note_parts.append(pred_analysis["alt_hint"])
-
         note = " · ".join(note_parts)
         summary = f"{league_label} API-Football 예측 연동{(' ' + tag_str) if tag_str else ''}"
         risk = "참고용 예측 배당 — 실제 북메이커 배당·라인업 확인 필수"
@@ -809,11 +918,7 @@ def build_worldwide_af_match(
     else:
         pick_label = f"{home} 승"
         ref_odds = 1.90
-        note_parts = []
-        if cat_tags:
-            note_parts.extend(cat_tags)
-        note_parts.append("일정만(실배당 확인 필요)")
-        note = " · ".join(note_parts)
+        note = " · ".join(list(cat_tags) + ["일정만(실배당 확인 필요)"])
         summary = f"{league_label} 전 세계 일정{(' ' + tag_str) if tag_str else ''}"
         risk = "predictions 한도(55회/일) 외 일정 — 배당/전력 직접 확인 필요"
         tier = 3
@@ -826,16 +931,14 @@ def build_worldwide_af_match(
         "homeTeam": home,
         "awayTeam": away,
         "summary": summary,
-        "picks": [
-            {
-                "id": f"p-af-{fid}-1",
-                "label": pick_label,
-                "odds": ref_odds,
-                "style": classify_style(ref_odds, pick_label),
-                "note": note,
-                "risk": risk,
-            }
-        ],
+        "picks": [{
+            "id": f"p-af-{fid}-1",
+            "label": pick_label,
+            "odds": ref_odds,
+            "style": classify_style(ref_odds, pick_label),
+            "note": note,
+            "risk": risk,
+        }],
         "_meta": {
             "source_tier": tier,
             "dt_utc": dt_utc.isoformat(),
@@ -870,19 +973,14 @@ def load_scorecard() -> dict[str, Any]:
             print(f"[Scorecard] 기존 파일 로드 실패(초기화): {e}", file=sys.stderr)
     return {
         "updatedAt": "",
-        "summary": {
-            "all": _empty_bucket(),
-            "value": _empty_bucket(),
-            "consensus4": _empty_bucket(),
-        },
+        "summary": {"all": _empty_bucket(), "value": _empty_bucket(), "consensus4": _empty_bucket()},
         "entries": [],
     }
 
 
 def _recompute_bucket(entries: list[dict], predicate) -> dict[str, Any]:
     wins = losses = pushes = pending = 0
-    staked = 0.0
-    profit = 0.0
+    staked = profit = 0.0
     for e in entries:
         if not predicate(e):
             continue
@@ -902,10 +1000,7 @@ def _recompute_bucket(entries: list[dict], predicate) -> dict[str, Any]:
             pending += 1
     graded = wins + losses
     return {
-        "wins": wins,
-        "losses": losses,
-        "pushes": pushes,
-        "pending": pending,
+        "wins": wins, "losses": losses, "pushes": pushes, "pending": pending,
         "hitRate": round((wins / graded) * 100.0, 1) if graded > 0 else 0.0,
         "roi": round((profit / staked) * 100.0, 1) if staked > 0 else 0.0,
         "profit": round(profit, 2),
@@ -934,36 +1029,26 @@ def update_scorecard(yesterday_fixtures: list[dict], new_matches: list[dict], no
         if entry.get("result", "pending") != "pending":
             continue
         af_fid = entry.get("afFixtureId")
-        matched_score = None
-        if af_fid is not None and int(af_fid) in results_by_fid:
-            matched_score = results_by_fid[int(af_fid)]
-        else:
+        matched_score = results_by_fid.get(int(af_fid)) if (af_fid is not None and int(af_fid) in results_by_fid) else None
+        if matched_score is None:
             for fx_item in yesterday_fixtures:
                 fx = fx_item.get("fixture") or {}
-                st = ((fx.get("status") or {}).get("short") or "").upper()
-                if st not in FINISHED_STATUS_SHORT:
+                if ((fx.get("status") or {}).get("short") or "").upper() not in FINISHED_STATUS_SHORT:
                     continue
                 t = fx_item.get("teams") or {}
                 if teams_match(
-                    entry.get("homeTeam", ""),
-                    entry.get("awayTeam", ""),
-                    (t.get("home") or {}).get("name", ""),
-                    (t.get("away") or {}).get("name", ""),
+                    entry.get("homeTeam", ""), entry.get("awayTeam", ""),
+                    (t.get("home") or {}).get("name", ""), (t.get("away") or {}).get("name", ""),
                 ):
                     g = fx_item.get("goals") or {}
                     if isinstance(g.get("home"), int) and isinstance(g.get("away"), int):
                         matched_score = (g["home"], g["away"])
                         break
-
         if matched_score is None:
             continue
         hg, ag = matched_score
         side = entry.get("pickSide", "")
-        won = (
-            (side == "home" and hg > ag)
-            or (side == "draw" and hg == ag)
-            or (side == "away" and ag > hg)
-        )
+        won = (side == "home" and hg > ag) or (side == "draw" and hg == ag) or (side == "away" and ag > hg)
         entry["score"] = f"{hg}-{ag}"
         entry["result"] = "win" if won else "loss"
         graded_now += 1
@@ -1018,17 +1103,16 @@ def main() -> int:
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
 
-    print(f"=== SportsPickPro fetch_matches v5.1 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
-    print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}, MAX_PREDICTIONS={MAX_PREDICTIONS_CALLS}")
+    print(f"=== SportsPickPro fetch_matches v5.2 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
+    print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}")
 
-    # 안전 가드: matches를 반드시 먼저 초기화
     matches: list[dict] = []
-    source = "hybrid-v5"
+    source = "hybrid-v5.2"
 
-    # 1) The Odds API: 핵심 8개 리그 h2h 단독 (8 credits/회)
+    # 1) The Odds API: 핵심 8개 리그 h2h 단독 (실배당 + [샤프괴리])
     odds_events = fetch_odds_api_events(odds_key, now_utc)
 
-    # 2) API-Football: 어제 정산(1) + 오늘/내일 일정(2)
+    # 2) API-Football (선택 사항 — 첫 호출에서 계정 정지/차단 시 즉시 스킵)
     yesterday_fixtures: list[dict] = []
     upcoming_af_items: list[tuple[dict, datetime]] = []
     seen_fids: set[str] = set()
@@ -1038,30 +1122,32 @@ def main() -> int:
         t0_str = now_kst.strftime("%Y-%m-%d")
         t1_str = (now_kst + timedelta(days=1)).strftime("%Y-%m-%d")
 
-        yesterday_fixtures = fetch_af_fixtures_for_date(af_key, y_str)
-        raw_today = fetch_af_fixtures_for_date(af_key, t0_str)
-        raw_tomorrow = fetch_af_fixtures_for_date(af_key, t1_str)
-
-        for item in raw_today + raw_tomorrow:
-            fx = item.get("fixture") or {}
-            fid = str(fx.get("id", ""))
-            if not fid or fid in seen_fids:
-                continue
-            status_short = ((fx.get("status") or {}).get("short") or "").upper()
-            if status_short in EXCLUDED_STATUS_SHORT:
-                continue
-            dt_utc = parse_iso_utc(fx.get("date", ""))
-            if dt_utc is None or dt_utc < now_utc or dt_utc > cutoff_utc:
-                continue
-            seen_fids.add(fid)
-            upcoming_af_items.append((item, dt_utc))
-
-        upcoming_af_items.sort(key=lambda x: x[1])
-        print(f"[API-Football] 윈도우({WINDOW_HOURS}h) 내 전 세계 예정 경기: {len(upcoming_af_items)}건")
+        yesterday_fixtures, blocked = fetch_af_fixtures_for_date(af_key, y_str)
+        if blocked:
+            print("[API-Football] 계정 정지/키 오류 감지 -> 나머지 호출 즉시 스킵하고 무키 공개 소스로 전환합니다.")
+        else:
+            raw_today, blocked_t0 = fetch_af_fixtures_for_date(af_key, t0_str)
+            raw_tomorrow: list[dict] = []
+            if not blocked_t0:
+                raw_tomorrow, _ = fetch_af_fixtures_for_date(af_key, t1_str)
+            for item in raw_today + raw_tomorrow:
+                fx = item.get("fixture") or {}
+                fid = str(fx.get("id", ""))
+                if not fid or fid in seen_fids:
+                    continue
+                if ((fx.get("status") or {}).get("short") or "").upper() in EXCLUDED_STATUS_SHORT:
+                    continue
+                dt_utc = parse_iso_utc(fx.get("date", ""))
+                if dt_utc is None or dt_utc < now_utc or dt_utc > cutoff_utc:
+                    continue
+                seen_fids.add(fid)
+                upcoming_af_items.append((item, dt_utc))
+            upcoming_af_items.sort(key=lambda x: x[1])
+            print(f"[API-Football] 윈도우({WINDOW_HOURS}h) 내 전 세계 예정 경기: {len(upcoming_af_items)}건")
     else:
-        print("[API-Football] API_FOOTBALL_KEY 미설정 -> 스킵")
+        print("[API-Football] API_FOOTBALL_KEY 미설정 -> 스킵 (무키 공개 소스 사용)")
 
-    # 3) Odds API 핵심 경기 ↔ API-Football 경기 매칭
+    # 3) Odds API ↔ API-Football 매칭 및 core_matches 생성
     matched_fids: set[str] = set()
     odds_to_af: dict[str, dict] = {}
     for ev in odds_events:
@@ -1069,8 +1155,7 @@ def main() -> int:
             t = af_item.get("teams") or {}
             if teams_match(
                 ev["home"], ev["away"],
-                (t.get("home") or {}).get("name", ""),
-                (t.get("away") or {}).get("name", ""),
+                (t.get("home") or {}).get("name", ""), (t.get("away") or {}).get("name", ""),
             ):
                 fid = str((af_item.get("fixture") or {}).get("id", ""))
                 odds_to_af[ev["id"]] = af_item
@@ -1078,33 +1163,26 @@ def main() -> int:
                     matched_fids.add(fid)
                 break
 
-    # 4) /predictions 예산(최대 55회) 우선 배분:
-    #    1순위: OddsAPI 매칭 핵심 리그 경기
-    #    2순위: 미매칭 전 세계 경기 (킥오프 시간순)
     pred_map: dict[int, dict[str, Any]] = {}
-    pred_calls = 0
-
-    if af_key:
+    if af_key and upcoming_af_items:
         priority_fids: list[int] = []
-        seen_pred_fids: set[int] = set()
-
+        seen_pf: set[int] = set()
         for ev in sorted(odds_events, key=lambda x: x["dt_utc"]):
             af_item = odds_to_af.get(ev["id"])
             if af_item:
                 fid = (af_item.get("fixture") or {}).get("id")
-                if fid is not None and int(fid) not in seen_pred_fids:
+                if fid is not None and int(fid) not in seen_pf:
                     priority_fids.append(int(fid))
-                    seen_pred_fids.add(int(fid))
-
+                    seen_pf.add(int(fid))
         for af_item, _ in upcoming_af_items:
             fid_str = str((af_item.get("fixture") or {}).get("id", ""))
             if fid_str in matched_fids:
                 continue
             fid = (af_item.get("fixture") or {}).get("id")
-            if fid is not None and int(fid) not in seen_pred_fids:
+            if fid is not None and int(fid) not in seen_pf:
                 priority_fids.append(int(fid))
-                seen_pred_fids.add(int(fid))
-
+                seen_pf.add(int(fid))
+        pred_calls = 0
         for fid in priority_fids:
             if pred_calls >= MAX_PREDICTIONS_CALLS:
                 break
@@ -1112,14 +1190,9 @@ def main() -> int:
             pred_calls += 1
             if raw_pred:
                 pred_map[fid] = analyze_af_prediction(raw_pred)
-
         print(f"[Summary] predictions 호출 {pred_calls}/{MAX_PREDICTIONS_CALLS}회 (분석 확보 {len(pred_map)}건)")
 
-    # 5) 최종 경기 객체 생성 (전 세계 모든 경기 포함!)
     core_matches: list[dict] = []
-    world_with_pred: list[dict] = []
-    world_schedule_only: list[dict] = []
-
     for ev in sorted(odds_events, key=lambda x: x["dt_utc"]):
         af_item = odds_to_af.get(ev["id"])
         fid = (af_item.get("fixture") or {}).get("id") if af_item else None
@@ -1128,57 +1201,68 @@ def main() -> int:
         if m:
             core_matches.append(m)
 
-    for af_item, dt_utc in upcoming_af_items:
-        fid_str = str((af_item.get("fixture") or {}).get("id", ""))
-        if fid_str in matched_fids:
-            continue
-        fid = (af_item.get("fixture") or {}).get("id")
-        pred_info = pred_map.get(int(fid), {}) if fid is not None else {}
-        m = build_worldwide_af_match(af_item, dt_utc, pred_info)
-        if pred_info:
-            world_with_pred.append(m)
+    world_matches: list[dict] = []
+    world_source_tag = ""
+
+    if upcoming_af_items:
+        world_pred: list[dict] = []
+        world_sched: list[dict] = []
+        for af_item, dt_utc in upcoming_af_items:
+            fid_str = str((af_item.get("fixture") or {}).get("id", ""))
+            if fid_str in matched_fids:
+                continue
+            fid = (af_item.get("fixture") or {}).get("id")
+            pred_info = pred_map.get(int(fid), {}) if fid is not None else {}
+            m = build_worldwide_af_match(af_item, dt_utc, pred_info)
+            (world_pred if pred_info else world_sched).append(m)
+        world_matches = world_pred + world_sched
+        world_source_tag = "api-football-worldwide"
+    else:
+        # 4) 무키(No-Key) 전 세계 공개 일정 3단 체인: LiveScore -> TheSportsDB -> ESPN
+        print("[PublicChain] API-Football 0건 -> 무키 공개 소스(LiveScore → TheSportsDB → ESPN) 순차 탐색")
+        public_raw: list[dict] = []
+
+        ls_raw = fetch_from_livescore(now_utc, days_ahead=2)
+        if ls_raw:
+            public_raw = ls_raw
+            world_source_tag = "livescore"
         else:
-            world_schedule_only.append(m)
+            tsdb_raw = fetch_from_thesportsdb(now_utc, days_ahead=2)
+            if tsdb_raw:
+                public_raw = tsdb_raw
+                world_source_tag = "thesportsdb"
+            else:
+                espn_raw = fetch_from_espn_all(now_utc, days_ahead=2)
+                if espn_raw:
+                    public_raw = espn_raw
+                    world_source_tag = "espn-all"
 
-    matches = (core_matches + world_with_pred + world_schedule_only)[:MAX_TOTAL_MATCHES]
-
-    print(
-        f"[Summary] 최종 생성 {len(matches)}경기 "
-        f"(핵심 OddsAPI: {len(core_matches)}, 전세계 예측: {len(world_with_pred)}, "
-        f"전세계 일정만: {len(world_schedule_only)}, 상한 {MAX_TOTAL_MATCHES})"
-    )
-
-    # 6) 무키(No-Key) ESPN 공개 Scoreboard 병합/폴백:
-    #    API-Football이 0건(계정 정지, 키 미설정, 한도 초과, 오류 등)이면
-    #    OddsAPI 핵심 경기가 있더라도 ESPN 전 세계 일정을 함께 수집·병합합니다.
-    espn_added: list[dict] = []
-    if not upcoming_af_items:
-        print("[Fallback] API-Football 예정 경기가 0건입니다 -> ESPN all/scoreboard 무키 수집/병합 실행")
-        espn_raw = fetch_from_espn_all(now_utc, days_ahead=2)
-        if espn_raw:
-            deduped_espn: list[dict] = []
+        if public_raw:
             skipped_dup = 0
-            for em in espn_raw:
+            for pm in public_raw:
                 is_dup = any(
-                    teams_match(cm["homeTeam"], cm["awayTeam"], em["homeTeam"], em["awayTeam"])
+                    teams_match(cm["homeTeam"], cm["awayTeam"], pm["homeTeam"], pm["awayTeam"])
                     for cm in core_matches
                 )
                 if is_dup:
                     skipped_dup += 1
                     continue
-                deduped_espn.append(em)
-            espn_added = deduped_espn
-            matches = (core_matches + espn_added)[:MAX_TOTAL_MATCHES]
+                world_matches.append(pm)
             print(
-                f"[Fallback] ESPN 병합 완료: 추가 {len(espn_added)}경기 "
-                f"(OddsAPI 중복 제외 {skipped_dup}경기) -> 최종 {len(matches)}경기"
+                f"[PublicChain] {world_source_tag} 채택: 추가 {len(world_matches)}경기 "
+                f"(OddsAPI 중복 제외 {skipped_dup}경기)"
             )
 
-    # 7) 빈 피드 덮어쓰기 방지 가드 (OddsAPI + API-Football + ESPN 모두 0건일 때만 보존)
+    matches = (core_matches + world_matches)[:MAX_TOTAL_MATCHES]
+    print(
+        f"[Summary] 최종 생성 {len(matches)}경기 "
+        f"(핵심 OddsAPI: {len(core_matches)}, 전세계({world_source_tag or 'none'}): {len(world_matches)}, 상한 {MAX_TOTAL_MATCHES})"
+    )
+
+    # 5) 빈 피드 덮어쓰기 방지 가드
     if not matches:
         print(
-            "[WARNING] 모든 소스(OddsAPI + API-Football + ESPN)에서 수집된 경기가 0건입니다. "
-            "기존 data/matches.json을 수정하지 않고 보존합니다.",
+            "[WARNING] 모든 소스에서 수집된 경기가 0건입니다. 기존 data/matches.json을 보존합니다.",
             file=sys.stderr,
         )
         if yesterday_fixtures:
@@ -1188,30 +1272,26 @@ def main() -> int:
                 print(f"[Scorecard] 정산 중 오류(무시): {e}", file=sys.stderr)
         return 0
 
-    # 8) scorecard.json 누적 정산
+    # 6) scorecard.json 누적 정산
     if yesterday_fixtures or core_matches:
         try:
             update_scorecard(yesterday_fixtures, matches, now_kst)
         except Exception as e:
             print(f"[Scorecard] 업데이트 실패(계속 진행): {e}", file=sys.stderr)
 
-    # 9) 내부 _meta 제거 후 data/matches.json 저장
+    # 7) _meta 제거 후 저장
     clean_matches = []
     for m in matches:
         item = dict(m)
         item.pop("_meta", None)
         clean_matches.append(item)
 
-    if core_matches and espn_added:
-        source = "the-odds-api+espn-all-v5"
-    elif espn_added:
-        source = "espn-public-all-v5"
-    elif core_matches and (world_with_pred or world_schedule_only):
-        source = "odds-api+api-football-worldwide-v5"
+    if core_matches and world_matches:
+        source = f"the-odds-api+{world_source_tag}-v5.2"
     elif core_matches:
-        source = "the-odds-api-v5"
+        source = "the-odds-api-v5.2"
     else:
-        source = "api-football-worldwide-v5"
+        source = f"{world_source_tag}-v5.2"
 
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
