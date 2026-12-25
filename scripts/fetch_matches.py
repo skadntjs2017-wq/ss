@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """
-SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.7)
+SportsPickPro 무료 서버 경기/배당 자동 수집·분석 스크립트 (v5.8)
 
-핵심 변경 (v5.7 vs v5.6):
+핵심 변경 (v5.8 vs v5.7):
+  - 엄격한 <tr>/<td> 기반 파싱을 유연한 토큰 스트림(token-stream) 파서로 업그레이드:
+    <div>/<span>/중첩 <table> 구조에서도 HH:MM + 3연속 1X2 배당(1.01~30.0)을 자동 추출
+  - 1순위 odd_live.php(86KB) -> 2순위 liveman.co.kr/(143KB) -> 3순위 odso-6.php(58KB)
+  - 0건 파싱 시 네비게이션('배당분석기')이 아닌 실제 HH:MM + 배당 주변 텍스트를
+    [LiveMan-TimeSample]로 출력
+  - SKIP_ODDS_API=1 환경변수로 0크레딧 파서 단독 디버그 지원 (기본값: 기존 16크레딧 유지)
+
+이전 변경 (v5.7 vs v5.6):
   - 라이브맨 실제 배당 iframe 엔드포인트(https://liveman.co.kr/odds/krodsoan/odso-6.php)를
     1순위로 직접 조회 (odd_live.php / liveman.net 백업).
   - odso-6.php 내부 <script>/AJAX/.php/.json/.xml 힌트 자동 탐색 + 파싱 0건 시
@@ -66,7 +74,7 @@ SCORECARD_PATH = ROOT / "data" / "scorecard.json"
 KST = timezone(timedelta(hours=9))
 UTC = timezone.utc
 
-# 핵심 수집 파라미터 (v5.7)
+# 핵심 수집 파라미터 (v5.8)
 WINDOW_HOURS = 24
 MAX_TOTAL_MATCHES = 150
 MIN_PICK_ODDS = 1.50
@@ -721,44 +729,34 @@ def format_af_league_name(league_obj: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 2.5) LiveMan 실시간 전세계 평균 1X2 배당 파서 (Python 표준 라이브러리 전용)
+# 2.5) LiveMan 실시간 전세계 평균 1X2 배당 파서 (토큰 스트림 기반, 표준 라이브러리 전용)
 # ---------------------------------------------------------------------------
 
 class _LiveManTextLineParser(HTMLParser):
-    """HTML에서 script/style을 제거하고 tr/block 단위 텍스트 라인을 추출합니다."""
+    """HTML에서 script/style을 제거하고 태그 경계별 텍스트 토큰 리스트를 추출합니다."""
 
-    _BLOCK_TAGS = {"tr", "div", "p", "li", "h1", "h2", "h3", "h4", "h5", "h6", "br"}
     _SKIP_TAGS = {"script", "style", "noscript"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self._skip_depth = 0
-        self._in_tr = False
-        self._buf: list[str] = []
+        self.tokens: list[str] = []
         self.lines: list[str] = []
+        self._line_buf: list[str] = []
 
-    def _flush(self) -> None:
-        text = " ".join("".join(self._buf).split())
-        self._buf.clear()
-        if text:
-            self.lines.append(text)
+    def _flush_line(self) -> None:
+        txt = " ".join(self._line_buf).strip()
+        self._line_buf.clear()
+        if txt:
+            self.lines.append(txt)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
         if t in self._SKIP_TAGS:
             self._skip_depth += 1
             return
-        if self._skip_depth > 0:
-            return
-        if t == "tr":
-            self._flush()
-            self._in_tr = True
-        elif t in ("td", "th"):
-            self._buf.append(" ")
-        elif t in self._BLOCK_TAGS and not self._in_tr:
-            self._flush()
-        elif t == "br" and self._in_tr:
-            self._buf.append(" ")
+        if self._skip_depth == 0 and t in ("tr", "div", "p", "li", "br", "h1", "h2", "h3", "h4"):
+            self._flush_line()
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
@@ -766,149 +764,185 @@ class _LiveManTextLineParser(HTMLParser):
             if self._skip_depth > 0:
                 self._skip_depth -= 1
             return
-        if self._skip_depth > 0:
-            return
-        if t == "tr":
-            self._flush()
-            self._in_tr = False
-        elif t in ("td", "th"):
-            self._buf.append(" ")
-        elif t in self._BLOCK_TAGS and not self._in_tr:
-            self._flush()
+        if self._skip_depth == 0 and t in ("tr", "div", "p", "li", "h1", "h2", "h3", "h4"):
+            self._flush_line()
 
     def handle_data(self, data: str) -> None:
-        if self._skip_depth == 0:
-            self._buf.append(data)
+        if self._skip_depth > 0:
+            return
+        cleaned = " ".join(data.split()).strip()
+        if not cleaned:
+            return
+        self.tokens.append(cleaned)
+        self._line_buf.append(cleaned)
 
     def close(self) -> None:
         super().close()
-        self._flush()
+        self._flush_line()
 
 
 _LIVEMAN_DATE_RE = re.compile(r"(20\d{2})년\s*(\d{1,2})월\s*(\d{1,2})일")
-_LIVEMAN_DATE_ALT_RE = re.compile(r"(20\d{2})[-./](\d{1,2})[-./](\d{1,2})")
-_LIVEMAN_HINT_URL_RE = re.compile(
-    r"""(?i)(?:<iframe[^>]+src\s*=\s*['"]?([^\s'">]+)|fetch\(\s*['"]([^'"]+)['"]|url\s*:\s*['"]([^'"]+(?:\.php|\.json)[^'"]*)['"]|\$\.get\(\s*['"]([^'"]+)['"]|\.open\(\s*['"]GET['"]\s*,\s*['"]([^'"]+)['"])"""
-)
-_LIVEMAN_ROW_RE = re.compile(r"^(?P<league>.+?)\s+(?P<hour>\d{1,2}):(?P<minute>\d{2})\s+(?P<rest>.+)$")
-_NUM_TOKEN_RE = re.compile(r"^\d+(?:\.\d+)?$")
+_LIVEMAN_DATE_MD_RE = re.compile(r"(\d{1,2})월\s*(\d{1,2})일\s*\([월화수목금토일]\)")
+_LIVEMAN_TIME_TOKEN_RE = re.compile(r"^([01]?\d|2[0-3]):([0-5]\d)$")
+_NUM_TOKEN_RE = re.compile(r"^\d+(?:\.\d{1,2})?$")
 _OU_LINE_RE = re.compile(r"^\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)?$")
+_NOISE_TOKENS = {"분석", "상세", "비교", "배당", "배당분석기", "VS", "vs", "경기", "시간", "홈팀", "원정팀", "무승부", "오버", "기준", "언더"}
 
 
-def _parse_liveman_odds_row(line: str) -> dict[str, Any] | None:
-    """
-    예시:
-      UKR YL 19:00 Kolos Kovalivka (U21) 1.75 4 3.45 FC 조랴 루한시크 (U21) 분석
-      TUR U19 19:00 가지안테프 FK (U19) 4.33 3.89 1.57 1.85 3 1.95 베식타스 JK (U19) 분석 3.92 3.72 1.68 2 3 1.8
-    """
-    # '분석' 이후는 변동/초기배당 서브로우이므로 제거
-    core_line = line.split("분석", 1)[0].strip()
-    m = _LIVEMAN_ROW_RE.match(core_line)
-    if not m:
+def _tokenize_html_visible(html_text: str) -> tuple[list[str], list[str]]:
+    """(flat_word_tokens, lines) 반환."""
+    p = _LiveManTextLineParser()
+    p.feed(html_text)
+    p.close()
+    words: list[str] = []
+    for chunk in p.tokens:
+        for w in chunk.split():
+            if w:
+                words.append(w)
+    return words, p.lines
+
+
+def _extract_date_from_text(text: str, now_kst: datetime) -> tuple[int, int, int] | None:
+    m = _LIVEMAN_DATE_RE.search(text)
+    if m:
+        return int(m.group(1)), int(m.group(2)), int(m.group(3))
+    m_md = _LIVEMAN_DATE_MD_RE.search(text)
+    if m_md:
+        mo, dy = int(m_md.group(1)), int(m_md.group(2))
+        yr = now_kst.year
+        if now_kst.month == 12 and mo == 1:
+            yr += 1
+        elif now_kst.month == 1 and mo == 12:
+            yr -= 1
+        return yr, mo, dy
+    return None
+
+
+def _is_valid_odds_triplet(t0: str, t1: str, t2: str) -> tuple[float, float, float] | None:
+    if not (_NUM_TOKEN_RE.match(t0) and _NUM_TOKEN_RE.match(t1) and _NUM_TOKEN_RE.match(t2)):
         return None
-
-    league = " ".join(m.group("league").split()).strip()
-    hour = int(m.group("hour"))
-    minute = int(m.group("minute"))
-    if hour > 23 or minute > 59 or len(league) > 40 or not league:
+    v0, v1, v2 = float(t0), float(t1), float(t2)
+    if not (1.01 <= v0 <= 30.0 and 1.01 <= v1 <= 30.0 and 1.01 <= v2 <= 30.0):
         return None
-
-    tokens = m.group("rest").split()
-    if len(tokens) < 5:
+    # 최소 1개 이상 소수점 숫자거나 유효 overround(0.88~1.45) 만족
+    overround = (1.0 / v0) + (1.0 / v1) + (1.0 / v2)
+    if not (0.88 <= overround <= 1.45):
         return None
-
-    # 홈팀명 뒤의 1X2 배당 3연속 숫자 탐색 (overround 0.90~1.40 검증으로 '04', 'U21' 오인 방지)
-    found_idx = -1
-    h_odds = d_odds = a_odds = 0.0
-    for i in range(1, len(tokens) - 3):
-        t0, t1, t2 = tokens[i], tokens[i + 1], tokens[i + 2]
-        if not (_NUM_TOKEN_RE.match(t0) and _NUM_TOKEN_RE.match(t1) and _NUM_TOKEN_RE.match(t2)):
-            continue
-        v0, v1, v2 = float(t0), float(t1), float(t2)
-        if not (1.01 <= v0 <= 35.0 and 1.01 <= v1 <= 35.0 and 1.01 <= v2 <= 35.0):
-            continue
-        overround = (1.0 / v0) + (1.0 / v1) + (1.0 / v2)
-        if 0.90 <= overround <= 1.40:
-            found_idx = i
-            h_odds, d_odds, a_odds = round(v0, 2), round(v1, 2), round(v2, 2)
-            break
-
-    if found_idx < 1:
-        return None
-
-    home = " ".join(tokens[:found_idx]).strip()
-    after = tokens[found_idx + 3:]
-
-    # 선택적 오버/기준/언더 3토큰 스킵
-    if len(after) >= 4:
-        o0, o1, o2 = after[0], after[1], after[2]
-        if _NUM_TOKEN_RE.match(o0) and _OU_LINE_RE.match(o1) and _NUM_TOKEN_RE.match(o2):
-            vo0, vo2 = float(o0), float(o2)
-            if 1.10 <= vo0 <= 5.0 and 1.10 <= vo2 <= 5.0:
-                after = after[3:]
-
-    away = " ".join(after).strip()
-    if not home or not away:
-        return None
-
-    # 불필요한 꼬리 텍스트 정리
-    away = re.sub(r"\s*(상세|비교|분석|배당).*$", "", away).strip()
-    if not away:
-        return None
-
-    return {
-        "league": league,
-        "hour": hour,
-        "minute": minute,
-        "home": home,
-        "away": away,
-        "home_odds": h_odds,
-        "draw_odds": d_odds,
-        "away_odds": a_odds,
-    }
+    return round(v0, 2), round(v1, 2), round(v2, 2)
 
 
 def parse_liveman_html(html_text: str, now_utc: datetime) -> tuple[list[dict], int, int]:
-    """(matches_list, date_headers_count, parsed_rows_count) 반환."""
-    parser = _LiveManTextLineParser()
-    parser.feed(html_text)
-    parser.close()
-
+    """
+    <div>/<span>/중첩 <table> 구조 무관 토큰 스트림 파서.
+    (matches_list, date_headers_count, parsed_rows_count) 반환.
+    """
+    words, _ = _tokenize_html_visible(html_text)
+    now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
+
     current_date: tuple[int, int, int] | None = None
     date_headers = 0
     parsed_rows = 0
     by_key: dict[str, tuple[datetime, dict]] = {}
 
-    for line in parser.lines:
-        dm = _LIVEMAN_DATE_RE.search(line)
-        if dm:
-            current_date = (int(dm.group(1)), int(dm.group(2)), int(dm.group(3)))
+    n = len(words)
+    i = 0
+    while i < n:
+        w = words[i]
+
+        # 날짜 헤더 감지 (단일 토큰 또는 인접 2토큰 결합)
+        dt_pair = _extract_date_from_text(w, now_kst)
+        if dt_pair is None and i + 1 < n and ("년" in w or "월" in w):
+            dt_pair = _extract_date_from_text(f"{w} {words[i + 1]}", now_kst)
+        if dt_pair is not None:
+            current_date = dt_pair
             date_headers += 1
-            # 날짜 헤더 뒤에 경기 행이 바로 이어진 경우(구분 태그 없음)도 계속 파싱
-            rest_after_date = re.sub(r"^\s*\([^)]*\)\s*", "", line[dm.end():]).strip()
-            if not rest_after_date or len(rest_after_date) < 12:
-                continue
-            line = rest_after_date
-        else:
-            dm_alt = _LIVEMAN_DATE_ALT_RE.search(line)
-            if dm_alt and len(line) <= 40:
-                current_date = (int(dm_alt.group(1)), int(dm_alt.group(2)), int(dm_alt.group(3)))
-                date_headers += 1
-                continue
-
-        if current_date is None:
+            i += 1
             continue
 
-        row = _parse_liveman_odds_row(line)
-        if row is None:
+        # HH:MM 시간 토큰 감지
+        tm = _LIVEMAN_TIME_TOKEN_RE.match(w)
+        if not tm or current_date is None:
+            i += 1
             continue
+
+        hour, minute = int(tm.group(1)), int(tm.group(2))
+
+        # 시간 토큰 앞의 1~3개 토큰에서 짧은 리그 코드 추출
+        league_tokens: list[str] = []
+        for back in range(1, 4):
+            if i - back < 0:
+                break
+            bw = words[i - back]
+            if (
+                _LIVEMAN_TIME_TOKEN_RE.match(bw)
+                or _NUM_TOKEN_RE.match(bw)
+                or bw in _NOISE_TOKENS
+                or "년" in bw
+                or "월" in bw
+                or ")" in bw and "일" in bw
+                or len(bw) > 12
+            ):
+                break
+            league_tokens.append(bw)
+        league = " ".join(reversed(league_tokens)).strip() or "LiveMan Soccer"
+
+        # 시간 토큰 뒤 최대 20토큰 안에서 3연속 1X2 배당 탐색
+        found_odds_rel = -1
+        triplet: tuple[float, float, float] | None = None
+        end_scan = min(n, i + 22)
+        for j in range(i + 2, end_scan - 2):
+            if _LIVEMAN_TIME_TOKEN_RE.match(words[j]) or words[j] == "분석":
+                break
+            if _extract_date_from_text(words[j], now_kst) is not None:
+                break
+            cand = _is_valid_odds_triplet(words[j], words[j + 1], words[j + 2])
+            if cand is not None:
+                found_odds_rel = j
+                triplet = cand
+                break
+
+        if found_odds_rel == -1 or triplet is None:
+            i += 1
+            continue
+
+        home = " ".join(words[i + 1:found_odds_rel]).strip()
+        h_odds, d_odds, a_odds = triplet
+
+        # 선택적 O/U 3토큰 스킵
+        away_start = found_odds_rel + 3
+        if away_start + 3 < n:
+            o0, o1, o2 = words[away_start], words[away_start + 1], words[away_start + 2]
+            if _NUM_TOKEN_RE.match(o0) and _OU_LINE_RE.match(o1) and _NUM_TOKEN_RE.match(o2):
+                if 1.10 <= float(o0) <= 5.0 and 1.10 <= float(o2) <= 5.0:
+                    away_start += 3
+
+        away_tokens: list[str] = []
+        k = away_start
+        while k < min(n, away_start + 10):
+            tk = words[k]
+            if (
+                tk == "분석"
+                or tk in ("상세", "비교")
+                or _LIVEMAN_TIME_TOKEN_RE.match(tk)
+                or _extract_date_from_text(tk, now_kst) is not None
+            ):
+                break
+            away_tokens.append(tk)
+            k += 1
+        away = " ".join(away_tokens).strip()
+
+        if not home or not away or len(home) > 60 or len(away) > 60:
+            i += 1
+            continue
+
         parsed_rows += 1
+        i = max(i + 1, k)
 
         try:
             dt_kst = datetime(
                 current_date[0], current_date[1], current_date[2],
-                row["hour"], row["minute"], tzinfo=KST,
+                hour, minute, tzinfo=KST,
             )
             dt_utc = dt_kst.astimezone(UTC)
         except ValueError:
@@ -917,22 +951,18 @@ def parse_liveman_html(html_text: str, now_utc: datetime) -> tuple[list[dict], i
         if dt_utc < now_utc or dt_utc > cutoff_utc:
             continue
 
-        home = row["home"]
-        away = row["away"]
-        league = row["league"]
         dedup_key = f"{dt_utc.isoformat()}|{normalize_team_name(home)}|{normalize_team_name(away)}"
         if dedup_key in by_key:
             continue
 
         # 경기당 단일 추천 픽 엄수 (양방금지): 1X2 중 MIN_PICK_ODDS(1.50) 이상 최저 배당 우선
         side_candidates = [
-            ("home", f"{home} 승", "홈 승", row["home_odds"]),
-            ("draw", "무", "무", row["draw_odds"]),
-            ("away", f"{away} 승", "원정 승", row["away_odds"]),
+            ("home", f"{home} 승", "홈 승", h_odds),
+            ("draw", "무", "무", d_odds),
+            ("away", f"{away} 승", "원정 승", a_odds),
         ]
         eligible = [c for c in side_candidates if c[3] >= MIN_PICK_ODDS]
         if not eligible:
-            # 1.50 이상인 사이드가 전혀 없는 경기는 스킵
             continue
 
         best_side, full_label, short_label, best_odds = min(eligible, key=lambda x: x[3])
@@ -975,72 +1005,31 @@ def parse_liveman_html(html_text: str, now_utc: datetime) -> tuple[list[dict], i
     return results, date_headers, parsed_rows
 
 
-def _extract_liveman_hints(html_text: str, base_url: str) -> list[str]:
-    hints: list[str] = []
-    seen: set[str] = set()
-    for m in _LIVEMAN_HINT_URL_RE.finditer(html_text):
-        raw = next((g for g in m.groups() if g), "").strip()
-        if not raw or raw.startswith(("javascript:", "data:", "mailto:", "#")):
-            continue
-        full = urllib.parse.urljoin(base_url, raw)
-        if full not in seen:
-            seen.add(full)
-            hints.append(full)
-    # 상대/절대 경로의 odd/live/match/game/score/data/api 관련 .php/.json/.xml/.txt/.js 탐색
-    for m in re.finditer(
-        r"""['"]((?:/|\./|\.\./|https?://)?[A-Za-z0-9_./?&=%-]*?(?:odd|odso|live|match|game|score|data|api|feed|list)[A-Za-z0-9_./?&=%-]*?(?:\.php|\.json|\.xml|\.txt|\.js)[A-Za-z0-9_./?&=%-]*)['"]""",
-        html_text,
-        re.I,
-    ):
-        raw = m.group(1).strip()
-        if "lm_brand.js" in raw or "jquery" in raw.lower() or "bootstrap" in raw.lower() or "google" in raw.lower():
-            continue
-        full = urllib.parse.urljoin(base_url, raw)
-        if full not in seen:
-            seen.add(full)
-            hints.append(full)
-    return hints[:10]
-
-
-def _liveman_visible_sample(html_text: str) -> str:
-    p = _LiveManTextLineParser()
-    try:
-        p.feed(html_text)
-        p.close()
-    except Exception:
-        return ""
-    joined = " | ".join(p.lines)
-    return joined[:180]
-
-
-def _liveman_row_sample(html_text: str) -> str:
-    """odso-6.php 등에서 실제 경기 행 구조가 보이도록 1줄 핵심 샘플을 추출합니다."""
-    p = _LiveManTextLineParser()
-    try:
-        p.feed(html_text)
-        p.close()
-    except Exception:
-        p.lines = []
-    # 1순위: '분석' 또는 시간(HH:MM)+소수점 배당이 함께 있는 라인
-    for ln in p.lines:
-        if ("분석" in ln) or (re.search(r"\b\d{1,2}:\d{2}\b", ln) and re.search(r"\b\d\.\d{2}\b", ln)):
-            return ln[:220]
-    # 2순위: 원시 HTML에서 '분석' 또는 '2026' 주변 스니펫
-    for kw in ("분석", "2026년", "odd_", "odso", "tr "):
-        pos = html_text.find(kw)
-        if pos != -1:
-            start = max(0, pos - 60)
-            snippet = " ".join(html_text[start:pos + 160].split())
-            return snippet[:220]
-    return (" | ".join(p.lines[:5]))[:220]
+def _liveman_time_sample(html_text: str) -> str:
+    """네비게이션('배당분석기')을 건너뛰고 HH:MM + 소수점 배당 주변 실제 텍스트를 1줄로 반환합니다."""
+    words, _ = _tokenize_html_visible(html_text)
+    for idx, w in enumerate(words):
+        if _LIVEMAN_TIME_TOKEN_RE.match(w):
+            window = words[max(0, idx - 3):min(len(words), idx + 14)]
+            joined = " ".join(window)
+            if re.search(r"\d+\.\d{1,2}", joined):
+                return joined[:220]
+    # 시간+소수점 조합이 없으면 첫 소수점 배당 주변 또는 첫 HH:MM 주변 반환
+    for idx, w in enumerate(words):
+        if re.match(r"^\d\.\d{2}$", w):
+            return " ".join(words[max(0, idx - 6):min(len(words), idx + 10)])[:220]
+    for idx, w in enumerate(words):
+        if _LIVEMAN_TIME_TOKEN_RE.match(w):
+            return " ".join(words[max(0, idx - 3):min(len(words), idx + 10)])[:220]
+    return (" ".join(words[:30]))[:220]
 
 
 def fetch_from_liveman(now_utc: datetime) -> list[dict]:
-    """라이브맨 odso-6.php 실제 배당 iframe 직접 조회 (백업: odd_live.php / 미러 + 디버그 로그)."""
+    """라이브맨 odd_live.php(1순위) -> 홈(2순위) -> odso-6.php(3순위) 토큰 스트림 파싱."""
     targets = [
-        (LIVEMAN_IFRAME_URL, LIVEMAN_ODD_URL),
-        (LIVEMAN_IFRAME_MIRROR_URL, LIVEMAN_MIRROR_URL),
         (LIVEMAN_ODD_URL, "https://liveman.co.kr/"),
+        ("https://liveman.co.kr/", "https://liveman.co.kr/"),
+        (LIVEMAN_IFRAME_URL, LIVEMAN_ODD_URL),
     ]
     for target_url, referer_url in targets:
         req_headers = {**LIVEMAN_HEADERS, "Referer": referer_url}
@@ -1053,10 +1042,7 @@ def fetch_from_liveman(now_utc: datetime) -> list[dict]:
             continue
 
         if not html_text or len(html_text) < 30:
-            print(
-                f"[LiveMan-Debug] url={target_url}, status={status_code}, len={len(html_text or '')}, "
-                f"enc={enc_used}, head={repr((html_text or '')[:160])}"
-            )
+            print(f"[LiveMan-TimeSample] url={target_url} status={status_code} len={len(html_text or '')} ctx=''")
             continue
 
         try:
@@ -1072,50 +1058,10 @@ def fetch_from_liveman(now_utc: datetime) -> list[dict]:
             )
             return matches
 
-        # 0건 파싱 시 행 샘플 + 내부 AJAX/script 힌트 1줄씩 진단
-        row_sample = _liveman_row_sample(html_text)
+        time_sample = _liveman_time_sample(html_text)
         print(
-            f"[LiveMan-RowSample] url={final_url} status={status_code} enc={enc_used} "
-            f"len={len(html_text)} dh={date_headers} sample={repr(row_sample)}"
-        )
-        hints = _extract_liveman_hints(html_text, final_url)
-        if hints:
-            print(f"[LiveMan-Debug] hints({final_url})={hints[:6]}")
-            sub_headers = {
-                **LIVEMAN_HEADERS,
-                "Referer": final_url,
-                "X-Requested-With": "XMLHttpRequest",
-            }
-            for h_url in hints[:5]:
-                if h_url.rstrip("/") == final_url.rstrip("/"):
-                    continue
-                low_h = h_url.lower()
-                if "newchatservv.php" in low_h or "google.php" in low_h or "livescore.php" in low_h:
-                    continue
-                if low_h.endswith(".js"):
-                    continue
-                try:
-                    sub_text, sub_status, sub_enc, sub_final = http_get_text_detailed(
-                        h_url, headers=sub_headers, timeout=12
-                    )
-                except Exception as e:
-                    print(f"[LiveMan-Debug] hint 실패 {h_url}: {e}")
-                    continue
-                sub_matches, sub_dh, sub_pr = parse_liveman_html(sub_text, now_utc)
-                if sub_pr > 0:
-                    print(
-                        f"[LiveMan] 서브 엔드포인트 파싱 성공({sub_final}): 날짜 {sub_dh}개, "
-                        f"전체 행 {sub_pr}건, 채택 {len(sub_matches)}경기"
-                    )
-                    return sub_matches
-                print(
-                    f"[LiveMan-Debug] hint={h_url} status={sub_status} enc={sub_enc} "
-                    f"len={len(sub_text)} dh={sub_dh} head={repr(sub_text[:140])}"
-                )
-
-        print(
-            f"[LiveMan] 파싱 완료({final_url}): 날짜 헤더 {date_headers}개, 전체 행 {parsed_rows}건, "
-            f"윈도우({WINDOW_HOURS}h, >={MIN_PICK_ODDS}) 채택 {len(matches)}경기"
+            f"[LiveMan-TimeSample] url={final_url} status={status_code} enc={enc_used} "
+            f"len={len(html_text)} dh={date_headers} ctx={repr(time_sample)}"
         )
 
     return []
@@ -1720,14 +1666,19 @@ def main() -> int:
     now_kst = now_utc.astimezone(KST)
     cutoff_utc = now_utc + timedelta(hours=WINDOW_HOURS)
 
-    print(f"=== SportsPickPro fetch_matches v5.7 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
+    print(f"=== SportsPickPro fetch_matches v5.8 ({now_kst.strftime('%Y-%m-%d %H:%M KST')}) ===")
     print(f"설정: WINDOW_HOURS={WINDOW_HOURS}, MAX_TOTAL_MATCHES={MAX_TOTAL_MATCHES}, MIN_PICK_ODDS={MIN_PICK_ODDS}, MAX_ODDS_CREDITS={MAX_ODDS_API_CREDITS_PER_RUN}")
 
     matches: list[dict] = []
-    source = "hybrid-v5.7"
+    source = "hybrid-v5.8"
 
     # 1) The Odds API: 핵심 8개 리그 h2h 단독 (실배당 + [샤프괴리])
-    odds_events = fetch_odds_api_events(odds_key, now_utc)
+    # Set SKIP_ODDS_API=1 in env to debug parsers with 0 credits
+    if os.environ.get('SKIP_ODDS_API', '').strip() == '1':
+        print('[OddsAPI] SKIP_ODDS_API=1 -> 0 credits debug mode')
+        odds_events = []
+    else:
+        odds_events = fetch_odds_api_events(odds_key, now_utc)
 
     # 2) API-Football (선택 사항 — 첫 호출에서 계정 정지/차단 시 즉시 스킵)
     yesterday_fixtures: list[dict] = []
@@ -1932,11 +1883,11 @@ def main() -> int:
         clean_matches.append(item)
 
     if core_matches and world_matches:
-        source = f"the-odds-api+{world_source_tag}-v5.7"
+        source = f"the-odds-api+{world_source_tag}-v5.8"
     elif core_matches:
-        source = "the-odds-api-v5.7"
+        source = "the-odds-api-v5.8"
     else:
-        source = f"{world_source_tag}-v5.7"
+        source = f"{world_source_tag}-v5.8"
 
     payload = {
         "updatedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
