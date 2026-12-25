@@ -1,8 +1,27 @@
 {
-  "updatedAt": "2026-12-25 17:22 KST",
-  "source": "livescore-v5.4",
-  "matchCount": 34,
+  "updatedAt": "2026-12-25 17:54 KST",
+  "source": "the-odds-api+livescore-v5.5",
+  "matchCount": 37,
   "matches": [
+    {
+      "id": "odds-00a26024510b",
+      "league": "호주 A리그",
+      "dateLabel": "2026-12-26 오후",
+      "kickoff": "17:40",
+      "homeTeam": "Western Sydney Wanderers",
+      "awayTeam": "Newcastle Jets FC",
+      "summary": "호주 A리그 실배당·샤프괴리 분석 (북메이커 19곳)",
+      "picks": [
+        {
+          "id": "p-00a26024-h",
+          "label": "Western Sydney Wanderers 승",
+          "odds": 1.71,
+          "style": "BALANCED",
+          "note": "샤프(pinnacle)대비 -1.0% · Unibet (SE) 실배당(pinnacle 공정확률 57.9%)",
+          "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
     {
       "id": "ls-1871319",
       "league": "Iraq Stars League",
@@ -642,6 +661,44 @@
         {
           "id": "p-ls-1928928-1",
           "label": "KACM 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866279",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 오후",
+      "kickoff": "17:30",
+      "homeTeam": "Bali United",
+      "awayTeam": "Persebaya Surabaya",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866279-1",
+          "label": "Bali United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866277",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 오후",
+      "kickoff": "17:30",
+      "homeTeam": "Malut United",
+      "awayTeam": "Dewa United",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866277-1",
+          "label": "Malut United 승",
           "odds": 1.9,
           "style": "BALANCED",
           "note": "LiveScore 공개 일정(실배당 확인 필요)",

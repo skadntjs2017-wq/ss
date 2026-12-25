@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-25 16:33 KST",
+  "updatedAt": "2026-12-25 17:54 KST",
   "summary": {
     "all": {
       "wins": 0,
       "losses": 0,
       "pushes": 0,
-      "pending": 7,
+      "pending": 8,
       "hitRate": 0.0,
       "roi": 0.0,
       "profit": 0.0
@@ -173,6 +173,20 @@
       "pickLabel": "Manchester City 승",
       "pickSide": "away",
       "odds": 1.92,
+      "isValue": false,
+      "isConsensus4": false,
+      "result": "pending"
+    },
+    {
+      "matchId": "odds-00a26024510b",
+      "afFixtureId": null,
+      "date": "2026-12-26 오후",
+      "league": "호주 A리그",
+      "homeTeam": "Western Sydney Wanderers",
+      "awayTeam": "Newcastle Jets FC",
+      "pickLabel": "Western Sydney Wanderers 승",
+      "pickSide": "home",
+      "odds": 1.71,
       "isValue": false,
       "isConsensus4": false,
       "result": "pending"
