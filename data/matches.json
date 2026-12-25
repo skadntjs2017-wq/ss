@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25 16:25 KST",
-  "source": "the-odds-api-v5",
-  "matchCount": 7,
+  "updatedAt": "2026-12-25 16:33 KST",
+  "source": "the-odds-api+livescore-v5.2",
+  "matchCount": 83,
   "matches": [
     {
       "id": "odds-9b2b8f1670af",
@@ -133,6 +133,1450 @@
           "style": "BALANCED",
           "note": "샤프(pinnacle)대비 -1.6% · 1xBet 실배당(pinnacle 공정확률 51.3%)",
           "risk": "라인업·부상 뉴스에 따른 배당 변동 주의"
+        }
+      ]
+    },
+    {
+      "id": "ls-1871319",
+      "league": "Iraq Stars League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "20:00",
+      "homeTeam": "Al Shorta",
+      "awayTeam": "Al Quwa Al Jawiya",
+      "summary": "Iraq Stars League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1871319-1",
+          "label": "Al Shorta 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1918644",
+      "league": "Iran · Persian Gulf Pro League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "20:30",
+      "homeTeam": "Nassaji Mazandaran FC",
+      "awayTeam": "Sanat Naft Abadan",
+      "summary": "Iran · Persian Gulf Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1918644-1",
+          "label": "Nassaji Mazandaran FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913145",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Hapoel Jerusalem",
+      "awayTeam": "Hapoel Haifa",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913145-1",
+          "label": "Hapoel Jerusalem 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913137",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Hapoel Kfar Shalem",
+      "awayTeam": "Hapoel Afula",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913137-1",
+          "label": "Hapoel Kfar Shalem 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913139",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Hapoel Rishon LeZion",
+      "awayTeam": "Hapoel Petah Tikva",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913139-1",
+          "label": "Hapoel Rishon LeZion 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913140",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Ironi Modiin",
+      "awayTeam": "Hapoel Ramat Gan",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913140-1",
+          "label": "Ironi Modiin 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913134",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Kiryat Yam",
+      "awayTeam": "Hapoel Ironi Kiryat Shmona",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913134-1",
+          "label": "Kiryat Yam 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913143",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Maccabi Netanya",
+      "awayTeam": "Hapoel Kfar Saba",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913143-1",
+          "label": "Maccabi Netanya 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913144",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:00",
+      "homeTeam": "SC Kfar Kasem",
+      "awayTeam": "Maccabi Petach Tikva",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913144-1",
+          "label": "SC Kfar Kasem 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1880423",
+      "league": "Vietnam · V-League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:15",
+      "homeTeam": "Cong An Ha Noi",
+      "awayTeam": "Bac Ninh",
+      "summary": "Vietnam · V-League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1880423-1",
+          "label": "Cong An Ha Noi 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1843817",
+      "league": "Egypt · 2. Division A",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Dayrot",
+      "awayTeam": "Al Tersana",
+      "summary": "Egypt · 2. Division A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1843817-1",
+          "label": "Dayrot 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1843825",
+      "league": "Egypt · 2. Division A",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:30",
+      "homeTeam": "El Sekka El Hadid",
+      "awayTeam": "Pharco FC",
+      "summary": "Egypt · 2. Division A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1843825-1",
+          "label": "El Sekka El Hadid 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1843827",
+      "league": "Egypt · 2. Division A",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Mega Sport",
+      "awayTeam": "El Mansura",
+      "summary": "Egypt · 2. Division A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1843827-1",
+          "label": "Mega Sport 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1843810",
+      "league": "Egypt · 2. Division A",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Proxy",
+      "awayTeam": "El Dakhleya",
+      "summary": "Egypt · 2. Division A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1843810-1",
+          "label": "Proxy 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1871317",
+      "league": "Iraq Stars League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Ghaz Al-Shamal SC",
+      "awayTeam": "Al Naft",
+      "summary": "Iraq Stars League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1871317-1",
+          "label": "Ghaz Al-Shamal SC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1918636",
+      "league": "Iran · Persian Gulf Pro League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:45",
+      "homeTeam": "Persepolis",
+      "awayTeam": "Chadormalu Yazd",
+      "summary": "Iran · Persian Gulf Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1918636-1",
+          "label": "Persepolis 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1901367",
+      "league": "United Arab Emirates · Pro League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "21:50",
+      "homeTeam": "Al-Jazira",
+      "awayTeam": "Al-Dhafra",
+      "summary": "United Arab Emirates · Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1901367-1",
+          "label": "Al-Jazira 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1861038",
+      "league": "Tanzania · Premier League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Singida Black Stars",
+      "awayTeam": "TRA United",
+      "summary": "Tanzania · Premier League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1861038-1",
+          "label": "Singida Black Stars 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1873794",
+      "league": "Tunisia · Ligue I",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:00",
+      "homeTeam": "CA Bizertin",
+      "awayTeam": "PS Sakiet Eddaier",
+      "summary": "Tunisia · Ligue I LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1873794-1",
+          "label": "CA Bizertin 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1873795",
+      "league": "Tunisia · Ligue I",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Stade Tunisien",
+      "awayTeam": "Js Omrane",
+      "summary": "Tunisia · Ligue I LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1873795-1",
+          "label": "Stade Tunisien 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1918640",
+      "league": "Iran · Persian Gulf Pro League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Foolad Khuzestan",
+      "awayTeam": "Gol Gohar",
+      "summary": "Iran · Persian Gulf Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1918640-1",
+          "label": "Foolad Khuzestan 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1871314",
+      "league": "Iraq Stars League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Al Zawraa",
+      "awayTeam": "Al-Karma",
+      "summary": "Iraq Stars League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1871314-1",
+          "label": "Al Zawraa 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915928",
+      "league": "Libya · Premier League: Group A",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Al Watan",
+      "awayTeam": "Al Majd SC",
+      "summary": "Libya · Premier League: Group A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915928-1",
+          "label": "Al Watan 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915924",
+      "league": "Libya · Premier League: Group B",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Al Sharara",
+      "awayTeam": "Al-Nasr",
+      "summary": "Libya · Premier League: Group B LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915924-1",
+          "label": "Al Sharara 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1919995",
+      "league": "Jordan · Pro League",
+      "dateLabel": "2026-12-25 밤",
+      "kickoff": "23:00",
+      "homeTeam": "Ramtha SC",
+      "awayTeam": "Al-Wehdat",
+      "summary": "Jordan · Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1919995-1",
+          "label": "Ramtha SC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1922879",
+      "league": "Bahrain · Premier League",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Al Ittifaq BHR",
+      "awayTeam": "Ali CSC",
+      "summary": "Bahrain · Premier League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1922879-1",
+          "label": "Al Ittifaq BHR 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1922902",
+      "league": "Bahrain · Premier League",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Manama",
+      "awayTeam": "Al-Najma",
+      "summary": "Bahrain · Premier League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1922902-1",
+          "label": "Manama 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1848681",
+      "league": "Ghana · Premier League",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Port City",
+      "awayTeam": "All Blacks",
+      "summary": "Ghana · Premier League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1848681-1",
+          "label": "Port City 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1871315",
+      "league": "Iraq Stars League",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Al Minaa",
+      "awayTeam": "Al-Jolan SC",
+      "summary": "Iraq Stars League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1871315-1",
+          "label": "Al Minaa 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915921",
+      "league": "Libya · Premier League: Group A",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Assabah SC",
+      "awayTeam": "Al-Ittihad",
+      "summary": "Libya · Premier League: Group A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915921-1",
+          "label": "Assabah SC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1901373",
+      "league": "United Arab Emirates · Pro League",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "00:35",
+      "homeTeam": "Shabab Al-Ahli Dubai FC",
+      "awayTeam": "Al-Wahda",
+      "summary": "United Arab Emirates · Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1901373-1",
+          "label": "Shabab Al-Ahli Dubai FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915934",
+      "league": "Libya · Premier League: Group B",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "01:00",
+      "homeTeam": "Al Ahli Benghazi",
+      "awayTeam": "Al Sadaqa",
+      "summary": "Libya · Premier League: Group B LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915934-1",
+          "label": "Al Ahli Benghazi 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1854275",
+      "league": "Algeria · Ligue 1",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "02:00",
+      "homeTeam": "USM Alger",
+      "awayTeam": "MC Alger",
+      "summary": "Algeria · Ligue 1 LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1854275-1",
+          "label": "USM Alger 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1928928",
+      "league": "Morocco · Botola Pro",
+      "dateLabel": "2026-12-26 새벽",
+      "kickoff": "05:00",
+      "homeTeam": "KACM",
+      "awayTeam": "FUS Rabat",
+      "summary": "Morocco · Botola Pro LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1928928-1",
+          "label": "KACM 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866279",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 오후",
+      "kickoff": "17:30",
+      "homeTeam": "Bali United",
+      "awayTeam": "Persebaya Surabaya",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866279-1",
+          "label": "Bali United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866277",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 오후",
+      "kickoff": "17:30",
+      "homeTeam": "Malut United",
+      "awayTeam": "Dewa United",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866277-1",
+          "label": "Malut United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1843541",
+      "league": "Australia · A-League",
+      "dateLabel": "2026-12-26 오후",
+      "kickoff": "17:40",
+      "homeTeam": "Western Sydney Wanderers FC",
+      "awayTeam": "Newcastle Jets",
+      "summary": "Australia · A-League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1843541-1",
+          "label": "Western Sydney Wanderers FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1847129",
+      "league": "Thailand · Thai League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "20:00",
+      "homeTeam": "Buriram United",
+      "awayTeam": "Bangkok United",
+      "summary": "Thailand · Thai League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1847129-1",
+          "label": "Buriram United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1847127",
+      "league": "Thailand · Thai League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "20:30",
+      "homeTeam": "Prachuap FC",
+      "awayTeam": "Ayutthaya United FC",
+      "summary": "Thailand · Thai League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1847127-1",
+          "label": "Prachuap FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866278",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Garudayaksa FC",
+      "awayTeam": "Isenmulang Kalteng",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866278-1",
+          "label": "Garudayaksa FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866289",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:00",
+      "homeTeam": "PSS Sleman",
+      "awayTeam": "Persija Jakarta",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866289-1",
+          "label": "PSS Sleman 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1866291",
+      "league": "Indonesia · Super League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Persijap Jepara",
+      "awayTeam": "PSM Makassar",
+      "summary": "Indonesia · Super League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1866291-1",
+          "label": "Persijap Jepara 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1847128",
+      "league": "Thailand · Thai League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Port FC",
+      "awayTeam": "Uthai Thani FC",
+      "summary": "Thailand · Thai League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1847128-1",
+          "label": "Port FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813207",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:00",
+      "homeTeam": "Barry Town",
+      "awayTeam": "Penybont",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813207-1",
+          "label": "Barry Town 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1880422",
+      "league": "Vietnam · V-League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:15",
+      "homeTeam": "Ho Chi Minh City FC",
+      "awayTeam": "Binh Phuoc",
+      "summary": "Vietnam · V-League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1880422-1",
+          "label": "Ho Chi Minh City FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1802620",
+      "league": "England · Championship",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Bolton Wanderers",
+      "awayTeam": "Burnley",
+      "summary": "England · Championship LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1802620-1",
+          "label": "Bolton Wanderers 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1802624",
+      "league": "England · Championship",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Sheffield United",
+      "awayTeam": "Middlesbrough",
+      "summary": "England · Championship LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1802624-1",
+          "label": "Sheffield United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1823714",
+      "league": "England · National League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Aldershot Town",
+      "awayTeam": "Woking",
+      "summary": "England · National League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1823714-1",
+          "label": "Aldershot Town 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1823689",
+      "league": "England · National League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Eastleigh",
+      "awayTeam": "Worthing",
+      "summary": "England · National League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1823689-1",
+          "label": "Eastleigh 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1798218",
+      "league": "Belgium · Belgian Pro League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Club Brugge",
+      "awayTeam": "Sporting Charleroi",
+      "summary": "Belgium · Belgian Pro League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1798218-1",
+          "label": "Club Brugge 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1823132",
+      "league": "England · National League: North",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Hebburn Town",
+      "awayTeam": "South Shields",
+      "summary": "England · National League: North LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1823132-1",
+          "label": "Hebburn Town 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1847126",
+      "league": "Thailand · Thai League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Chiangrai United",
+      "awayTeam": "Rayong FC",
+      "summary": "Thailand · Thai League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1847126-1",
+          "label": "Chiangrai United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813213",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "21:45",
+      "homeTeam": "Trefelin BGC",
+      "awayTeam": "Briton Ferry",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813213-1",
+          "label": "Trefelin BGC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1823137",
+      "league": "England · National League: North",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Brackley Town",
+      "awayTeam": "Oxford City",
+      "summary": "England · National League: North LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1823137-1",
+          "label": "Brackley Town 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1824220",
+      "league": "England · National League: South",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Ebbsfleet United",
+      "awayTeam": "Dagenham & Redbridge",
+      "summary": "England · National League: South LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1824220-1",
+          "label": "Ebbsfleet United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1824219",
+      "league": "England · National League: South",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Folkestone Invicta",
+      "awayTeam": "Dover Athletic",
+      "summary": "England · National League: South LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1824219-1",
+          "label": "Folkestone Invicta 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1824252",
+      "league": "England · National League: South",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Maidstone United",
+      "awayTeam": "Billericay",
+      "summary": "England · National League: South LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1824252-1",
+          "label": "Maidstone United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1913146",
+      "league": "Israel · State Cup",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Bnei Sakhnin",
+      "awayTeam": "Hapoel Beer Sheva",
+      "summary": "Israel · State Cup LiveScore 공개 일정 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-ls-1913146-1",
+          "label": "Bnei Sakhnin 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1873798",
+      "league": "Tunisia · Ligue I",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Ben Guerdane",
+      "awayTeam": "Esperance",
+      "summary": "Tunisia · Ligue I LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1873798-1",
+          "label": "Ben Guerdane 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1873799",
+      "league": "Tunisia · Ligue I",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:00",
+      "homeTeam": "ES Hamam Sousse",
+      "awayTeam": "Avenir de La Marsa",
+      "summary": "Tunisia · Ligue I LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1873799-1",
+          "label": "ES Hamam Sousse 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915922",
+      "league": "Libya · Premier League: Group A",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Al Bashaer",
+      "awayTeam": "Al-Shomooa",
+      "summary": "Libya · Premier League: Group A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915922-1",
+          "label": "Al Bashaer 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915936",
+      "league": "Libya · Premier League: Group A",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Al Khmes",
+      "awayTeam": "Al Malaab El Libby",
+      "summary": "Libya · Premier League: Group A LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915936-1",
+          "label": "Al Khmes 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1915938",
+      "league": "Libya · Premier League: Group B",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Al-Afreeki SC",
+      "awayTeam": "Al-Hilal",
+      "summary": "Libya · Premier League: Group B LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1915938-1",
+          "label": "Al-Afreeki SC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1824244",
+      "league": "England · National League: South",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:00",
+      "homeTeam": "Hemel Hempstead",
+      "awayTeam": "Chesham United",
+      "summary": "England · National League: South LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1824244-1",
+          "label": "Hemel Hempstead 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1871327",
+      "league": "Iraq Stars League",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:00",
+      "homeTeam": "Naft Maysan",
+      "awayTeam": "Al-Gharraf",
+      "summary": "Iraq Stars League LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1871327-1",
+          "label": "Naft Maysan 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1807143",
+      "league": "Northern Ireland · Championship",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:00",
+      "homeTeam": "Ballinamallard United",
+      "awayTeam": "Moyola Park",
+      "summary": "Northern Ireland · Championship LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1807143-1",
+          "label": "Ballinamallard United 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1923311",
+      "league": "Gabon · Championnat: Division 1",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "AS Stade Mandji",
+      "awayTeam": "Ogooue",
+      "summary": "Gabon · Championnat: Division 1 LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1923311-1",
+          "label": "AS Stade Mandji 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1923307",
+      "league": "Gabon · Championnat: Division 1",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "CF Mounana",
+      "awayTeam": "Oyem AC",
+      "summary": "Gabon · Championnat: Division 1 LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1923307-1",
+          "label": "CF Mounana 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1923305",
+      "league": "Gabon · Championnat: Division 1",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Mangasport",
+      "awayTeam": "AS Pelican",
+      "summary": "Gabon · Championnat: Division 1 LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1923305-1",
+          "label": "Mangasport 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1923314",
+      "league": "Gabon · Championnat: Division 1",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Vautour",
+      "awayTeam": "US Bitam",
+      "summary": "Gabon · Championnat: Division 1 LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1923314-1",
+          "label": "Vautour 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813208",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Caernarfon",
+      "awayTeam": "Airbus UK Broughton",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813208-1",
+          "label": "Caernarfon 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813209",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Cambrian & Clydach",
+      "awayTeam": "Cardiff Met University",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813209-1",
+          "label": "Cambrian & Clydach 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813211",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Connah's Quay",
+      "awayTeam": "TNS",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813211-1",
+          "label": "Connah's Quay 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813210",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Haverfordwest",
+      "awayTeam": "Ammanford",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813210-1",
+          "label": "Haverfordwest 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813215",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Holywell Town",
+      "awayTeam": "Flint Town United",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813215-1",
+          "label": "Holywell Town 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
+        }
+      ]
+    },
+    {
+      "id": "ls-1813212",
+      "league": "Wales · JD Cymru Premier",
+      "dateLabel": "2026-12-26 밤",
+      "kickoff": "23:30",
+      "homeTeam": "Llandudno FC",
+      "awayTeam": "Colwyn Bay",
+      "summary": "Wales · JD Cymru Premier LiveScore 공개 일정",
+      "picks": [
+        {
+          "id": "p-ls-1813212-1",
+          "label": "Llandudno FC 승",
+          "odds": 1.9,
+          "style": "BALANCED",
+          "note": "LiveScore 공개 일정(실배당 확인 필요)",
+          "risk": "참고용 기본값 — 실제 북메이커 배당·라인업 확인 필수"
         }
       ]
     }
