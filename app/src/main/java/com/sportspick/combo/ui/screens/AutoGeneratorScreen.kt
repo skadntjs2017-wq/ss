@@ -153,12 +153,20 @@ fun AutoGeneratorScreen(
         }
 
         item {
-            Text(
-                text = if (hasGenerated) "추천 조합 결과 ${results.size}건 (최대 10조합)" else "조합 생성 대기 중",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(top = 4.dp)
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.padding(top = 4.dp)) {
+                Text(
+                    text = if (hasGenerated) "추천 조합 결과 ${results.size}건 (최대 10조합 · 전체 중복 없음)" else "조합 생성 대기 중",
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                if (hasGenerated && results.isNotEmpty() && results.size < 10) {
+                    Text(
+                        text = "중복 경기 제외·양방금지 원칙으로 현재 고유 경기 기준 ${results.size}조합만 생성되었습니다.",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
         }
 
         if (!hasGenerated) {
