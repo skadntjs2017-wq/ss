@@ -22,8 +22,9 @@ object ComboEngine {
             "club", "clube", "sporting", "real", "atletico", "atlético", "united", "city"
         )
         return raw.lowercase()
-            .replace(Regex("[^a-z0-9가-힣\s]"), " ")
-            .split(Regex("\s+"))
+            .replace(Regex("[^a-z0-9가-힣\\s]"), " ")
+            .split(Regex("\\s+"))
+
             .filter { it.isNotBlank() && it !in stopWords }
             .joinToString(" ")
             .ifBlank { raw.lowercase().trim() }
