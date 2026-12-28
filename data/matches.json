@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-27 10:05 KST",
+  "updatedAt": "2026-12-28 10:14 KST",
   "source": "liveman-playwright-v6",
-  "matchCount": 95,
+  "matchCount": 100,
   "matches": [
     {
-      "id": "lm-dca03c1d74",
-      "league": "CRC D1",
-      "dateLabel": "2026-12-27 오전",
-      "kickoff": "11:00",
-      "homeTeam": "CS 카르타히네스",
-      "awayTeam": "LD 알라후엘렌세",
-      "summary": "CRC D1 라이브맨 평균 배당",
+      "id": "lm-9e265a83d6",
+      "league": "IND MPL",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "13:30",
+      "homeTeam": "State Bank of India",
+      "awayTeam": "Iron Born FC",
+      "summary": "IND MPL 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-dca03c1d74-h",
-          "label": "CS 카르타히네스 승",
-          "odds": 2.16,
+          "id": "p-lm-9e265a83d6-h",
+          "label": "State Bank of India 승",
+          "odds": 2.12,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -23,891 +23,55 @@
       ]
     },
     {
-      "id": "lm-c882fbbe3a",
-      "league": "JPN UWFC",
-      "dateLabel": "2026-12-27 오전",
-      "kickoff": "11:00",
-      "homeTeam": "Yamanashi Gakuin University Women's",
-      "awayTeam": "와세다 대학 (W)",
-      "summary": "JPN UWFC 라이브맨 평균 배당 [여자]",
-      "picks": [
-        {
-          "id": "p-lm-c882fbbe3a-h",
-          "label": "홈 승",
-          "odds": 1.89,
-          "style": "BALANCED",
-          "note": "[여자] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-43775df868",
-      "league": "JPN UWFC",
-      "dateLabel": "2026-12-27 오전",
-      "kickoff": "11:00",
-      "homeTeam": "Nittaidai University Women's",
-      "awayTeam": "Otemon Gakuin HS Women's",
-      "summary": "JPN UWFC 라이브맨 평균 배당 [여자]",
-      "picks": [
-        {
-          "id": "p-lm-43775df868-h",
-          "label": "홈 승",
-          "odds": 2.06,
-          "style": "BALANCED",
-          "note": "[여자] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-8eca13ac23",
-      "league": "JE Cup",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "13:10",
-      "homeTeam": "가시와 레이솔",
-      "awayTeam": "감바 오사카",
-      "summary": "JE Cup 라이브맨 평균 배당 [컵/로테이션주의]",
-      "picks": [
-        {
-          "id": "p-lm-8eca13ac23-h",
-          "label": "가시와 레이솔 승",
-          "odds": 1.95,
-          "style": "BALANCED",
-          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
-        }
-      ]
-    },
-    {
-      "id": "lm-71a6f535be",
+      "id": "lm-428ae77011",
       "league": "AUS WAL",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "13:15",
-      "homeTeam": "멜버른 시티 FC (W)",
-      "awayTeam": "시드니 FC (W)",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "15:00",
+      "homeTeam": "웨스턴 시드니 원더러스 FC (W)",
+      "awayTeam": "캔버라 유나이티드 (W)",
       "summary": "AUS WAL 라이브맨 평균 배당 [여자]",
       "picks": [
         {
-          "id": "p-lm-71a6f535be-d",
-          "label": "무",
-          "odds": 4.53,
-          "style": "HIGH_VALUE",
-          "note": "[여자] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-49c449470b",
-      "league": "AUS WAL",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "14:50",
-      "homeTeam": "애들레이드 유나이티드 FC (W)",
-      "awayTeam": "센트럴 코스트 마리너스 FC (W)",
-      "summary": "AUS WAL 라이브맨 평균 배당 [여자]",
-      "picks": [
-        {
-          "id": "p-lm-49c449470b-a",
-          "label": "센트럴 코스트 마리너스 FC (W) 승",
-          "odds": 2.3,
-          "style": "BALANCED",
-          "note": "[여자] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f00d419a58",
-      "league": "JE Cup",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "15:05",
-      "homeTeam": "가시마 앤틀러스",
-      "awayTeam": "요코하마 FC",
-      "summary": "JE Cup 라이브맨 평균 배당 [컵/로테이션주의]",
-      "picks": [
-        {
-          "id": "p-lm-f00d419a58-h",
-          "label": "가시마 앤틀러스 승",
-          "odds": 1.58,
-          "style": "BALANCED",
-          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
-        }
-      ]
-    },
-    {
-      "id": "lm-78fab245d7",
-      "league": "AUS D1",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "16:00",
-      "homeTeam": "멜버른 시티 FC",
-      "awayTeam": "오클랜드 FC",
-      "summary": "AUS D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-78fab245d7-h",
-          "label": "멜버른 시티 FC 승",
-          "odds": 2.0,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-3becfa8024",
-      "league": "IDN D1",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "17:30",
-      "homeTeam": "바양카라 FC",
-      "awayTeam": "페르식 케디리",
-      "summary": "IDN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-3becfa8024-h",
-          "label": "바양카라 FC 승",
-          "odds": 1.99,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f3212c6a91",
-      "league": "THA IC",
-      "dateLabel": "2026-12-27 오후",
-      "kickoff": "17:30",
-      "homeTeam": "네이비 FC",
-      "awayTeam": "Phichit United 2025",
-      "summary": "THA IC 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-f3212c6a91-h",
-          "label": "네이비 FC 승",
-          "odds": 1.97,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-9d170e3a4a",
-      "league": "AUS D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "18:00",
-      "homeTeam": "애들레이드 유나이티드 FC",
-      "awayTeam": "센트럴 코스트 마리너스 FC",
-      "summary": "AUS D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-9d170e3a4a-h",
-          "label": "애들레이드 유나이티드 FC 승",
-          "odds": 1.61,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-6c468d8ffc",
-      "league": "ALG U20",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "18:00",
-      "homeTeam": "ES 세티프 (U20)",
-      "awayTeam": "SA Setif(U20)",
-      "summary": "ALG U20 라이브맨 평균 배당 [유스]",
-      "picks": [
-        {
-          "id": "p-lm-6c468d8ffc-d",
-          "label": "무",
-          "odds": 7.0,
-          "style": "HIGH_VALUE",
-          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-7664be8c55",
-      "league": "THA IC",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "18:30",
-      "homeTeam": "커스텀스 유나이티드 FC",
-      "awayTeam": "Suranaree Black Cat",
-      "summary": "THA IC 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-7664be8c55-h",
-          "label": "커스텀스 유나이티드 FC 승",
-          "odds": 2.05,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-104eda1bbb",
-      "league": "POR D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "GD 샤베스",
-      "awayTeam": "SCU 토헤엔스",
-      "summary": "POR D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-104eda1bbb-h",
-          "label": "GD 샤베스 승",
-          "odds": 2.37,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-e59c384223",
-      "league": "THA PR",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "촌부리 FC",
-      "awayTeam": "수코타이 FC",
-      "summary": "THA PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-e59c384223-h",
-          "label": "촌부리 FC 승",
-          "odds": 1.63,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-c6e5a09702",
-      "league": "THA PR",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "랏차부리 FC",
-      "awayTeam": "Rasisalai United",
-      "summary": "THA PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-c6e5a09702-d",
-          "label": "무",
-          "odds": 7.34,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-eb35080241",
-      "league": "THA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "콘깬 유나이티드 FC",
-      "awayTeam": "TPF Uttaradit FC",
-      "summary": "THA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-eb35080241-h",
-          "label": "콘깬 유나이티드 FC 승",
-          "odds": 1.66,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-921dd7dab1",
-      "league": "THA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "나콘랏차시마 FC",
-      "awayTeam": "PT Satun FC",
-      "summary": "THA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-921dd7dab1-h",
-          "label": "나콘랏차시마 FC 승",
-          "odds": 2.08,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-8d78bb4580",
-      "league": "CAM D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "비사카 FC",
-      "awayTeam": "Moi Kompong Dewa",
-      "summary": "CAM D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-8d78bb4580-d",
-          "label": "무",
-          "odds": 4.62,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-3ab5cf3f12",
-      "league": "CAM D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "Life Sihanoukville",
-      "awayTeam": "나가월드 FC",
-      "summary": "CAM D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-3ab5cf3f12-a",
-          "label": "나가월드 FC 승",
+          "id": "p-lm-428ae77011-a",
+          "label": "캔버라 유나이티드 (W) 승",
           "odds": 1.75,
           "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "note": "[여자] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
         }
       ]
     },
     {
-      "id": "lm-12c2c24062",
-      "league": "CAM D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:00",
-      "homeTeam": "프놈펜 크라운 FC",
-      "awayTeam": "앙코르 타이거 FC",
-      "summary": "CAM D1 라이브맨 평균 배당",
+      "id": "lm-661506e495",
+      "league": "VIE U19",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "15:00",
+      "homeTeam": "하노이 FC (U19)",
+      "awayTeam": "Van Xuan Dan Phuong(U19)",
+      "summary": "VIE U19 라이브맨 평균 배당 [유스]",
       "picks": [
         {
-          "id": "p-lm-12c2c24062-h",
-          "label": "프놈펜 크라운 FC 승",
-          "odds": 2.08,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-1c80717016",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:30",
-      "homeTeam": "모데나 FC",
-      "awayTeam": "US 팔레르모",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-1c80717016-h",
-          "label": "모데나 FC 승",
-          "odds": 2.15,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f7c1812752",
-      "league": "THA PR",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:30",
-      "homeTeam": "시사껫 유나이티드 FC",
-      "awayTeam": "빠따니 FC",
-      "summary": "THA PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-f7c1812752-h",
-          "label": "시사껫 유나이티드 FC 승",
-          "odds": 1.52,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-da3915ffd6",
-      "league": "THA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:30",
-      "homeTeam": "송클라 FC",
-      "awayTeam": "까셋삿 FC",
-      "summary": "THA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-da3915ffd6-h",
-          "label": "송클라 FC 승",
-          "odds": 1.61,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-a8cb94b0d8",
-      "league": "KSA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "20:55",
-      "homeTeam": "Al Hada",
-      "awayTeam": "Al-Nojoom",
-      "summary": "KSA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-a8cb94b0d8-h",
-          "label": "Al Hada 승",
-          "odds": 2.09,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-fb74a8440a",
-      "league": "SCO PR",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:00",
-      "homeTeam": "하트 오브 미들로시언 FC",
-      "awayTeam": "히버니안 FC",
-      "summary": "SCO PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-fb74a8440a-h",
-          "label": "하트 오브 미들로시언 FC 승",
-          "odds": 1.55,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-c8921e23ad",
-      "league": "THA PR",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:00",
-      "homeTeam": "BG 빠툼 유나이티드 FC",
-      "awayTeam": "람푼 워리어스 FC",
-      "summary": "THA PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-c8921e23ad-h",
-          "label": "BG 빠툼 유나이티드 FC 승",
-          "odds": 1.59,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-bc19941127",
-      "league": "IDN D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:00",
-      "homeTeam": "페르십 반둥",
-      "awayTeam": "PSIM 욕야카르타",
-      "summary": "IDN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-bc19941127-d",
+          "id": "p-lm-661506e495-d",
           "label": "무",
-          "odds": 5.11,
+          "odds": 12.0,
           "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-700c854327",
-      "league": "THA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:00",
-      "homeTeam": "파타야 유나이티드 FC",
-      "awayTeam": "나콘빠톰 유나이티드 FC",
-      "summary": "THA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-700c854327-h",
-          "label": "파타야 유나이티드 FC 승",
-          "odds": 2.26,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-3ccf5e2c2f",
-      "league": "MAS SL",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:15",
-      "homeTeam": "쿠칭 시티 FC",
-      "awayTeam": "Star City",
-      "summary": "MAS SL 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-3ccf5e2c2f-d",
-          "label": "무",
-          "odds": 4.85,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-b1a52e1630",
-      "league": "BEL D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:30",
-      "homeTeam": "RSC 안데를레흐트",
-      "awayTeam": "신트트라위던 VV",
-      "summary": "BEL D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-b1a52e1630-h",
-          "label": "RSC 안데를레흐트 승",
-          "odds": 1.85,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-4f52a170f3",
-      "league": "KSA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:40",
-      "homeTeam": "Al Qous Club",
-      "awayTeam": "나지란 SC",
-      "summary": "KSA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-4f52a170f3-h",
-          "label": "Al Qous Club 승",
-          "odds": 2.35,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f7ac7c5ed5",
-      "league": "UAE D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:45",
-      "homeTeam": "디바 알푸자이라",
-      "awayTeam": "Al Urooba Club",
-      "summary": "UAE D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-f7ac7c5ed5-a",
-          "label": "Al Urooba Club 승",
-          "odds": 2.0,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f7036b19e8",
-      "league": "UAE D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:50",
-      "homeTeam": "Gulf United FC",
-      "awayTeam": "두바이 시티 FC",
-      "summary": "UAE D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-f7036b19e8-h",
-          "label": "Gulf United FC 승",
-          "odds": 1.78,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-e952e27a98",
-      "league": "UAE D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "21:50",
-      "homeTeam": "Al-Ittifaq(UAE)",
-      "awayTeam": "푸자이라 FC",
-      "summary": "UAE D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-e952e27a98-a",
-          "label": "푸자이라 FC 승",
-          "odds": 1.68,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-107f48cabc",
-      "league": "QAT Cup",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "알가라파 SC",
-      "awayTeam": "알아흘리(QAT)",
-      "summary": "QAT Cup 라이브맨 평균 배당 [컵/로테이션주의]",
-      "picks": [
-        {
-          "id": "p-lm-107f48cabc-a",
-          "label": "알아흘리(QAT) 승",
-          "odds": 2.05,
-          "style": "BALANCED",
-          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
-        }
-      ]
-    },
-    {
-      "id": "lm-38b9c32d7b",
-      "league": "MAS SL",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "Kelantan Red Warrior",
-      "awayTeam": "믈라카 FC",
-      "summary": "MAS SL 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-38b9c32d7b-a",
-          "label": "믈라카 FC 승",
-          "odds": 1.6,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-6d5e565ea3",
-      "league": "TUN D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "클뢰브 아프리캥",
-      "awayTeam": "CS 함맘리프",
-      "summary": "TUN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-6d5e565ea3-d",
-          "label": "무",
-          "odds": 3.85,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-98b4119e91",
-      "league": "TUN D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "CS 스팍시앵",
-      "awayTeam": "Etoile Metlaoui",
-      "summary": "TUN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-98b4119e91-d",
-          "label": "무",
-          "odds": 3.98,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-b197bcd47e",
-      "league": "TUN D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "US 모나스티르",
-      "awayTeam": "Olympique de Beja",
-      "summary": "TUN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-b197bcd47e-d",
-          "label": "무",
-          "odds": 3.69,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-daaf17e15a",
-      "league": "TUN D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "ES 자르지스",
-      "awayTeam": "에투알 스포르티브 뒤 사엘",
-      "summary": "TUN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-daaf17e15a-h",
-          "label": "ES 자르지스 승",
-          "odds": 2.42,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-19da8ae8b7",
-      "league": "INTERF",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "요르단 (U20)",
-      "awayTeam": "레바논 (U20)",
-      "summary": "INTERF 라이브맨 평균 배당 [유스]",
-      "picks": [
-        {
-          "id": "p-lm-19da8ae8b7-h",
-          "label": "요르단 (U20) 승",
-          "odds": 1.55,
-          "style": "BALANCED",
           "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
         }
       ]
     },
     {
-      "id": "lm-7ac26aed9e",
-      "league": "Eng S1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "22:00",
-      "homeTeam": "디드코트 타운 FC",
-      "awayTeam": "테임 유나이티드 FC",
-      "summary": "Eng S1 라이브맨 평균 배당",
+      "id": "lm-42d25fc9af",
+      "league": "IND DPL",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "15:30",
+      "homeTeam": "National United SC",
+      "awayTeam": "힌두스탄 FC",
+      "summary": "IND DPL 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-7ac26aed9e-h",
-          "label": "디드코트 타운 FC 승",
-          "odds": 2.21,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-39d201b22a",
-      "league": "ENG PR",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "코번트리 시티 FC",
-      "awayTeam": "첼시 FC",
-      "summary": "ENG PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-39d201b22a-a",
-          "label": "첼시 FC 승",
-          "odds": 1.71,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-156a694ca4",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "US 아레초",
-      "awayTeam": "비첸차 칼초",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-156a694ca4-h",
-          "label": "US 아레초 승",
-          "odds": 2.13,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-d440f80c19",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "US 카탄차로 1929",
-      "awayTeam": "엠폴리 FC",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-d440f80c19-h",
-          "label": "US 카탄차로 1929 승",
-          "odds": 1.81,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-cd533353ea",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "US 크레모네세",
-      "awayTeam": "아스콜리 피키오 FC 1898",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-cd533353ea-h",
-          "label": "US 크레모네세 승",
-          "odds": 1.94,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-61023d9bbb",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "비르투스 엔텔라",
-      "awayTeam": "베네벤토 칼초",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-61023d9bbb-a",
-          "label": "베네벤토 칼초 승",
+          "id": "p-lm-42d25fc9af-a",
+          "label": "힌두스탄 FC 승",
           "odds": 2.25,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
@@ -916,530 +80,36 @@
       ]
     },
     {
-      "id": "lm-8ee7e2f419",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "만토바 1911",
-      "awayTeam": "칼초 파도바",
-      "summary": "ITA D2 라이브맨 평균 배당",
+      "id": "lm-9661dd0828",
+      "league": "VIE U19",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "15:30",
+      "homeTeam": "캉 호아 (U19)",
+      "awayTeam": "닥락 FC (U19)",
+      "summary": "VIE U19 라이브맨 평균 배당 [유스]",
       "picks": [
         {
-          "id": "p-lm-8ee7e2f419-d",
-          "label": "무",
-          "odds": 4.22,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-a5c99e967c",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "FC 쥐트티롤",
-      "awayTeam": "카라레세 칼초",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-a5c99e967c-a",
-          "label": "카라레세 칼초 승",
-          "odds": 2.66,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-e27fb1b086",
-      "league": "POR D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "AVS Futebol SAD",
-      "awayTeam": "FC 포르투 B",
-      "summary": "POR D2 라이브맨 평균 배당 [리저브]",
-      "picks": [
-        {
-          "id": "p-lm-e27fb1b086-h",
-          "label": "AVS Futebol SAD 승",
-          "odds": 2.21,
-          "style": "BALANCED",
-          "note": "[리저브] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f032bc4e44",
-      "league": "WAL CS",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:00",
-      "homeTeam": "Caerphilly Athletic FC",
-      "awayTeam": "Trethomas Bluebirds",
-      "summary": "WAL CS 라이브맨 평균 배당 [여자]",
-      "picks": [
-        {
-          "id": "p-lm-f032bc4e44-a",
-          "label": "Trethomas Bluebirds 승",
-          "odds": 2.23,
-          "style": "BALANCED",
-          "note": "[여자] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-e47ce3f3fd",
-      "league": "CMR D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:30",
-      "homeTeam": "Aigle Royal De La Menoua",
-      "awayTeam": "Unisport Bafang",
-      "summary": "CMR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-e47ce3f3fd-h",
-          "label": "홈 승",
-          "odds": 2.21,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-21dcf044dd",
-      "league": "CMR D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:30",
-      "homeTeam": "Dynamo Douala",
-      "awayTeam": "카농 야운데",
-      "summary": "CMR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-21dcf044dd-h",
-          "label": "Dynamo Douala 승",
-          "odds": 1.5,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-f42da7214d",
-      "league": "CMR D1",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:30",
-      "homeTeam": "Union SA",
-      "awayTeam": "코통스포르 FC",
-      "summary": "CMR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-f42da7214d-d",
-          "label": "무",
-          "odds": 4.74,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-995e3f7091",
-      "league": "MAR D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:30",
-      "homeTeam": "Wydad Fes",
-      "awayTeam": "Ittihad Khemisset",
-      "summary": "MAR D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-995e3f7091-h",
-          "label": "Wydad Fes 승",
-          "odds": 2.32,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-49ab642d1d",
-      "league": "MAR D2",
-      "dateLabel": "2026-12-27 밤",
-      "kickoff": "23:30",
-      "homeTeam": "Chabab Ben Guerir",
-      "awayTeam": "올림피그 쿠리브가",
-      "summary": "MAR D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-49ab642d1d-a",
-          "label": "올림피그 쿠리브가 승",
-          "odds": 2.55,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-54ef229f9a",
-      "league": "BEL D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "KRC 헹크",
-      "awayTeam": "로멀 SK",
-      "summary": "BEL D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-54ef229f9a-d",
-          "label": "무",
-          "odds": 5.19,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-538a1b2170",
-      "league": "EGY D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "엔피",
-      "awayTeam": "National Bank of Egypt SC",
-      "summary": "EGY D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-538a1b2170-a",
-          "label": "원정 승",
+          "id": "p-lm-9661dd0828-a",
+          "label": "닥락 FC (U19) 승",
           "odds": 2.13,
           "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
         }
       ]
     },
     {
-      "id": "lm-027564ed36",
-      "league": "NIR CH",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "Dundela FC",
-      "awayTeam": "Harland & Wolff Welders",
-      "summary": "NIR CH 라이브맨 평균 배당",
+      "id": "lm-559410bf8d",
+      "league": "AUS D1",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "17:00",
+      "homeTeam": "시드니 FC",
+      "awayTeam": "맥아서 FC",
+      "summary": "AUS D1 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-027564ed36-a",
-          "label": "원정 승",
-          "odds": 2.17,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-5c1c5e4792",
-      "league": "GHA PRL",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "Bechem United",
-      "awayTeam": "Medeama SC",
-      "summary": "GHA PRL 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-5c1c5e4792-h",
-          "label": "Bechem United 승",
-          "odds": 1.83,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-b4ec3cc970",
-      "league": "GHA PRL",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "Dreams FC(GHA)",
-      "awayTeam": "Young Apostles",
-      "summary": "GHA PRL 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-b4ec3cc970-d",
-          "label": "무",
-          "odds": 3.64,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-fe460b2d41",
-      "league": "GHA PRL",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "Basake Holy Stars",
-      "awayTeam": "Aduana Stars",
-      "summary": "GHA PRL 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-fe460b2d41-h",
-          "label": "Basake Holy Stars 승",
-          "odds": 1.72,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-6921e10c06",
-      "league": "GHA PRL",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:00",
-      "homeTeam": "Karela United",
-      "awayTeam": "하트 오브 라이온스",
-      "summary": "GHA PRL 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-6921e10c06-h",
-          "label": "Karela United 승",
-          "odds": 1.64,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-ade007d9ca",
-      "league": "POR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:30",
-      "homeTeam": "산타 클라라",
-      "awayTeam": "CF 이스트렐라 다 아마도라",
-      "summary": "POR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-ade007d9ca-h",
-          "label": "산타 클라라 승",
-          "odds": 1.98,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-9fea54a0c4",
-      "league": "QAT Cup",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "00:30",
-      "homeTeam": "알사일리야 SC",
-      "awayTeam": "무아이다르 SC",
-      "summary": "QAT Cup 라이브맨 평균 배당 [컵/로테이션주의]",
-      "picks": [
-        {
-          "id": "p-lm-9fea54a0c4-a",
-          "label": "무아이다르 SC 승",
-          "odds": 1.74,
-          "style": "BALANCED",
-          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
-        }
-      ]
-    },
-    {
-      "id": "lm-9b153856eb",
-      "league": "ACL Elite",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:00",
-      "homeTeam": "알 나스르(KSA)",
-      "awayTeam": "알와슬 FC",
-      "summary": "ACL Elite 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-9b153856eb-d",
-          "label": "무",
-          "odds": 5.03,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-2818ef3c9b",
-      "league": "BHR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:00",
-      "homeTeam": "알칼디야 SC",
-      "awayTeam": "Sitra Club",
-      "summary": "BHR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-2818ef3c9b-d",
-          "label": "무",
-          "odds": 4.66,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-544e9ca9bf",
-      "league": "BHR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:00",
-      "homeTeam": "무하라크 클럽",
-      "awayTeam": "알히드 SCC",
-      "summary": "BHR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-544e9ca9bf-d",
-          "label": "무",
-          "odds": 4.02,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-119f6cce6a",
-      "league": "MAR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:00",
-      "homeTeam": "Amal Tiznit",
-      "awayTeam": "라자 카사블랑카",
-      "summary": "MAR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-119f6cce6a-a",
-          "label": "라자 카사블랑카 승",
-          "odds": 1.69,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-b4284346f4",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:15",
-      "homeTeam": "체세나 FC",
-      "awayTeam": "AC 피사 1909",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-b4284346f4-a",
-          "label": "AC 피사 1909 승",
-          "odds": 2.13,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-c6b84036a5",
-      "league": "ENG PR",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:30",
-      "homeTeam": "맨체스터 유나이티드",
-      "awayTeam": "노팅엄 포리스트 FC",
-      "summary": "ENG PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-c6b84036a5-h",
-          "label": "맨체스터 유나이티드 승",
-          "odds": 2.06,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-0327ecfd14",
-      "league": "SEN D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:30",
-      "homeTeam": "AJEL de Rufisque",
-      "awayTeam": "AS Pikine",
-      "summary": "SEN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-0327ecfd14-h",
-          "label": "AJEL de Rufisque 승",
-          "odds": 2.03,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-5b013a51eb",
-      "league": "SEN D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:30",
-      "homeTeam": "Stade Mbour",
-      "awayTeam": "Casa Sports Zinguinchor",
-      "summary": "SEN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-5b013a51eb-h",
-          "label": "Stade Mbour 승",
-          "odds": 2.5,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-e8bc5ec9ae",
-      "league": "SEN D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "01:30",
-      "homeTeam": "US Ouakam Dakar",
-      "awayTeam": "Linguere",
-      "summary": "SEN D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-e8bc5ec9ae-h",
-          "label": "US Ouakam Dakar 승",
-          "odds": 2.28,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-9b06612f75",
-      "league": "CMR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "02:00",
-      "homeTeam": "Colombe FC",
-      "awayTeam": "Panthere Sportive du Nde",
-      "summary": "CMR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-9b06612f75-h",
-          "label": "Colombe FC 승",
+          "id": "p-lm-559410bf8d-h",
+          "label": "시드니 FC 승",
           "odds": 1.85,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
@@ -1448,18 +118,56 @@
       ]
     },
     {
-      "id": "lm-3d1ef680e6",
-      "league": "SEN D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "02:00",
-      "homeTeam": "ASC Jaraaf",
-      "awayTeam": "Generation Foot",
-      "summary": "SEN D1 라이브맨 평균 배당",
+      "id": "lm-894433a48b",
+      "league": "VIE U19",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "17:00",
+      "homeTeam": "TTHL & TDTT Tinh Ninh Binh(U19)",
+      "awayTeam": "홍린 하띤 FC (U19)",
+      "summary": "VIE U19 라이브맨 평균 배당 [유스]",
       "picks": [
         {
-          "id": "p-lm-3d1ef680e6-h",
-          "label": "ASC Jaraaf 승",
-          "odds": 2.31,
+          "id": "p-lm-894433a48b-a",
+          "label": "홍린 하띤 FC (U19) 승",
+          "odds": 1.69,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-0c1ccc18aa",
+      "league": "VIE U19",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "17:00",
+      "homeTeam": "Cong An Nhan Dan(U19)",
+      "awayTeam": "비엣텔 FC (U19)",
+      "summary": "VIE U19 라이브맨 평균 배당 [유스]",
+      "picks": [
+        {
+          "id": "p-lm-0c1ccc18aa-a",
+          "label": "비엣텔 FC (U19) 승",
+          "odds": 1.62,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-290cafd2e3",
+      "league": "IDN D1",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "17:30",
+      "homeTeam": "아레마 FC",
+      "awayTeam": "페르시타 탕에랑",
+      "summary": "IDN D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-290cafd2e3-a",
+          "label": "페르시타 탕에랑 승",
+          "odds": 2.06,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1467,18 +175,75 @@
       ]
     },
     {
-      "id": "lm-03efe3431d",
-      "league": "BEL D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "02:30",
-      "homeTeam": "KAA 헨트",
-      "awayTeam": "로열 앤트워프 FC",
-      "summary": "BEL D1 라이브맨 평균 배당",
+      "id": "lm-31adecc50a",
+      "league": "VIE U19",
+      "dateLabel": "2026-12-28 오후",
+      "kickoff": "17:30",
+      "homeTeam": "떠이닌 FC (U19)",
+      "awayTeam": "꽁안 호찌민 시티 FC (U19)",
+      "summary": "VIE U19 라이브맨 평균 배당 [유스]",
       "picks": [
         {
-          "id": "p-lm-03efe3431d-h",
-          "label": "KAA 헨트 승",
-          "odds": 1.66,
+          "id": "p-lm-31adecc50a-d",
+          "label": "무",
+          "odds": 4.22,
+          "style": "HIGH_VALUE",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-9bc800808d",
+      "league": "IND DPL",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "18:30",
+      "homeTeam": "Shastri FC",
+      "awayTeam": "CISF",
+      "summary": "IND DPL 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-9bc800808d-a",
+          "label": "CISF 승",
+          "odds": 2.43,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-6d9e7cba67",
+      "league": "VIE U19",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "19:00",
+      "homeTeam": "꽁안 하노이 FC (U19)",
+      "awayTeam": "Dong A Thanh Hoa(U19)",
+      "summary": "VIE U19 라이브맨 평균 배당 [유스]",
+      "picks": [
+        {
+          "id": "p-lm-6d9e7cba67-a",
+          "label": "원정 승",
+          "odds": 2.34,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-1c626c34d8",
+      "league": "IDN D1",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:00",
+      "homeTeam": "보르네오 FC",
+      "awayTeam": "마두라 유나이티드 FC",
+      "summary": "IDN D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-1c626c34d8-h",
+          "label": "보르네오 FC 승",
+          "odds": 1.56,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1486,18 +251,227 @@
       ]
     },
     {
-      "id": "lm-96c323359b",
-      "league": "ALB SC",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "02:30",
-      "homeTeam": "KF Egnatia Rrogozhine(N)",
-      "awayTeam": "FC 디나모 시티",
-      "summary": "ALB SC 라이브맨 평균 배당",
+      "id": "lm-3cc8761c7c",
+      "league": "INTERF",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:00",
+      "homeTeam": "이라크 (U20)",
+      "awayTeam": "이란 (U20)",
+      "summary": "INTERF 라이브맨 평균 배당 [유스]",
       "picks": [
         {
-          "id": "p-lm-96c323359b-h",
+          "id": "p-lm-3cc8761c7c-h",
+          "label": "이라크 (U20) 승",
+          "odds": 2.14,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-614bdb9831",
+      "league": "KSA D1",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:30",
+      "homeTeam": "Al Jandal",
+      "awayTeam": "Al Ula FC",
+      "summary": "KSA D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-614bdb9831-d",
+          "label": "무",
+          "odds": 5.13,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-abed024c9e",
+      "league": "KSA D1",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:30",
+      "homeTeam": "알타이 FC",
+      "awayTeam": "Al-Jeel",
+      "summary": "KSA D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-abed024c9e-h",
+          "label": "알타이 FC 승",
+          "odds": 2.21,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-1348faaeb4",
+      "league": "INT CF",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:50",
+      "homeTeam": "에미리트 클럽 (U21)",
+      "awayTeam": "푸자이라 FC (U21)",
+      "summary": "INT CF 라이브맨 평균 배당 [유스]",
+      "picks": [
+        {
+          "id": "p-lm-1348faaeb4-d",
+          "label": "무",
+          "odds": 4.6,
+          "style": "HIGH_VALUE",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-6ee9d8975c",
+      "league": "INT CF",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:50",
+      "homeTeam": "알샤바브 알아라비 클럽 (U21)",
+      "awayTeam": "Al Oruba (U21)",
+      "summary": "INT CF 라이브맨 평균 배당 [유스]",
+      "picks": [
+        {
+          "id": "p-lm-6ee9d8975c-h",
+          "label": "알샤바브 알아라비 클럽 (U21) 승",
+          "odds": 2.23,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-03f482c14e",
+      "league": "INT CF",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:50",
+      "homeTeam": "알자지라 클럽 (U21)",
+      "awayTeam": "Al-Thaid(U21)",
+      "summary": "INT CF 라이브맨 평균 배당 [유스]",
+      "picks": [
+        {
+          "id": "p-lm-03f482c14e-h",
+          "label": "알자지라 클럽 (U21) 승",
+          "odds": 1.69,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-f42470b6e1",
+      "league": "INT CF",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "21:50",
+      "homeTeam": "알와슬 FC (U21)",
+      "awayTeam": "바니야스 SC (U21)",
+      "summary": "INT CF 라이브맨 평균 배당 [유스]",
+      "picks": [
+        {
+          "id": "p-lm-f42470b6e1-h",
+          "label": "알와슬 FC (U21) 승",
+          "odds": 1.57,
+          "style": "BALANCED",
+          "note": "[유스] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-5f5c5b385e",
+      "league": "QAT Cup",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "22:00",
+      "homeTeam": "알아라비 SC",
+      "awayTeam": "루사일 SC",
+      "summary": "QAT Cup 라이브맨 평균 배당 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-lm-5f5c5b385e-h",
+          "label": "알아라비 SC 승",
+          "odds": 1.88,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
+        }
+      ]
+    },
+    {
+      "id": "lm-f7ada721aa",
+      "league": "SUD PR",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Al Mergheni Kassala",
+      "awayTeam": "Al Gash SC Kassala",
+      "summary": "SUD PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-f7ada721aa-a",
+          "label": "Al Gash SC Kassala 승",
+          "odds": 2.2,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-908aa303a2",
+      "league": "UGA SL",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "22:00",
+      "homeTeam": "National Enterprise Corporation FC",
+      "awayTeam": "Vipers SC",
+      "summary": "UGA SL 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-908aa303a2-h",
           "label": "홈 승",
-          "odds": 1.74,
+          "odds": 2.48,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-127e8b4773",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Stanway Rovers",
+      "awayTeam": "Maldon & Tiptree",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-127e8b4773-a",
+          "label": "Maldon & Tiptree 승",
+          "odds": 2.39,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-eec825399a",
+      "league": "ENG RLD1",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "22:00",
+      "homeTeam": "Felixstowe & Walton United",
+      "awayTeam": "Little Oakley",
+      "summary": "ENG RLD1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-eec825399a-h",
+          "label": "홈 승",
+          "odds": 1.88,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1505,55 +479,17 @@
       ]
     },
     {
-      "id": "lm-e85deb6772",
-      "league": "POR D2",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:00",
-      "homeTeam": "Felgueiras",
-      "awayTeam": "아카데미카 코임브라",
-      "summary": "POR D2 라이브맨 평균 배당",
+      "id": "lm-711f133872",
+      "league": "LIB PL",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "22:30",
+      "homeTeam": "Olympic Azzaweya",
+      "awayTeam": "Al-Madina",
+      "summary": "LIB PL 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-e85deb6772-h",
-          "label": "Felgueiras 승",
-          "odds": 2.1,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-2ea7310875",
-      "league": "EGY D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:00",
-      "homeTeam": "피라미즈 FC",
-      "awayTeam": "자말레크 SC",
-      "summary": "EGY D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-2ea7310875-h",
-          "label": "피라미즈 FC 승",
-          "odds": 1.72,
-          "style": "BALANCED",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-92dfc9f1d5",
-      "league": "MAR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:00",
-      "homeTeam": "위다드 카사블랑카",
-      "awayTeam": "Hassania Agadir",
-      "summary": "MAR D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-92dfc9f1d5-h",
-          "label": "위다드 카사블랑카 승",
+          "id": "p-lm-711f133872-h",
+          "label": "Olympic Azzaweya 승",
           "odds": 1.64,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
@@ -1562,94 +498,18 @@
       ]
     },
     {
-      "id": "lm-b6419df4e3",
-      "league": "MAR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:00",
-      "homeTeam": "Wydad Temara",
-      "awayTeam": "IR 탕헤르",
-      "summary": "MAR D1 라이브맨 평균 배당",
+      "id": "lm-280b82eae4",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "23:00",
+      "homeTeam": "Doma United",
+      "awayTeam": "슈팅스타 FC",
+      "summary": "NGA PR 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-b6419df4e3-a",
-          "label": "IR 탕헤르 승",
-          "odds": 2.62,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-4e59b6645d",
-      "league": "ISR Cup",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:00",
-      "homeTeam": "하포엘 텔아비브 FC",
-      "awayTeam": "마카비 텔아비브 FC",
-      "summary": "ISR Cup 라이브맨 평균 배당 [컵/로테이션주의]",
-      "picks": [
-        {
-          "id": "p-lm-4e59b6645d-a",
-          "label": "마카비 텔아비브 FC 승",
-          "odds": 2.22,
-          "style": "BALANCED",
-          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
-        }
-      ]
-    },
-    {
-      "id": "lm-8036f36c49",
-      "league": "BEL D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:15",
-      "homeTeam": "KV 메헬렌",
-      "awayTeam": "SV 쥘터 바레험",
-      "summary": "BEL D1 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-8036f36c49-a",
-          "label": "SV 쥘터 바레험 승",
-          "odds": 2.37,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-5490874357",
-      "league": "ITA D2",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "03:30",
-      "homeTeam": "UC 삼프도리아",
-      "awayTeam": "엘라스 베로나 FC",
-      "summary": "ITA D2 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-5490874357-a",
-          "label": "엘라스 베로나 FC 승",
-          "odds": 2.45,
-          "style": "HIGH_VALUE",
-          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
-          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
-        }
-      ]
-    },
-    {
-      "id": "lm-10cd4760cd",
-      "league": "ENG PR",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "04:00",
-      "homeTeam": "크리스탈 팰리스 FC",
-      "awayTeam": "아스날 FC",
-      "summary": "ENG PR 라이브맨 평균 배당",
-      "picks": [
-        {
-          "id": "p-lm-10cd4760cd-d",
+          "id": "p-lm-280b82eae4-d",
           "label": "무",
-          "odds": 4.62,
+          "odds": 3.45,
           "style": "HIGH_VALUE",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1657,18 +517,56 @@
       ]
     },
     {
-      "id": "lm-ea254fa88f",
-      "league": "MAR D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "05:00",
-      "homeTeam": "Difaa El Jadidi",
-      "awayTeam": "Renaissance Berkane",
-      "summary": "MAR D1 라이브맨 평균 배당",
+      "id": "lm-daa59e624f",
+      "league": "KSA D1",
+      "dateLabel": "2026-12-28 밤",
+      "kickoff": "23:50",
+      "homeTeam": "Al Anwar(KSA)",
+      "awayTeam": "알라에드",
+      "summary": "KSA D1 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-ea254fa88f-a",
-          "label": "Renaissance Berkane 승",
-          "odds": 1.82,
+          "id": "p-lm-daa59e624f-h",
+          "label": "Al Anwar(KSA) 승",
+          "odds": 2.38,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-41865d016a",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "AFC 필드",
+      "awayTeam": "게이츠헤드 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-41865d016a-d",
+          "label": "무",
+          "odds": 5.09,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-fd5f987d13",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "알트링엄 FC",
+      "awayTeam": "배로 AFC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-fd5f987d13-h",
+          "label": "알트링엄 FC 승",
+          "odds": 2.34,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1676,17 +574,397 @@
       ]
     },
     {
-      "id": "lm-89dabeb27d",
-      "league": "Jam D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "05:00",
-      "homeTeam": "Chapelton",
-      "awayTeam": "티볼리 가든스 FC",
-      "summary": "Jam D1 라이브맨 평균 배당",
+      "id": "lm-dad970fa32",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "칼라일 유나이티드 FC",
+      "awayTeam": "하틀풀 유나이티드 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-89dabeb27d-a",
-          "label": "티볼리 가든스 FC 승",
+          "id": "p-lm-dad970fa32-d",
+          "label": "무",
+          "odds": 4.52,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-3bc33339af",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "FC 핼리팩스 타운",
+      "awayTeam": "스컨소프 유나이티드 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-3bc33339af-h",
+          "label": "FC 핼리팩스 타운 승",
+          "odds": 1.68,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-cf29214f06",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "AFC 혼처치",
+      "awayTeam": "보어럼 우드 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-cf29214f06-a",
+          "label": "보어럼 우드 FC 승",
+          "odds": 1.54,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-edcc035946",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "서턴 유나이티드 FC",
+      "awayTeam": "사우스엔드 유나이티드 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-edcc035946-a",
+          "label": "사우스엔드 유나이티드 FC 승",
+          "odds": 1.85,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-3fd9fc25e4",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "탬워스 FC",
+      "awayTeam": "키더민스터 해리어 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-3fd9fc25e4-h",
+          "label": "탬워스 FC 승",
+          "odds": 2.16,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-516ca70057",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "워킹 FC",
+      "awayTeam": "요빌 타운 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-516ca70057-h",
+          "label": "워킹 FC 승",
+          "odds": 2.2,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-fa636a2097",
+      "league": "ENG Conf",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "워딩 FC",
+      "awayTeam": "올더숏 타운 FC",
+      "summary": "ENG Conf 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-fa636a2097-h",
+          "label": "워딩 FC 승",
+          "odds": 1.56,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-321b5d9009",
+      "league": "EGY D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "El Gounah",
+      "awayTeam": "Ghazl El Mahalla",
+      "summary": "EGY D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-321b5d9009-d",
+          "label": "무",
+          "odds": 2.64,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-30cbd67efb",
+      "league": "EGY D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "알 모카을룬 알 아랍 SC",
+      "awayTeam": "Abo Qair Semad",
+      "summary": "EGY D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-30cbd67efb-h",
+          "label": "알 모카을룬 알 아랍 SC 승",
+          "odds": 1.97,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-e9617a213e",
+      "league": "LIB PL",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Al Ittihad Misurata",
+      "awayTeam": "알아흘리(LBY)",
+      "summary": "LIB PL 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-e9617a213e-d",
+          "label": "무",
+          "odds": 6.89,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-b45e6bfaae",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "에님바",
+      "awayTeam": "콰라 유나이티드",
+      "summary": "NGA PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-b45e6bfaae-h",
+          "label": "에님바 승",
+          "odds": 1.63,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-2d49c50067",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Inter Lagos",
+      "awayTeam": "Niger Tornadoes FC",
+      "summary": "NGA PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-2d49c50067-h",
+          "label": "Inter Lagos 승",
+          "odds": 2.05,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-61ec0ca0ac",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Kun Khalifa",
+      "awayTeam": "Ikorodu City",
+      "summary": "NGA PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-61ec0ca0ac-h",
+          "label": "Kun Khalifa 승",
+          "odds": 1.93,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-de689caffa",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "나사라와 유나이티드",
+      "awayTeam": "아비아 워리어스",
+      "summary": "NGA PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-de689caffa-d",
+          "label": "무",
+          "odds": 3.72,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-ff02a64bc0",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "플래토 유나이티드",
+      "awayTeam": "에누구 레인저스",
+      "summary": "NGA PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-ff02a64bc0-h",
+          "label": "플래토 유나이티드 승",
+          "odds": 1.69,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-90288929d4",
+      "league": "NGA PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Ranchers Bees Kaduna",
+      "awayTeam": "Sporting Lagos FC",
+      "summary": "NGA PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-90288929d4-d",
+          "label": "무",
+          "odds": 3.44,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-93287c9197",
+      "league": "SCO HL",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Nairn County",
+      "awayTeam": "Inverurie Loco Works",
+      "summary": "SCO HL 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-93287c9197-h",
+          "label": "Nairn County 승",
+          "odds": 4.48,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-70f19707a2",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "AFC 텔포드 유나이티드",
+      "awayTeam": "메이클즈필드 타운 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-70f19707a2-h",
+          "label": "AFC 텔포드 유나이티드 승",
+          "odds": 2.23,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-c0efee5487",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "베드퍼드 타운 FC",
+      "awayTeam": "킹스린 타운 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-c0efee5487-a",
+          "label": "킹스린 타운 FC 승",
+          "odds": 2.34,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-e9452e9e32",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "벅스턴 FC",
+      "awayTeam": "래드클리프 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-e9452e9e32-h",
+          "label": "벅스턴 FC 승",
+          "odds": 1.54,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-cba6713c85",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "헨스퍼드 타운 FC",
+      "awayTeam": "촐리 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-cba6713c85-h",
+          "label": "헨스퍼드 타운 FC 승",
           "odds": 1.79,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
@@ -1695,18 +973,18 @@
       ]
     },
     {
-      "id": "lm-92db6104d0",
-      "league": "Jam D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "05:00",
-      "homeTeam": "Humble Lions 32 8.61 1.07",
-      "awayTeam": "포트모어 유나이티드 FC",
-      "summary": "Jam D1 라이브맨 평균 배당",
+      "id": "lm-1aa358f9e3",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "머서 타운 FC",
+      "awayTeam": "브래클리 타운 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-92db6104d0-a",
-          "label": "포트모어 유나이티드 FC 승",
-          "odds": 1.83,
+          "id": "p-lm-1aa358f9e3-h",
+          "label": "머서 타운 FC 승",
+          "odds": 1.96,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1714,18 +992,113 @@
       ]
     },
     {
-      "id": "lm-33c8d7ddeb",
-      "league": "Jam D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "05:00",
-      "homeTeam": "마운트 플레전트 풋볼 아카데미",
-      "awayTeam": "Dunbeholden FC",
-      "summary": "Jam D1 라이브맨 평균 배당",
+      "id": "lm-e4e5336a73",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "모어캠비 FC",
+      "awayTeam": "머린 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-33c8d7ddeb-d",
-          "label": "무",
-          "odds": 4.45,
+          "id": "p-lm-e4e5336a73-h",
+          "label": "모어캠비 FC 승",
+          "odds": 1.72,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-0da6397da4",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "옥스퍼드 시티 FC",
+      "awayTeam": "헤리퍼드 유나이티드 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-0da6397da4-h",
+          "label": "옥스퍼드 시티 FC 승",
+          "odds": 2.12,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-d743dae7f6",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "스카버러 애슬레틱 FC",
+      "awayTeam": "워크소프 타운 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-d743dae7f6-h",
+          "label": "스카버러 애슬레틱 FC 승",
+          "odds": 2.26,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-73a1109399",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "사우스포트 FC",
+      "awayTeam": "체스터 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-73a1109399-a",
+          "label": "체스터 FC 승",
+          "odds": 1.66,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-8fc068a030",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "스팔딩 유나이티드 FC",
+      "awayTeam": "하버로우 타운 FC",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-8fc068a030-h",
+          "label": "스팔딩 유나이티드 FC 승",
+          "odds": 2.06,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-49d030c96a",
+      "league": "ENG CN",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "스페니무어 타운 FC",
+      "awayTeam": "Hebburn Town",
+      "summary": "ENG CN 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-49d030c96a-h",
+          "label": "스페니무어 타운 FC 승",
+          "odds": 2.35,
           "style": "HIGH_VALUE",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1733,18 +1106,18 @@
       ]
     },
     {
-      "id": "lm-f616fb88c4",
-      "league": "POR D2",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "05:30",
-      "homeTeam": "SC 파렌스",
-      "awayTeam": "포르티모넨스 SC",
-      "summary": "POR D2 라이브맨 평균 배당",
+      "id": "lm-8c7692add9",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "AFC 토턴",
+      "awayTeam": "판버러 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-f616fb88c4-h",
-          "label": "SC 파렌스 승",
-          "odds": 2.13,
+          "id": "p-lm-8c7692add9-h",
+          "label": "AFC 토턴 승",
+          "odds": 2.01,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1752,18 +1125,18 @@
       ]
     },
     {
-      "id": "lm-893ab50e4b",
-      "league": "TRI D1",
-      "dateLabel": "2026-12-28 새벽",
-      "kickoff": "07:00",
-      "homeTeam": "센트랄 FC",
-      "awayTeam": "La Horquetta Rangers",
-      "summary": "TRI D1 라이브맨 평균 배당",
+      "id": "lm-233ed346d2",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "빌러리카이 타운 FC",
+      "awayTeam": "첼름스퍼드 시티 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-893ab50e4b-h",
-          "label": "센트랄 FC 승",
-          "odds": 1.65,
+          "id": "p-lm-233ed346d2-h",
+          "label": "빌러리카이 타운 FC 승",
+          "odds": 2.2,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
@@ -1771,17 +1144,131 @@
       ]
     },
     {
-      "id": "lm-7863caffac",
-      "league": "TRI D1",
-      "dateLabel": "2026-12-28 오전",
-      "kickoff": "09:00",
-      "homeTeam": "Defence Force FC",
-      "awayTeam": "Police FC",
-      "summary": "TRI D1 라이브맨 평균 배당",
+      "id": "lm-74d97f27dd",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "브레인트리 타운 FC",
+      "awayTeam": "Folkestone Invicta",
+      "summary": "ENG CS 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-7863caffac-h",
-          "label": "Defence Force FC 승",
+          "id": "p-lm-74d97f27dd-a",
+          "label": "Folkestone Invicta 승",
+          "odds": 2.32,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-e0c4c218e7",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "체스햄 유나이티드 FC",
+      "awayTeam": "슬라우 타운 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-e0c4c218e7-h",
+          "label": "체스햄 유나이티드 FC 승",
+          "odds": 1.81,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-c6b9901cb1",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "대거넘 & 레드브리지 FC",
+      "awayTeam": "메이드스톤 유나이티드 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-c6b9901cb1-h",
+          "label": "대거넘 & 레드브리지 FC 승",
+          "odds": 2.25,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-9e32368ea2",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "도버 애슬레틱 FC",
+      "awayTeam": "엡스플리트 유나이티드 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-9e32368ea2-a",
+          "label": "엡스플리트 유나이티드 FC 승",
+          "odds": 1.55,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-f6eea37990",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Farnham Town",
+      "awayTeam": "도킹 원더러스 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-f6eea37990-h",
+          "label": "Farnham Town 승",
+          "odds": 2.24,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-52c49a8c3d",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "햄튼&리치몬드",
+      "awayTeam": "헤멀헴프스테드 타운 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-52c49a8c3d-h",
+          "label": "햄튼&리치몬드 승",
+          "odds": 2.29,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-10c3812c05",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "호셤 FC",
+      "awayTeam": "Tonbridge Angels",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-10c3812c05-h",
+          "label": "호셤 FC 승",
           "odds": 2.11,
           "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
@@ -1790,19 +1277,627 @@
       ]
     },
     {
-      "id": "lm-b6f5eb7170",
+      "id": "lm-fb80abc9be",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "메이든헤드 유나이티드 FC",
+      "awayTeam": "Walton & Hersham",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-fb80abc9be-h",
+          "label": "메이든헤드 유나이티드 FC 승",
+          "odds": 1.66,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-29c4252367",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "토르키 유나이티드 FC",
+      "awayTeam": "솔즈베리 시티 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-29c4252367-h",
+          "label": "토르키 유나이티드 FC 승",
+          "odds": 2.01,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-13fead9675",
+      "league": "ENG CS",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "웨스턴슈퍼메어 AFC",
+      "awayTeam": "트루로 시티 FC",
+      "summary": "ENG CS 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-13fead9675-a",
+          "label": "트루로 시티 FC 승",
+          "odds": 1.92,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-fdce66b182",
+      "league": "NGA Cup",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "AS ZAM",
+      "awayTeam": "AS Police",
+      "summary": "NGA Cup 라이브맨 평균 배당 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-lm-fdce66b182-a",
+          "label": "AS Police 승",
+          "odds": 2.38,
+          "style": "HIGH_VALUE",
+          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
+        }
+      ]
+    },
+    {
+      "id": "lm-406ad9e84c",
+      "league": "ENG-S PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "체스터 시티 FC",
+      "awayTeam": "고스포트 버러 FC",
+      "summary": "ENG-S PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-406ad9e84c-h",
+          "label": "체스터 시티 FC 승",
+          "odds": 1.69,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-3aff9674f6",
+      "league": "ENG-S PR",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "억스브리지 FC",
+      "awayTeam": "처트시 타운 FC",
+      "summary": "ENG-S PR 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-3aff9674f6-d",
+          "label": "무",
+          "odds": 4.29,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-e60ee725a4",
+      "league": "ENG-SLCD",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "우스터 시티 FC",
+      "awayTeam": "헤일소언 타운 FC",
+      "summary": "ENG-SLCD 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-e60ee725a4-h",
+          "label": "우스터 시티 FC 승",
+          "odds": 2.37,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-72e938773c",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "브렌트우드 타운 FC",
+      "awayTeam": "Aveley",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-72e938773c-a",
+          "label": "Aveley 승",
+          "odds": 2.34,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-a1cd7a3392",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "체스헌트 FC",
+      "awayTeam": "엔필드 타운 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-a1cd7a3392-d",
+          "label": "무",
+          "odds": 4.46,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-640799152b",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "크레이 원더러스 FC",
+      "awayTeam": "Whyteleafe",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-640799152b-h",
+          "label": "크레이 원더러스 FC 승",
+          "odds": 1.5,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-1737d5f932",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "다트퍼드 FC",
+      "awayTeam": "덜위치 햄릿 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-1737d5f932-d",
+          "label": "무",
+          "odds": 4.33,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-adb1e10bce",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "레더헤드 FC",
+      "awayTeam": "Carshalton Athletic FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-adb1e10bce-h",
+          "label": "레더헤드 FC 승",
+          "odds": 1.95,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-b6dafd34ae",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "루이스 FC",
+      "awayTeam": "웰링 유나이티드 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-b6dafd34ae-a",
+          "label": "웰링 유나이티드 FC 승",
+          "odds": 1.87,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-5d05985456",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "램스게이트 FC",
+      "awayTeam": "채텀 타운 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-5d05985456-h",
+          "label": "램스게이트 FC 승",
+          "odds": 1.72,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-def9f1c472",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Three Bridges",
+      "awayTeam": "버지스 힐 타운 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-def9f1c472-a",
+          "label": "버지스 힐 타운 FC 승",
+          "odds": 2.09,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-6dc9c865c6",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Whitehawk",
+      "awayTeam": "이스트본 버러 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-6dc9c865c6-d",
+          "label": "무",
+          "odds": 4.84,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-d95010fb35",
+      "league": "ENG RYM",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "Wingate & Finchley",
+      "awayTeam": "세인트올번스 시티 FC",
+      "summary": "ENG RYM 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-d95010fb35-a",
+          "label": "세인트올번스 시티 FC 승",
+          "odds": 2.22,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-a54702d0aa",
+      "league": "ENG RLD1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:00",
+      "homeTeam": "보그너 레지스 타운 FC",
+      "awayTeam": "AFC Stoneham",
+      "summary": "ENG RLD1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-a54702d0aa-d",
+          "label": "무",
+          "odds": 4.36,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-0012a8fdab",
+      "league": "QAT Cup",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:30",
+      "homeTeam": "알카라이티야트 SC",
+      "awayTeam": "Al Bidda SC",
+      "summary": "QAT Cup 라이브맨 평균 배당 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-lm-0012a8fdab-h",
+          "label": "알카라이티야트 SC 승",
+          "odds": 2.27,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
+        }
+      ]
+    },
+    {
+      "id": "lm-c0346876ae",
+      "league": "QAT Cup",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:30",
+      "homeTeam": "알샤하니아 SC",
+      "awayTeam": "알메사이미르 SC",
+      "summary": "QAT Cup 라이브맨 평균 배당 [컵/로테이션주의]",
+      "picks": [
+        {
+          "id": "p-lm-c0346876ae-h",
+          "label": "알샤하니아 SC 승",
+          "odds": 1.6,
+          "style": "BALANCED",
+          "note": "[컵/로테이션주의] · 라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장 · 컵대회 로테이션/이변 변수"
+        }
+      ]
+    },
+    {
+      "id": "lm-76fd795c2f",
+      "league": "IVC D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:30",
+      "homeTeam": "AF Amadou Diallo Djekanou",
+      "awayTeam": "FC Mouna",
+      "summary": "IVC D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-76fd795c2f-h",
+          "label": "홈 승",
+          "odds": 2.3,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-239d415c8a",
+      "league": "ISR D3",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "00:30",
+      "homeTeam": "Tzeirey Tira",
+      "awayTeam": "Maccabi Lroni Kiryat Malakhi",
+      "summary": "ISR D3 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-239d415c8a-a",
+          "label": "원정 승",
+          "odds": 1.59,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-a33a33732b",
+      "league": "POR D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:00",
+      "homeTeam": "CS 마리티무",
+      "awayTeam": "SC 브라가",
+      "summary": "POR D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-a33a33732b-a",
+          "label": "SC 브라가 승",
+          "odds": 1.57,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-f879fe2949",
+      "league": "EGY D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:00",
+      "homeTeam": "El Qanah FC",
+      "awayTeam": "Petrojet FC",
+      "summary": "EGY D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-f879fe2949-h",
+          "label": "El Qanah FC 승",
+          "odds": 2.48,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-da1773c677",
+      "league": "EGY D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:00",
+      "homeTeam": "알아흘리(EGY)",
+      "awayTeam": "Ittihad Alexandria",
+      "summary": "EGY D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-da1773c677-d",
+          "label": "무",
+          "odds": 4.15,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-55052c1702",
+      "league": "ISR D3",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:35",
+      "homeTeam": "Ironi Nesher",
+      "awayTeam": "Hapoel Beit She'an",
+      "summary": "ISR D3 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-55052c1702-h",
+          "label": "Ironi Nesher 승",
+          "odds": 1.92,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-8c09a927ef",
+      "league": "ISR D3",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:40",
+      "homeTeam": "Maccabi Yavne",
+      "awayTeam": "Hapoel Mahane Yehuda",
+      "summary": "ISR D3 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-8c09a927ef-h",
+          "label": "Maccabi Yavne 승",
+          "odds": 1.58,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-02be45da6d",
+      "league": "POR D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:45",
+      "homeTeam": "길 비센테",
+      "awayTeam": "FC 아로카",
+      "summary": "POR D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-02be45da6d-h",
+          "label": "길 비센테 승",
+          "odds": 2.04,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-9dee9c28f2",
+      "league": "ISR D3",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "03:45",
+      "homeTeam": "Maccabi Ashdod",
+      "awayTeam": "Hapoel Azor",
+      "summary": "ISR D3 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-9dee9c28f2-h",
+          "label": "Maccabi Ashdod 승",
+          "odds": 2.4,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-9cb115bbbe",
+      "league": "POR D1",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "05:45",
+      "homeTeam": "FC 포르투",
+      "awayTeam": "CD 나시오날",
+      "summary": "POR D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-9cb115bbbe-d",
+          "label": "무",
+          "odds": 9.17,
+          "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-7f048034e4",
+      "league": "INT CF",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "06:00",
+      "homeTeam": "클루브 네칵사",
+      "awayTeam": "아틀레티코 모렐리아",
+      "summary": "INT CF 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-7f048034e4-h",
+          "label": "클루브 네칵사 승",
+          "odds": 1.65,
+          "style": "BALANCED",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-f379549292",
       "league": "Jam D1",
-      "dateLabel": "2026-12-28 오전",
-      "kickoff": "09:00",
-      "homeTeam": "몬테고베이 유나이티드 FC",
-      "awayTeam": "Racing United",
+      "dateLabel": "2026-12-29 새벽",
+      "kickoff": "07:05",
+      "homeTeam": "Tru-Juice FC",
+      "awayTeam": "Molynes United",
       "summary": "Jam D1 라이브맨 평균 배당",
       "picks": [
         {
-          "id": "p-lm-b6f5eb7170-d",
+          "id": "p-lm-f379549292-d",
           "label": "무",
-          "odds": 4.51,
+          "odds": 4.46,
           "style": "HIGH_VALUE",
+          "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
+          "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
+        }
+      ]
+    },
+    {
+      "id": "lm-c974f2869f",
+      "league": "Jam D1",
+      "dateLabel": "2026-12-29 오전",
+      "kickoff": "10:00",
+      "homeTeam": "Arnett Gardens",
+      "awayTeam": "Cavalier FC",
+      "summary": "Jam D1 라이브맨 평균 배당",
+      "picks": [
+        {
+          "id": "p-lm-c974f2869f-h",
+          "label": "Arnett Gardens 승",
+          "odds": 1.95,
+          "style": "BALANCED",
           "note": "라이브맨 실시간 평균 배당 (코벳 실배당 대조 권장)",
           "risk": "전세계 평균 배당 기준 — 코벳 실배당 및 라인업 대조 권장"
         }
